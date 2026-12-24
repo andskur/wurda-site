@@ -1,4 +1,4 @@
-// Word lookup, the field of dots, the tree lines and the copy button.
+// Word lookup, the map of finds, the tree lines and the copy button.
 {
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -55,68 +55,88 @@ for (const c of ['raven', 'fire', 'sea', 'friend', 'gold', 'winter', 'sister', '
   const b = el('button', c); b.type = 'button'; b.onclick = () => { $('q').value = c; find(c); }; $('chips').append(b);
 }
 
-// Dots
-words.then(list => {
-  const cv = $('dots'), info = $('dotinfo'), carved = list.filter(w => w[5]);
-  const tip = $('dottip'), go = $('dotlink'), base = document.createElement('canvas'), ctx = cv.getContext('2d');
-  let cols = 0, step = 0, on = -1, dpr = 1;
-  const dot = (x, i, r, c) => { x.fillStyle = c; x.beginPath(); x.arc((i % cols + .5) * step, (Math.floor(i / cols) + .5) * step, r, 0, 7); x.fill(); };
-  const paint = () => {
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(base, 0, 0);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); if (on > -1) dot(ctx, on, step * .62, '#1e1d1a');
-  };
-  // The dots themselves are drawn once per size, so following the mouse stays cheap.
-  const draw = () => {
-    const W = cv.clientWidth; if (!W) return;
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    cols = Math.max(62, Math.round(Math.sqrt(list.length * (W > 700 ? 2.9 : .85)))); step = W / cols;
-    const H = Math.ceil(list.length / cols) * step; cv.style.height = H + 'px';
-    cv.width = base.width = W * dpr; cv.height = base.height = H * dpr;
-    const x = base.getContext('2d'); x.scale(dpr, dpr);
-    list.forEach((w, i) => { if (!w[5]) dot(x, i, step * .2, '#b9b2a4'); });
-    list.forEach((w, i) => { if (w[5]) dot(x, i, step * .5, '#9a3324'); });
-    paint();
-  };
-  const about = w => [el('i', star(w)), ' ', el('span', w[3], 'r'), ` ${w[4]}, ${w[2].length > 60 ? w[2].split(';')[0] : w[2]}. `, w[5] ? 'Attested. ' : 'Reconstructed. '];
-  const clamp = (v, hi) => Math.min(hi, Math.max(0, v));
-  const at = e => {
-    const b = cv.getBoundingClientRect(), cx = (e.clientX - b.left) / step - .5, cy = (e.clientY - b.top) / step - .5;
-    let near = -1, d = 9; // a red dot nearby wins, since those are what people aim for
-    list.forEach((w, i) => { if (!w[5]) return; const q = Math.hypot(i % cols - cx, Math.floor(i / cols) - cy); if (q < d) { d = q; near = i; } });
-    return d < 1.1 ? near : Math.min(list.length - 1, clamp(Math.round(cx), cols - 1) + Math.max(0, Math.round(cy)) * cols);
-  };
-  const off = () => { tip.hidden = true; if (on > -1) { on = -1; paint(); } };
-  const label = i => {
-    on = i; paint(); go.href = link(list[i][0]); tip.replaceChildren(...about(list[i])); tip.hidden = false;
-    const x = cv.offsetLeft + (i % cols + .5) * step, y = cv.offsetTop + (Math.floor(i / cols) + .5) * step;
-    tip.style.transform = `translate(${Math.round(clamp(x - tip.offsetWidth / 2, cv.offsetLeft + cv.clientWidth - tip.offsetWidth))}px,${Math.round(y - tip.offsetHeight - 14)}px)`;
-  };
-  // Older Safari versions send clicks without a pointer type, so remember the last one seen.
-  const touch = matchMedia('(hover: none)').matches;
-  let kind = touch ? 'touch' : 'mouse';
-  const seen = e => { if (e.pointerType) kind = e.pointerType; };
-  // A mouse gets a label next to the dot, and a click follows the link around the field.
-  const move = e => { seen(e); if (kind !== 'mouse') return; const i = at(e); if (i !== on || tip.hidden) label(i); };
-  for (const t of ['pointerdown', 'pointermove', 'mousemove']) cv.addEventListener(t, move);
-  cv.addEventListener('mouseleave', () => { if (kind === 'mouse') off(); });
-  // A tap is less exact, so it shows the word below with a link to open it.
-  cv.addEventListener('click', e => {
-    seen(e); if (kind === 'mouse') return;
-    e.preventDefault(); const i = at(e);
-    on = i; paint(); const a = el('a', 'Open'); a.href = link(list[i][0]); info.replaceChildren(...about(list[i]), a);
+// Map of the finds
+const finds = fetch('data/map.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+Promise.all([words, finds]).then(([list, map]) => {
+  const svg = $('map'), panel = $('find-panel'), byId = new Map(list.map(w => [w[0], w]));
+  const draw = (tag, attrs, parent = svg) => { const n = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.append(n); return n; };
+  svg.setAttribute('viewBox', `0 0 ${map.w} ${map.h}`);
+  draw('path', {class: 'land', d: map.land}); draw('path', {class: 'lake', d: map.lakes});
+  for (const [name, x, y] of [['Norway', 330, 470], ['Sweden', 720, 480], ['Denmark', 150, 1010]]) draw('text', {class: 'country', x, y}).textContent = name;
+
+  const place = s => [...new Set(s.finds.map(f => f.place.replace('engmose', 'Engmose')))].join(', ');
+  const spots = map.spots.map(s => {
+    const [cx, cy] = s.xy, near = s.finds.every(f => f.near);
+    const dot = draw('circle', {class: near ? 'spot near' : 'spot', cx, cy, r: 8 + Math.min(3, s.finds.length - 1) * 2});
+    // The points light up in the order the words were carved
+    dot.style.transitionDelay = Math.round(((s.finds[0].from || 600) - 160) * 3.2) + 'ms';
+    return {...s, dot, name: place(s), words: new Set(s.finds.flatMap(f => f.words.map(w => w[0])))};
   });
-  if (touch) info.textContent = 'Tap a dot to see its word.';
-  // Until someone points at a dot, one carved word shows its label as an example.
-  const first = list.findIndex(w => w[0] === 'hurna-1');
-  let width = 0;
-  const fit = () => {
-    if (cv.clientWidth === width) return;
-    width = cv.clientWidth; draw(); if (touch) return;
-    if (first > -1) label(first); else off();
+  const ring = draw('circle', {class: 'ring', r: 21}), tag = draw('g', {class: 'maptag'}), back = draw('rect', {rx: 8, height: 44}, tag), name = draw('text', {x: 14, y: 30}, tag);
+  let chosen = null;
+  const point = s => {
+    tag.style.display = s ? '' : 'none'; if (!s) return;
+    name.textContent = s.name; const w = name.getComputedTextLength() + 28, [x, y] = s.xy; back.setAttribute('width', w);
+    // The map shrinks on a phone, so the label grows to stay readable
+    const k = Math.max(1, Math.min(2, map.w / 1.6 / (svg.clientWidth || map.w)));
+    tag.setAttribute('transform', `translate(${Math.min(map.w - w * k - 4, Math.max(4, x - w * k / 2))} ${y < 44 * k + 40 ? y + 30 : y - 44 * k - 30}) scale(${k})`);
   };
-  new ResizeObserver(fit).observe(cv); fit(); document.fonts.ready.then(() => { if (on === first && !tip.hidden) label(first); });
-  for (const w of carved) { const a = el('a', show(w[1])); a.href = link(w[0]); a.title = w[2]; $('carved').append(a); }
-}).catch(() => { $('dotinfo').textContent = 'The word list did not load. Reload the page to see it.'; });
+  const mark = id => {
+    for (const s of spots) s.dot.classList.toggle('dim', !!id && !s.words.has(id));
+    for (const b of document.querySelectorAll('[data-word]')) b.setAttribute('aria-pressed', b.dataset.word === id);
+  };
+
+  const cap = t => t[0].toUpperCase() + t.slice(1);
+  const when = f => !f.from ? 'date uncertain' : f.from === f.to ? 'about ' + f.from : `${f.from}–${f.to}`;
+  // “warrior” is the sense meant on the carvings and used on the rest of this page
+  const sense = w => w[0] === 'harjaz-1' ? 'warrior; army' : w[2].length > 60 ? w[2].split(';')[0] : w[2];
+  const inscription = (f, before = '') => { const a = el('a', before + f.sig); a.href = 'https://app.wurda.net/inscription/' + f.id; return a; };
+  const card = f => {
+    const box = el('article'), ul = el('ul');
+    box.append(el('p', `${cap(f.what)}, ${f.what.includes(f.of) ? '' : f.of + ', '}${when(f)}`, 'what'), ul);
+    for (const [id, text, runes, part] of f.words) {
+      const w = byId.get(id), li = el('li'), say = el('p'), a = el('a', show(w[1]));
+      a.href = link(id); say.append(el('b', text), part ? ', with the word ' : ', the word ', a, ` “${sense(w)}”`);
+      li.append(el('span', runes, 'r'), say); ul.append(li);
+    }
+    box.append(inscription(f, 'Open inscription ')); return box;
+  };
+  const choose = s => {
+    chosen = s; mark(null); point(s);
+    ring.style.display = ''; ring.setAttribute('cx', s.xy[0]); ring.setAttribute('cy', s.xy[1]);
+    const several = new Set(s.finds.map(f => f.place)).size > 1;
+    panel.replaceChildren(el('h3', s.name), ...s.finds.map(f => { const c = card(f); if (several) c.prepend(el('h4', f.place)); return c; }));
+  };
+  const chooseWord = id => {
+    const w = byId.get(id), on = spots.filter(s => s.words.has(id)), lost = map.nowhere.filter(f => f.words.some(x => x[0] === id));
+    chosen = null; point(null); ring.style.display = 'none'; mark(id);
+    const open = el('a', 'Open the word'); open.href = link(id);
+    const where = el('p', on.length ? `Found at ${on.length === 1 ? 'one point' : on.length + ' points'} on the map` : 'The place where it was found is not known', 'what'), row = el('p', '', 'places');
+    for (const s of on) { const b = el('button', s.name); b.type = 'button'; b.onclick = () => { choose(s); see(); }; row.append(b); }
+    const more = el('p', '', 'what'); if (lost.length) more.append(...lost.flatMap((f, i) => [i ? ', ' : on.length ? 'Also, from an unknown place: ' : '', inscription(f)]));
+    const line = el('p', '', 'gloss'); line.append(el('span', w[3], 'r'), ` ${w[4]}, “${sense(w)}”`);
+    panel.replaceChildren(el('h3', show(w[1])), line, where, row, more, open);
+  };
+
+  // On a phone the words sit below the answer, so bring it back into view
+  const see = () => { if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView({block: 'start'}); };
+  const nearest = e => {
+    const b = svg.getBoundingClientRect(), k = map.w / b.width, x = (e.clientX - b.left) * k, y = (e.clientY - b.top) * k;
+    let got = null, d = Math.max(30, 26 * k); // at least a fingertip wide on a phone
+    for (const s of spots) { const q = Math.hypot(s.xy[0] - x, s.xy[1] - y); if (q < d) { d = q; got = s; } }
+    return got;
+  };
+  svg.addEventListener('mousemove', e => { const s = nearest(e); svg.style.cursor = s ? 'pointer' : ''; point(s || chosen); });
+  svg.addEventListener('mouseleave', () => point(chosen));
+  svg.addEventListener('click', e => { const s = nearest(e); if (s) choose(s); });
+
+  const button = id => { const b = el('button', show(byId.get(id)[1])); b.type = 'button'; b.dataset.word = id; b.title = byId.get(id)[2]; b.onclick = () => { chooseWord(id); see(); }; return b; };
+  for (const id of ['alu-1', 'runo-1', 'erlaz-1', 'laukaz-1', 'harjaz-1', 'hurna-1', 'swester-1', 'hrabnaz-1']) $('mapwords').append(button(id));
+  for (const w of list) if (w[5]) $('carved').append(button(w[0]));
+  choose(spots.find(s => s.finds.some(f => f.id === 'dr-12')));
+  document.fonts.ready.then(() => point(chosen));
+  new IntersectionObserver((seen, io) => { if (seen.some(x => x.isIntersecting)) { svg.classList.add('in'); io.disconnect(); setTimeout(() => { for (const s of spots) s.dot.style.transitionDelay = ''; }, 2600); } }, {threshold: .15}).observe(svg);
+}).catch(() => { $('find-panel').textContent = 'The map did not load. Reload the page to see it.'; });
 
 // Lines from *handuz to its branches
 const tree = $('tree'), svg = tree.querySelector('svg');
