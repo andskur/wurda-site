@@ -86,24 +86,35 @@ words.then(list => {
     return d < 1.1 ? near : Math.min(list.length - 1, clamp(Math.round(cx), cols - 1) + Math.max(0, Math.round(cy)) * cols);
   };
   const off = () => { tip.hidden = true; if (on > -1) { on = -1; paint(); } };
-  // A mouse gets a label next to the dot, and a click follows the link around the field.
-  cv.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    const i = at(e); if (i === on && !tip.hidden) return;
+  const label = i => {
     on = i; paint(); go.href = link(list[i][0]); tip.replaceChildren(...about(list[i])); tip.hidden = false;
     const x = cv.offsetLeft + (i % cols + .5) * step, y = cv.offsetTop + (Math.floor(i / cols) + .5) * step;
-    tip.style.transform = `translate(${clamp(x - tip.offsetWidth / 2, cv.offsetLeft + cv.clientWidth - tip.offsetWidth)}px,${y - tip.offsetHeight - 14}px)`;
-  });
-  cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') off(); });
-  // A tap is less exact, so it shows the word below with a link to open it.
+    tip.style.transform = `translate(${Math.round(clamp(x - tip.offsetWidth / 2, cv.offsetLeft + cv.clientWidth - tip.offsetWidth))}px,${Math.round(y - tip.offsetHeight - 14)}px)`;
+  };
+  // Older Safari versions send clicks without a pointer type, so remember the last one seen.
   const touch = matchMedia('(hover: none)').matches;
+  let kind = touch ? 'touch' : 'mouse';
+  const seen = e => { if (e.pointerType) kind = e.pointerType; };
+  // A mouse gets a label next to the dot, and a click follows the link around the field.
+  const move = e => { seen(e); if (kind !== 'mouse') return; const i = at(e); if (i !== on || tip.hidden) label(i); };
+  for (const t of ['pointerdown', 'pointermove', 'mousemove']) cv.addEventListener(t, move);
+  cv.addEventListener('mouseleave', () => { if (kind === 'mouse') off(); });
+  // A tap is less exact, so it shows the word below with a link to open it.
   cv.addEventListener('click', e => {
-    if (e.pointerType === 'mouse') return;
+    seen(e); if (kind === 'mouse') return;
     e.preventDefault(); const i = at(e);
     on = i; paint(); const a = el('a', 'Open'); a.href = link(list[i][0]); info.replaceChildren(...about(list[i]), a);
   });
   if (touch) info.textContent = 'Tap a dot to see its word.';
-  const dotsRO = new ResizeObserver(() => { tip.hidden = true; draw(); }); dotsRO.observe(cv.parentElement); draw();
+  // Until someone points at a dot, one carved word shows its label as an example.
+  const first = list.findIndex(w => w[0] === 'hurna-1');
+  let width = 0;
+  const fit = () => {
+    if (cv.clientWidth === width) return;
+    width = cv.clientWidth; draw(); if (touch) return;
+    if (first > -1) label(first); else off();
+  };
+  new ResizeObserver(fit).observe(cv); fit(); document.fonts.ready.then(() => { if (on === first && !tip.hidden) label(first); });
   for (const w of carved) { const a = el('a', show(w[1])); a.href = link(w[0]); a.title = w[2]; $('carved').append(a); }
 }).catch(() => { $('dotinfo').textContent = 'The word list did not load. Reload the page to see it.'; });
 
