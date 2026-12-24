@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wurda, the old Germanic languages</title>
+<meta name="description" content="An open system for the old Germanic languages: words, forms, runes and carvings, with their sources. Free and open source.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="canonical" href="https://wurda.net/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wurda, the old Germanic languages">
+<meta property="og:description" content="Words, forms, runes and carvings, with their sources. Free and open source.">
+<meta property="og:url" content="https://wurda.net/">
+<meta property="og:image" content="https://wurda.net/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/NotoSansRunic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SourceSerif4-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#lookup">Skip to the word lookup</a>
+<canvas id="film" aria-hidden="true"></canvas>
+
+<header>
+  <a class="mark" href="#top"><img src="favicon.svg" alt="" width="34" height="34">Wurda</a>
+  <nav aria-label="Main">
+    <a href="#languages">Languages</a>
+    <a href="#live">What’s live</a>
+    <a href="#build">Build with it</a>
+    <a href="https://github.com/andskur/wurda">GitHub</a>
+    <a class="btn small" href="https://app.wurda.net">Open Wurda</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="scene hero" data-scene="hero">
+  <div class="pin">
+    <div class="copy">
+      <h1>The words<br> under your words</h1>
+      <div class="side">
+        <p>Wurda is an open system for the old Germanic languages. Look up their words, write their runes, and read what people really carved.</p>
+        <p class="acts"><a class="btn" href="https://app.wurda.net">Open the dictionary</a> <a class="btn ghost" href="#lookup">Carve a word</a></p>
+      </div>
+    </div>
+    <p class="tag"><span class="r" lang="gem-x-proto">ᚹᚢᚱᛞᚨ</span> <i>*wurdą</i>, “word”. Elder Futhark, reconstructed spelling.</p>
+  </div>
+</section>
+
+<section class="scene" data-scene="comb">
+  <div class="pin">
+    <div class="copy">
+      <h2>Around the year 160, someone wrote five runes on a comb</h2>
+      <div class="side">
+        <p>They say <i>harja</i>. It is one of the oldest runic inscriptions that can be dated. Behind it stands <i>harjaz</i>, “warrior”.</p>
+        <p class="src"><span class="r">ᚺᚨᚱᛃᚨ</span> harja, Elder Futhark, <b class="att">attested</b>. Bone comb from Vimose, Denmark. <a href="https://app.wurda.net/inscription/dr-207">Inscription DR 207</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene mid" data-scene="paint">
+  <div class="pin">
+    <div class="copy">
+      <h2>Two centuries later, a carver in Norway signed off in colour</h2>
+      <div class="side">
+        <p>“I, Godagastiz, coloured the rune.” The start of the line is damaged. The words for <i>rune</i> and <i>coloured</i> are still there.</p>
+        <p class="src"><span class="r">ᚱᚢᚾᛟ ᚠᚨᛁᚺᛁᛞᛟ</span> runo faihido, Elder Futhark, <b class="att">attested</b>. Einang stone, 350/375–400. <a href="https://app.wurda.net/inscription/n-kj63">Inscription N KJ63</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene long" data-scene="horn">
+  <div class="pin">
+    <div class="copy horncopy">
+        <p class="line" id="line" aria-label="ek hlewagastiz holtijaz horna tawido">
+          <span><b>ek</b><small>I</small></span>
+          <span><b><em>h</em>lewagastiz</b><small>a name</small></span>
+          <span><b><em>h</em>oltijaz</b><small>of Holt, or Holti’s son</small></span>
+          <span><b><em>h</em>orna</b><small>horn</small></span>
+          <span><b>tawido</b><small>made</small></span>
+        </p>
+      <h2>Then a goldsmith wrote a line that rings</h2>
+      <div class="side">
+        <p id="melt">Three words share one opening sound, the way Germanic verse was built. In 1802 a thief melted the horn down. The line lives on because people had drawn it.</p>
+        <p class="src"><span class="r">ᛖᚲ ᚺᛚᛖᚹᚨᚷᚨᛊᛏᛁᛉ ᚺᛟᛚᛏᛁᛃᚨᛉ ᚺᛟᚱᚾᚨ ᛏᚨᚹᛁᛞᛟ</span> Elder Futhark, <b class="att">attested</b>. Gold horn from Gallehus, Denmark, about 400. <a href="https://app.wurda.net/inscription/dr-12">Inscription DR 12</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene mid" data-scene="hand">
+  <div class="pin">
+    <div class="copy handcopy">
+      <div class="handhead">
+        <h2>Most words left no carving, only children</h2>
+        <p>No carving in Wurda’s corpus has <i>*handuz</i>, so it is only chalk here. The star means scholars rebuilt it from the languages that still say it.</p>
+      </div>
+      <div class="tree" id="tree">
+        <svg aria-hidden="true"></svg>
+        <p class="root"><span class="r">ᚺᚨᛞᚢᛉ</span> <i>*handuz</i> “hand” <b class="rec">reconstructed</b></p>
+        <div class="kin">
+          <div><h3>Proto-West Germanic <i>*handu</i></h3><ul>
+            <li><b>hand</b> English</li><li><b>Hand</b> German</li><li><b>hand</b> Dutch</li><li><b>hân</b> West Frisian</li><li><b>Hand</b> Luxembourgish</li><li><b>hant</b> Yiddish</li></ul></div>
+          <div><h3>Old Norse <i>hǫnd</i></h3><ul>
+            <li><b>hönd</b> Icelandic</li><li><b>hond</b> Faroese</li><li><b>hand</b> Swedish</li><li><b>hånd</b> Danish</li><li><b>hånd</b> Norwegian</li><li><b>hand</b> Gutnish</li></ul></div>
+          <div><h3>Gothic <span class="g">𐌷𐌰𐌽𐌳𐌿𐍃</span> <i>handus</i></h3><ul>
+            <li><b>handa</b> Crimean Gothic</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" data-scene="carve" id="lookup">
+  <div class="pin">
+    <div class="copy carvecopy">
+      <div>
+        <h2>Now carve one yourself</h2>
+        <form id="find" role="search">
+          <label for="q">An English meaning, or a Proto-Germanic word</label>
+          <div class="field"><input id="q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="wolf"><button class="btn">Carve</button></div>
+        </form>
+        <p class="chips" id="chips"></p>
+      </div>
+      <div class="found" aria-live="polite">
+        <p class="hit" id="hit"><i>*wulfaz</i> “wolf”</p>
+        <p class="src" id="hitsrc"><span class="r">ᚹᚢᛚᚠᚨᛉ</span> wulfaz, Elder Futhark, reconstructed spelling. <a href="https://app.wurda.net/entry/gem-pro%2Fwulfaz-1">Open the full entry</a></p>
+        <p class="more" id="more"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="paper">
+
+<section class="band" id="languages">
+  <div class="wrap">
+    <div class="two">
+      <h2>One system for the old Germanic languages</h2>
+      <p>Each language brings its own words, forms, scripts and carvings. The engines underneath are shared. Here is one word, “hand”, in four of them.</p>
+    </div>
+    <ul class="langs">
+      <li><div><span class="w">*handuz <span class="r">ᚺᚨᛞᚢᛉ</span></span><small>haduz, Elder Futhark</small></div><div><h3>Proto-Germanic</h3><p>The parent of them all. Almost no writing survives, so its words are worked out from its descendants.</p></div></li>
+      <li><div><span class="w">hǫnd <span class="r">ᚼᛅᚾᛏ</span></span><small>hant, Younger Futhark, long-branch</small></div><div><h3>Old Norse</h3><p>The language of the sagas and the Viking Age stones, with the different kinds of Younger Futhark.</p></div></li>
+      <li><div><span class="w">hand <span class="r">ᚻᚪᚾᛞ</span></span><small>hand, Anglo-Saxon futhorc</small></div><div><h3>Old English</h3><p>The language of <i>Beowulf</i>, with extra runes for its own vowels.</p></div></li>
+      <li><div><span class="w">handus <span class="g">𐌷𐌰𐌽𐌳𐌿𐍃</span></span><small>handus, Gothic alphabet</small></div><div><h3>Gothic</h3><p>The language of Wulfila’s Bible, in its own alphabet.</p></div></li>
+    </ul>
+    <p class="after">The three rune spellings are reconstructed, not copied from a carving. Carvers often left out <i>n</i> before <i>d</i>, and the Younger Futhark has no <i>d</i> of its own, so it uses <i>t</i>.<br><a href="#live">See which ones are live and which are coming</a></p>
+  </div>
+</section>
+
+<section class="band dots" id="dictionary">
+  <div class="wrap two">
+    <h2>Every dot is a word. The red ones were found carved.</h2>
+    <p>The first dictionary, Proto-Germanic, has 5,764 entries. Of these, 75 turn up in 278 early inscriptions, on their own or inside a name or compound. Wurda labels every word attested or reconstructed, so you always know which kind you have.</p>
+  </div>
+  <div class="wrap">
+    <a id="dotlink" tabindex="-1"><canvas id="dots" role="img" aria-label="A field of 5,764 dots in alphabetical order, one for each dictionary entry. 75 are red: the words attested in inscriptions."></canvas></a>
+    <p class="dotinfo" id="dotinfo">Point at a dot to see its word. Click to open it.</p>
+    <div class="dottip" id="dottip" hidden></div>
+    <details><summary>Show the 75 carved words</summary><p class="carved" id="carved"></p></details>
+  </div>
+</section>
+
+<section class="band look">
+  <div class="wrap">
+    <div class="two">
+      <h2>One page holds a word’s whole life</h2>
+      <p>Meaning, runes, every form, its older root and the words it became. It loads once and then works in your browser, with no account, no ads and no tracking.</p>
+    </div>
+    <a class="shot" href="https://app.wurda.net/entry/gem-pro%2Fharjaz-1"><picture><source media="(max-width:700px)" srcset="shots/entry-phone.jpg"><img src="shots/entry.jpg" alt="The Wurda entry for harjaz with its runes, attested label, inscriptions and table of forms" width="2400" height="1500" loading="lazy"></picture></a>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap rows">
+    <article>
+      <h3>Decline it</h3>
+      <p>178,431 word forms, for nouns, adjectives, pronouns and verbs.</p>
+      <div class="scroll"><table>
+        <caption>*wurdą, “word”, neuter. Forms are reconstructed.</caption>
+        <thead><tr><th></th><th>Singular</th><th>Plural</th></tr></thead>
+        <tbody>
+        <tr><th>Nominative</th><td>wurdą</td><td>wurdō</td></tr>
+        <tr><th>Genitive</th><td>wurdas, wurdis</td><td>wurdǫ̂</td></tr>
+        <tr><th>Dative</th><td>wurdai</td><td>wurdamaz</td></tr>
+        <tr><th>Instrumental</th><td>wurdō</td><td>wurdamiz</td></tr>
+        </tbody></table></div>
+    </article>
+    <article>
+      <h3>Name someone</h3>
+      <p>Join two old elements into a name, and see whether anyone ever carved it.</p>
+      <div class="name"><span class="big">Hlewagastiz</span>
+        <span class="parts"><span><b>hlewa-</b> fame</span><span><b>-gastiz</b> stranger, guest</span></span>
+        <small><span class="r">ᚺᛚᛖᚹᚨᚷᚨᛊᛏᛁᛉ</span> Elder Futhark, attested on the Gallehus horn</small></div>
+    </article>
+    <article>
+      <h3>Make it ring</h3>
+      <p>Find words that alliterate or rhyme, then test a line against six old Germanic metres.</p>
+      <p class="staves"><span><b><em>h</em>arjaz</b> warrior</span><span><b>*<em>h</em>abukaz</b> hawk</span><span><b>*<em>h</em>amaraz</b> hammer</span><span><b>*<em>h</em>aglaz</b> hail</span></p>
+    </article>
+  </div>
+</section>
+
+<section class="red band" id="live">
+  <div class="wrap">
+    <h2>What is live, and what is coming</h2>
+    <div class="status">
+      <div>
+        <h3>Live now</h3>
+        <ul>
+          <li><b>Wurda on the web</b><span>The whole dictionary in your browser, free and with no account.</span><a class="btn" href="https://app.wurda.net">Open the web app</a></li>
+          <li><b>Proto-Germanic</b><span>5,764 entries with their forms, roots and descendants.</span></li>
+          <li><b>Elder Futhark</b><span>Write words in runes, and read runes back.</span></li>
+          <li><b>Early inscriptions</b><span>278 records, linked to the words they carry.</span></li>
+          <li><b>Names and verse</b><span>A name builder, alliteration, rhyme and a metre checker.</span></li>
+          <li><b>Developer tools</b><span><a href="#build">Command line, Rust library and Swift package</a></span></li>
+        </ul>
+      </div>
+      <div class="next">
+        <h3>Coming</h3>
+        <h4>Being built</h4>
+        <ul>
+          <li><b>Old Norse</b><span>A second dictionary, with Younger Futhark and Viking Age inscriptions.</span></li>
+          <li><b>Proto-Germanic Dictionary for iPhone</b><span>Free, and it works offline.</span></li>
+        </ul>
+        <h4>Planned</h4>
+        <ul>
+          <li><b>Old English and Gothic</b><span>With other old Germanic languages to follow.</span></li>
+          <li><b>Old Norse Dictionary and Runatal</b><span>Our two older iPhone apps, rebuilt on Wurda.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ink band" id="build">
+  <div class="wrap build">
+    <div>
+      <h2>The whole engine is open</h2>
+      <p>Wurda is written in Rust and runs in a terminal, a browser or a Swift app. Take the parts you need. The engine code is MPL-2.0, and the data packs are signed.</p>
+      <ul class="links">
+        <li><a href="https://github.com/andskur/wurda">Rust library and command line</a></li>
+        <li><a href="https://github.com/andskur/wurda-swift">Swift package</a></li>
+        <li><a href="https://github.com/andskur/wurda-lexicon-data">Dictionary data</a></li>
+        <li><a href="https://github.com/andskur/wurda-inscriptions">Inscriptions data</a></li>
+        <li><a href="https://andskur.com/wurda/">Documentation</a></li>
+      </ul>
+    </div>
+    <div class="term">
+      <div class="cmd"><code id="cmd">cargo install wurda --features cli --locked</code><button class="copy" id="copy" type="button">Copy</button></div>
+<pre tabindex="0"><b>$ wurda name hlewa gastiz</b>
+Hlewagastiz  masculine, i-stem (like *gastiz)
+attested  DR 12, gold horn, Gallehus
+hlewa-    *hlewaz "fame"
+-gastiz   *gastiz "stranger, guest"
+runes     <span class="r">ᚺᛚᛖᚹᚨᚷᚨᛊᛏᛁᛉ</span>
+
+<b>$ wurda write handuz</b>
+<span class="r">ᚺᚨᛞᚢᛉ</span>   haduz   reconstructed
+n before d is not written</pre>
+      <p class="fine">Real output, shortened.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<section class="scene end" data-scene="end">
+  <div class="pin">
+    <div class="copy endcopy">
+      <h2>Go and find your word</h2>
+      <a class="btn" href="https://app.wurda.net">Open the dictionary</a>
+    </div>
+    <footer>
+      <p>Dictionary data from English Wiktionary contributors via <a href="https://kaikki.org/dictionary/">kaikki.org</a> (wiktextract; Tatu Ylonen, LREC 2022) and Wurda contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Inscriptions based on the <a href="https://www.uu.se/institution/nordiska-sprak/forskning/projekt/samnordisk-runtextdatabas">Scandinavian Runic-text Database</a>, Uppsala University, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>. The story of the horn: <a href="https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-late-iron-age/the-golden-horns">National Museum of Denmark</a>. Age of the comb: <a href="https://en.wikipedia.org/wiki/Vimose_inscriptions">Vimose inscriptions</a>.</p>
+      <p>The stone, comb and horn on this page are drawn by code. They are not photographs, and the letter shapes are a modern font.</p>
+    </footer>
+  </div>
+</section>
+</main>
+<script src="film.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

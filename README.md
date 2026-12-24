@@ -1,0 +1,17 @@
+# wurda.net
+
+The landing page for [Wurda](https://github.com/andskur/wurda), an open system for the old Germanic languages.
+
+`site/` is the whole page: plain HTML, CSS and JavaScript with no build step. Serve the folder and open it, for example with `python3 -m http.server -d site`. Every push to `main` deploys it to GitHub Pages.
+
+- `film.js`: one WebGL2 canvas. Each scene is a height map lit by a torch. Runes become a distance field, so the grooves have a V profile.
+- `page.js`: word lookup, the field of dots, the tree lines and the copy button.
+- `data/words.json`: made by `tools/build-words.py` from the released packs (lexicon 2026.10.01-3, inscriptions 2026.12.20-1). Rebuild it after a data release and update the numbers in `index.html`.
+- `shots/`: screenshots of the web app.
+- Keep section backgrounds on `.band`, not on `.paper`: one very large opaque block makes Chromium drop the canvas behind it.
+
+## Sources
+
+- Dictionary data: English Wiktionary contributors via kaikki.org (wiktextract; Tatu Ylonen, LREC 2022) and Wurda contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Inscriptions: based on the Scandinavian Runic-text Database, Uppsala University, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+- Fonts: SIL Open Font License 1.1, see `site/fonts/FONT-NOTICES.md`.
