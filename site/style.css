@@ -40,6 +40,8 @@ nav a:not(.btn){text-decoration:none;line-height:44px}nav a:not(.btn):hover{text
 
 .scene{position:relative;z-index:1;height:210vh}
 .scene.mid{height:240vh}.scene.long{height:460vh}
+/* Less scrolling per scene on a phone */
+@media(max-width:800px){.scene{height:170vh}.scene.mid{height:190vh}.scene.long{height:330vh}}
 .hero{height:165vh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--gut) clamp(24px,4.4vh,52px)}
 .pin::before{content:"";position:absolute;inset:38% 0 0;z-index:-1;background:linear-gradient(#0b0a0900,#0b0a09c9 58%,#0b0a09ee)}
