@@ -115,7 +115,10 @@ Promise.all([words, finds]).then(([list, map]) => {
       if (!f.lines.length) item.append(el('p', 'The runes can no longer be read.'));
       if (f.says) item.append(el('p', `Translation: ${f.says}`));
       if (f.note) { const [book, url] = books[f.note[1]], a = el('a', book), p = el('p', f.note[0] + '. '); a.href = url; p.append(a); item.append(p); }
-      const a = el('a', `Open ${f.sig} in RuneS`); a.href = 'https://www.runesdb.de/en/find/' + f.n; item.append(a); return item;
+      const links = el('p');
+      if (f.id) { links.append(inscription(f, 'Open inscription '), ' · '); }
+      const a = el('a', `Open ${f.sig} in RuneS`); a.href = 'https://www.runesdb.de/en/find/' + f.n; links.append(a);
+      item.append(links); return item;
     }
     for (const [id, text, runes, part] of f.words) {
       const w = byId.get(id), li = el('li'), say = el('p'), a = el('a', show(w[1]));
