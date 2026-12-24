@@ -261,7 +261,7 @@ addEventListener('pointermove', e => {
 }, {passive: true});
 
 const sharp = Math.min(devicePixelRatio || 1, 1.5);
-let scale = matchMedia('(pointer: coarse)').matches ? Math.min(sharp, 1.25) : sharp, light = {x: -.9, y: .3}, slow = 0, last = 0;
+let scale = matchMedia('(pointer: coarse)').matches ? Math.min(sharp, 1.25) : sharp, light = {x: -.9, y: .3}, last = 0;
 function size() {
   const w = Math.round(canvas.clientWidth * scale), h = Math.round(canvas.clientHeight * scale);
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
@@ -360,21 +360,32 @@ film.draw = dt => {
 
 // One picture at a time: while the graphics chip is still busy with the last one, start no
 // new one. Otherwise unfinished pictures pile up on a slow phone and scrolling sticks.
-let busy = null, sent = 0, gap = 0, warm = 0;
+let busy = null, sent = 0, gap = 0, count = -3, costs = [];
+const pixel = new Uint8Array(4);
+// Now and then, time three pictures from start to finish and keep the quickest. Frame rate
+// alone would mislead: browsers also slow pages down to save power.
+function measure(from) {
+  gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+  costs.push(performance.now() - from);
+  if (costs.length < 3) return;
+  const cost = Math.min(...costs); costs = [];
+  if (cost < 12) { count = 1; return; }
+  // First a coarser picture, then fewer of them
+  if (scale > .5) { scale = Math.max(.5, scale * Math.max(.5, Math.sqrt(9 / cost))); count = -2; }
+  else { gap = cost > 25 ? 66 : 33; count = 1; }
+}
 function loop(now) {
   requestAnimationFrame(loop);
   if (document.hidden || film.hold) { last = now; return; }
   if (busy) {
-    const state = gl.clientWaitSync(busy, 0, 0);
-    if (state === gl.TIMEOUT_EXPIRED && now - sent < 1000) return;
+    if (gl.clientWaitSync(busy, 0, 0) === gl.TIMEOUT_EXPIRED && now - sent < 1000) return;
     gl.deleteSync(busy); busy = null;
-    // Too slow a few times in a row: first a coarser picture, then fewer of them
-    slow = ++warm > 5 && now - sent > 24 ? slow + 1 : Math.max(0, slow - .5);
-    if (slow >= 4) { slow = 0; if (scale > .55) scale = Math.max(.5, scale * .75); else gap = Math.min(66, gap + 33); }
   }
   if (now - last < gap) return;
-  const dt = Math.min(.1, (now - last) / 1000); last = now;
-  if (film.draw(dt)) { busy = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); sent = now; gl.flush(); }
+  const dt = Math.min(.1, (now - last) / 1000), from = performance.now(); last = now;
+  if (!film.draw(dt)) return;
+  if (costs.length || count === 0 || count > 240) measure(from);
+  else { count++; busy = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); sent = now; gl.flush(); }
 }
 film.ready = Promise.resolve().then(() => {
   film.draw(0);

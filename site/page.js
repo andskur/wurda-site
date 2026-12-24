@@ -56,7 +56,7 @@ for (const c of ['raven', 'fire', 'sea', 'friend', 'gold', 'winter', 'sister', '
 }
 
 // Map of the finds
-const finds = fetch('data/map.json?v=9').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const finds = fetch('data/map.json?v=10').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 Promise.all([words, finds]).then(([list, map]) => {
   const svg = $('map'), panel = $('find-panel'), byId = new Map(list.map(w => [w[0], w]));
   const draw = (tag, attrs, parent = svg) => { const n = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.append(n); return n; };
