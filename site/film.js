@@ -32,10 +32,14 @@ void main(){vec2 u=gl_FragCoord.xy/1024.;float a,b;
 const FS = `#version 300 es
 precision highp float;out vec4 o;
 uniform sampler2D uN,uT;uniform vec2 uR,uTc,uTs,uCam;uniform vec3 uL;
-uniform float uZoom,uAsp,uLit,uCut,uPaint,uChalk,uMelt,uTime,uDawn,uHalf;uniform int uM;
+uniform float uZoom,uAsp,uLit,uCut,uPaint,uChalk,uMelt,uTime,uDawn,uHalf,uGlow;uniform int uM;
 vec4 N(vec2 p){return texture(uN,p);}
 float txt(vec2 p){vec2 u=(p-uTc)/uTs+.5;if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return 0.;
- float d=texture(uT,vec2(u.x,1.-u.y)).r;return d*smoothstep(0.,.04,uCut*1.05-u.x);}
+ float d=textureLod(uT,vec2(u.x,1.-u.y),0.).r;return d*smoothstep(0.,.04,uCut*1.05-u.x);}
+// Light that spills from the runes onto the surface: the rune texture, blurred by its small mips.
+float halo(vec2 p){vec2 u=(p-uTc)/uTs+.5,e=smoothstep(vec2(-.02,-.1),vec2(.03,.16),u)*smoothstep(vec2(-.02,-.1),vec2(.03,.16),1.-u);
+ vec2 v=vec2(u.x,1.-u.y);float s=textureLod(uT,v,3.).r*.3+textureLod(uT,v,4.).r*.4+textureLod(uT,v,5.).r*.6;
+ return s*e.x*e.y*smoothstep(-.02,.06,uCut*1.05-u.x);}
 vec2 horn(vec2 p){float c=.185-.004*p.x*p.x,r=1.-.025*p.x;return vec2(p.x,(p.y-c)/r);}
 float body(vec2 p){ // comb outline: arched back above, teeth below
  float X=p.x/(uAsp*.5),a=.47-(uAsp<.8?.13:.3)*X*X-p.y;float w=.05,t=.37*w-abs(fract(p.x/w)-.5)*w;
@@ -66,12 +70,14 @@ void main(){
  vec3 al;float sp=.12,gl=18.;
  if(uM==0){al=mix(vec3(.20,.20,.21),vec3(.42,.42,.43),smoothstep(.2,.8,a.b*.6+b.g*.4));al=mix(al,vec3(.46,.36,.33),smoothstep(.66,.95,b.b)*.45);al*=1.-.6*smoothstep(.3,.18,b.b);
   al*=.62+.75*a.r;float li=smoothstep(.56,.66,N(p*.31+.6).r+.12*(b.g-.5));al=mix(al,vec3(.40,.41,.36)*(.5+b.g),li*.4*(1.-inside));sp=.1+1.5*step(.965,b.b);}
- else if(uM==1){float f=N(p.yx*vec2(.22,.5)).a;al=mix(vec3(.50,.39,.27),vec3(.78,.69,.55),smoothstep(.25,.75,f*.5+a.r*.6));al*=mix(1.,.55,smoothstep(.70,.86,a.g));al*=1.-.55*inside;sp=.35;gl=26.;}
+ else if(uM==1){float f=N(p.yx*vec2(.22,.5)).a;al=mix(vec3(.50,.39,.27),vec3(.78,.69,.55),smoothstep(.25,.75,f*.5+a.r*.6));al*=mix(1.,.55,smoothstep(.70,.86,a.g));al*=1.-.86*inside;sp=.35;gl=26.;}
  else if(uM==2){al=mix(vec3(.15,.17,.19),vec3(.32,.345,.37),smoothstep(.2,.8,a.b*.5+a.r*.6));al=mix(al,vec3(.36,.27,.2),smoothstep(.58,.78,N(p*.24+.1).r)*.35);sp=.2+1.6*step(.95,b.b);gl=30.;}
+ if(uM==2)al*=1.-.75*inside*(1.-uChalk);
  float occ=1.-.5*min(d,1.)*(1.-uChalk);
  float px=(p.x-uTc.x)/uTs.x+.5;
- if(uM!=3){al=mix(al,vec3(.50,.05,.03)*(.75+.5*b.g),inside*smoothstep(0.,.05,uPaint*1.05-px)*.95);
-  float ch=smoothstep(.05,.3,d)*smoothstep(.34,.56,b.g*.65+a.g*.45+a.r*.1);al=mix(al,vec3(.86,.85,.8),ch*uChalk*.9);}
+ float red=uM==3?0.:inside*smoothstep(0.,.05,uPaint*1.05-px),ch=0.;
+ if(uM!=3){al=mix(al,vec3(.56,.05,.03)*(.75+.5*b.g),red*.95);
+  ch=smoothstep(.05,.3,d)*smoothstep(.26,.46,b.g*.65+a.g*.45+a.r*.1)*uChalk;al=mix(al,vec3(.92,.91,.86),ch*.95);}
  vec3 torch=vec3(1.,.55,.26)*(uM==1?2.2:3.1)*(1.-.62*uDawn),c;
  vec3 hv=normalize(l+vec3(0,0,1));float spec=pow(max(dot(n,hv),0.),gl)*sp*sh;
  vec3 moon=vec3(.42,.55,.8)*.085*max(dot(n,normalize(vec3(-.5,.75,.42))),0.);
@@ -83,6 +89,15 @@ void main(){
   float ed=smoothstep(.312,.300,abs(q.y));vec4 w=N(vec2(p.x*.6,p.y*.3+uTime*.02));
   c+=vec3(1.,.30,.05)*uMelt*(.35+1.7*smoothstep(.35,.7,w.r))*1.1;c=mix(vec3(.010,.007,.005)*(1.+att*2.),c,ed);}
  else c=al*(dif*torch*att*occ+moon*occ+sun*occ)+spec*torch*att*.35;
+ // Keep paint and chalk readable where the torch does not reach
+ c+=vec3(.16,.012,.006)*red+vec3(.17,.155,.13)*ch;
+ // Embers in the cut: hottest at the bottom of the groove and right behind the chisel
+ if(uGlow>0.){float hot=uCut<1.?exp(-max(0.,uCut*1.05-px)*7.):0.,co=N(p*1.4+vec2(0,uTime*.012)).r,
+  k=smoothstep(.12,.95,d),on=inside*min(1.,uGlow*1.3),coal=smoothstep(.32,.62,co*.6+a.g*.4),g=.6+.55*coal+hot*1.1;
+  c*=1.-(uAsp<.8?.72:.5)*uGlow*(1.-inside);
+  vec3 fire=mix(vec3(.34,.022,.004),vec3(1.25,.21,.022),k)*(.6+.7*b.g)+vec3(.95,.50,.12)*k*k*k*(.35+.65*coal);
+  c=mix(c,fire*g*(.75+.35*n.z),on);
+  c+=(al+.05)*vec3(1.,.27,.05)*halo(p)*uGlow*(.8+.4*coal+hot)*5.5*(1.-inside)*max(0.,.25+.75*n.z);}
  if(uM==1){float k=smoothstep(-.001,.0015,body(p));c=mix(vec3(.008,.0065,.006)+vec3(.03,.017,.009)*att,c,k);}
  c*=uLit;vec2 v=gl_FragCoord.xy/uR-.5;c*=1.-dot(v,v)*.75;
  c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(1./2.2));
@@ -156,13 +171,15 @@ function edt(f, w, h) {
 const texts = new Map();
 function runeTexture(text) {
   if (texts.has(text)) return texts.get(text);
+  // Drawn from outlines, not as canvas text: some WebKit builds give runes no width there
+  const {em, glyphs} = window.runeOutlines, gap = em * .07, list = [...text].map(ch => glyphs[ch]).filter(Boolean);
+  const wide = list.reduce((sum, g) => sum + g[0] + gap, 0) / em;
+  const size = Math.min(620, Math.floor(8000 / (wide + .3)));
   const c = document.createElement('canvas'), x = c.getContext('2d', {willReadFrequently: true});
-  x.font = '100px Runic'; x.letterSpacing = '7px';
-  const size = Math.min(620, Math.floor(8000 / (x.measureText(text).width + 30) * 100));
-  const font = `${size}px Runic`; x.font = font; x.letterSpacing = size * .07 + 'px';
   const pad = Math.ceil(size * .12), cap = size * .714;
-  const w = c.width = (Math.ceil(x.measureText(text).width + pad * 2) + 1) & ~1, h = c.height = (Math.ceil(cap + pad * 2) + 1) & ~1;
-  x.font = font; x.letterSpacing = size * .07 + 'px'; x.fillStyle = '#fff'; x.fillText(text, pad, pad + cap);
+  const w = c.width = (Math.ceil(wide * size + pad * 2) + 1) & ~1, h = c.height = (Math.ceil(cap + pad * 2) + 1) & ~1;
+  x.fillStyle = '#fff'; x.translate(pad, pad + cap); x.scale(size / em, -size / em);
+  for (const g of list) { x.fill(new Path2D(g[1])); x.translate(g[0] + gap, 0); }
   const px = x.getImageData(0, 0, w, h).data, f = new Float32Array(w * h);
   for (let i = 0; i < f.length; i++) f[i] = px[i * 4 + 3] > 127 ? 1e8 : 0;
   edt(f, w, h);
@@ -177,20 +194,21 @@ function runeTexture(text) {
   const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, W, Hh, 0, gl.RED, gl.FLOAT, out);
-  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_NEAREST], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
   const r = {t, asp: w / h, half: half / h};
   texts.set(text, r);
   return r;
 }
 
-// m: 0 granite, 1 bone, 2 schist, 3 gold. h: rune height, w: share of the width it may fill.
+// m: 0 granite, 1 bone, 2 schist, 3 gold. h: rune height, w: share of the width it may fill. glow: embers in the cut.
 const scenes = {
-  hero:  {m: 0, text: 'ᚹᚢᚱᛞᚨ', h: .46, w: .86, y: .17, cut: 0},
+  hero:  {m: 0, text: 'ᚹᚢᚱᛞᚨ', h: .46, w: .86, y: .17, cut: 0, glow: .6},
   comb:  {m: 1, text: 'ᚺᚨᚱᛃᚨ', h: .21, w: .66, y: .13, cut: 0},
   paint: {m: 2, text: 'ᚱᚢᚾᛟ ᚠᚨᛁᚺᛁᛞᛟ', h: .30, w: .88, y: .19, cut: 1, paint: 1},
   horn:  {m: 3, text: 'ᛖᚲ ᚺᛚᛖᚹᚨᚷᚨᛊᛏᛁᛉ ᚺᛟᛚᛏᛁᛃᚨᛉ ᚺᛟᚱᚾᚨ ᛏᚨᚹᛁᛞᛟ', h: .30, y: 0, cut: 1, pan: 1},
   hand:  {m: 2, text: 'ᚺᚨᛞᚢᛉ', h: .30, w: .8, y: .29, cut: 1, chalk: 1},
-  carve: {m: 0, text: 'ᚹᚢᛚᚠᚨᛉ', h: .36, w: .86, y: .2, cut: 0, dawn: 1},
+  carve: {m: 0, text: 'ᚹᚢᛚᚠᚨᛉ', h: .36, w: .86, y: .2, cut: 0, dawn: .5, glow: 1},
   end:   {m: 0, text: 'ᚹᚢᚱᛞᚨ', h: .46, w: .86, y: .2, cut: 1, paint: 2},
 };
 const els = [...document.querySelectorAll('.scene')];
@@ -239,7 +257,7 @@ film.draw = dt => {
     line.forEach((n, i) => n.classList.toggle('on', at >= spans[i][0] - .04));
   } else if (!still) { zoom = 1.03 + .05 * go; }
   if (lit > .25 && s.cut < 1) s.cut = still ? 1 : Math.min(1, s.cut + dt / (.42 * [...s.text].length));
-  const paint = s.paint === 2 ? 1 : s.paint ? ease(.12, .8, go) : 0;
+  const paint = s.paint === 2 ? 1 : s.paint ? ease(-.15, .6, go) : 0;
   // The torch follows the pointer, or wanders over the runes on its own
   let gx, gy;
   if (t - mouse.at < 5 && !still) { gx = mouse.x; gy = mouse.y; }
@@ -259,7 +277,7 @@ film.draw = dt => {
   gl.uniform3f(u.uL, light.x / zoom + cam[0], light.y / zoom + cam[1], (tall ? .16 : .24) + (flick - 1) * .12);
   gl.uniform1f(u.uHalf, tex.half * h); gl.uniform1i(u.uM, s.m); gl.uniform1f(u.uZoom, zoom); gl.uniform1f(u.uAsp, asp / zoom);
   gl.uniform1f(u.uLit, lit * flick); gl.uniform1f(u.uCut, s.cut); gl.uniform1f(u.uPaint, paint); gl.uniform1f(u.uChalk, s.chalk || 0);
-  gl.uniform1f(u.uMelt, melt); gl.uniform1f(u.uTime, still ? 0 : t % 600); gl.uniform1f(u.uDawn, s.dawn ? ease(.0, .75, go) : 0);
+  gl.uniform1f(u.uMelt, melt); gl.uniform1f(u.uTime, still ? 0 : t % 600); gl.uniform1f(u.uDawn, s.dawn ? s.dawn * ease(.0, .75, go) : 0); gl.uniform1f(u.uGlow, s.glow || 0);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
   if (!still) {
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(dust.p); const d = dust.u;
@@ -280,7 +298,7 @@ function loop(now) {
   }
   requestAnimationFrame(loop);
 }
-film.ready = document.fonts.load('80px Runic', 'ᚹ').then(() => {
+film.ready = Promise.resolve().then(() => {
   film.draw(0);
   // Prepare the later scenes while nothing else happens
   const rest = Object.values(scenes).map(s => s.text), idle = window.requestIdleCallback || (f => setTimeout(f, 60));
