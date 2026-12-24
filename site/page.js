@@ -56,18 +56,19 @@ for (const c of ['raven', 'fire', 'sea', 'friend', 'gold', 'winter', 'sister', '
 }
 
 // Map of the finds
-const finds = fetch('data/map.json?v=6').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const finds = fetch('data/map.json?v=7').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 Promise.all([words, finds]).then(([list, map]) => {
   const svg = $('map'), panel = $('find-panel'), byId = new Map(list.map(w => [w[0], w]));
   const draw = (tag, attrs, parent = svg) => { const n = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.append(n); return n; };
   draw('path', {class: 'land', d: map.land}); draw('path', {class: 'lake', d: map.lakes});
   const countries = Object.entries(map.names).map(([n, [x, y]]) => { const t = draw('text', {class: 'country', x, y}); t.textContent = n; return t; });
+  const title = places => places.length > 3 ? `${places.slice(0, 2).join(', ')} and ${places.length - 2} more` : places.join(', ');
   const spots = map.spots.map(s => {
-    const [cx, cy] = s.xy, near = s.finds.every(f => f.near), south = !!s.finds[0].src;
+    const [cx, cy] = s.xy, near = s.finds.every(f => f.near), south = !!s.finds[0].n;
     const dot = draw('circle', {class: 'spot' + (near ? ' near' : '') + (south ? ' south' : ''), cx, cy});
     // The points light up in the order the words were carved
     dot.style.transitionDelay = Math.round(((s.finds[0].from || 600) - 160) * 3.2) + 'ms';
-    return {...s, dot, south, name: [...new Set(s.finds.map(f => f.place.replace('engmose', 'Engmose')))].join(', '), words: new Set(s.finds.flatMap(f => f.words.map(w => w[0])))};
+    return {...s, dot, south, name: title([...new Set(s.finds.map(f => f.place.replace('engmose', 'Engmose')))]), words: new Set(s.finds.flatMap(f => f.words.map(w => w[0])))};
   });
   const ring = draw('circle', {class: 'ring'}), tag = draw('g', {class: 'maptag'}), back = draw('rect', {rx: 5, height: 28}, tag), name = draw('text', {x: 9, y: 19}, tag);
   let chosen = null, tagged = null, box = map.views.all, unit = 1, moving = 0;
@@ -98,7 +99,7 @@ Promise.all([words, finds]).then(([list, map]) => {
   };
 
   const cap = t => t[0].toUpperCase() + t.slice(1);
-  const when = f => !f.from ? 'date uncertain' : f.from === f.to ? 'about ' + f.from : `${f.from}–${f.to}`;
+  const when = f => !f.from && !f.to ? 'date uncertain' : !f.from ? 'before ' + f.to : f.from === f.to ? 'about ' + f.from : `${f.from}–${f.to}`;
   // “warrior” is the sense meant on the carvings and used on the rest of this page
   const sense = w => w[0] === 'harjaz-1' ? 'warrior; army' : w[2].length > 60 ? w[2].split(';')[0] : w[2];
   const inscription = (f, before = '') => { const a = el('a', before + f.sig); a.href = 'https://app.wurda.net/inscription/' + f.id; return a; };
@@ -109,10 +110,12 @@ Promise.all([words, finds]).then(([list, map]) => {
   const card = f => {
     const item = el('article'), ul = el('ul');
     item.append(el('p', `${cap(f.what)}, ${!f.of || f.what.includes(f.of) ? '' : f.of + ', '}${f.when || when(f)}`, 'what'), ul);
-    if (f.src) {
-      for (const [text, runes] of f.lines) { const li = el('li'), say = el('p'); say.append(el('b', text)); li.append(el('span', runes, 'r'), say); ul.append(li); }
-      const [book, url] = books[f.src], a = el('a', book); a.href = url;
-      const from = el('p', 'Reading: ', 'what'); from.append(a); item.append(el('p', f.says + '.'), from); return item;
+    if (f.n) {
+      for (const [text, runes] of f.lines) { const li = el('li'), say = el('p'); say.append(el('b', text)); if (runes) li.append(el('span', runes, 'r')); li.append(say); ul.append(li); }
+      if (!f.lines.length) item.append(el('p', 'The runes can no longer be read.'));
+      if (f.says) item.append(el('p', `Translation: ${f.says}`));
+      if (f.note) { const [book, url] = books[f.note[1]], a = el('a', book), p = el('p', f.note[0] + '. '); a.href = url; p.append(a); item.append(p); }
+      const a = el('a', `Open ${f.sig} in RuneS`); a.href = 'https://www.runesdb.de/en/find/' + f.n; item.append(a); return item;
     }
     for (const [id, text, runes, part] of f.words) {
       const w = byId.get(id), li = el('li'), say = el('p'), a = el('a', show(w[1]));

@@ -5,7 +5,7 @@ Usage: python3 build-map.py <wurda-inscriptions checkout> <coordinates.sqlite3> 
 - Inscriptions and their links to words: wurda-inscriptions (Rundata, ODbL). Only accepted links are used.
 - Coordinates: Rundata, read from the copy that rundata-net ships. PLACED below holds the few it lacks or
   has in the wrong parish; those are the village or parish, and are marked as approximate on the map.
-- Germany and its neighbours: continent.tsv beside this script, with its sources.
+- Germany and its neighbours: south.tsv, which south.py takes from the RuneS database, and notes.tsv.
 - Land and lakes: Natural Earth 1:10m (public domain).
 Needs shapely."""
 import glob, json, math, pathlib, re, sqlite3, subprocess, sys
@@ -89,30 +89,56 @@ for f in sorted(glob.glob(f"{src}/inscriptions/*.json")):
     row["xy"] = [round(v, 1) for v in xy(pos[1], pos[0])]
     finds.append(row)
 
-def runes(text):
-    out = []
-    for w in text.split():
-        got = json.loads(subprocess.run([WURDA, "translit", "--reverse", w, "--json"], capture_output=True, text=True).stdout)
-        assert got["ok"], (w, got["error"])
-        out.append(got["result"]["output"])
-    return " ".join(out)
-for l in open(pathlib.Path(__file__).with_name("continent.tsv")):
-    if l.startswith("#"): continue
-    land, place, what, of, date, year, text, says, lat, lon, source = l.rstrip("\n").split("\t")
-    finds.append({"place": place, "what": what, "of": of, "when": date, "from": int(year), "near": 0, "words": [], "says": says, "src": source,
-                  "lines": [[t, runes(t)] for t in text.split(" / ")], "xy": [round(v, 1) for v in xy(float(lon), float(lat))]})
+# Germany and its neighbours. RuneS writes (a) for an uncertain rune, (1?) for one that cannot be read, [...] for
+# a lost part, 1Z for a mark that is no rune, | for a new line, a raised mark between words. Here: "..." for what cannot be read.
+def plain(line):
+    line = re.sub(r"\(0-\d\?\)|\(\d[ZO]( \d[?ZO])*\)|\^|\*", "", line)
+    line = re.sub(r"N\b|N(?=u\))", "\u2026", line.replace("(u/V)", "(u)"))  # N: a rune, but which one is unknown
+    line = re.sub(r"\[[^\]]*\]|\]|\[|\(\?\)|\.+", "\u2026", line)
+    def part(m):
+        t = re.sub(r"\d+(-\d*)?[?ZO]*", "\u2026", m[1]); return re.sub(r"[ ?\u02c8]+", "", t)
+    line = re.sub(r"\(([^)]*)\)", part, line).replace("?", "\u2026")
+    line = re.sub(r"\u2026+", "\u2026", re.sub(r"[\u02c8:]", " ", line))
+    return " ".join(line.split())
+def runes(line, family):
+    if re.match("R-|.*Fri[sS]", family): return ""  # Frisian runes: no script for them in Wurda yet
+    if re.search("[^a-z\u00fe\u00ef\u014b \u2026]", line): return ""  # Latin letters
+    def one(m):
+        got = json.loads(subprocess.run([WURDA, "translit", "--reverse", m[0], "--json"], capture_output=True, text=True).stdout)
+        assert got["ok"], (m[0], got["error"]); return got["result"]["output"]
+    return re.sub("[a-z\u00fe\u00ef\u014b]+", one, line)
+def tsv(name):
+    return [l.rstrip("\n").split("\t") for l in open(pathlib.Path(__file__).with_name(name)) if not l.startswith("#")]
+notes = {n: (text, source) for n, text, source in tsv("notes.tsv")}
+RENAME = {"Raum Debrecen": "Near Debrecen", "Wurt Hitsum": "Hitsum"}
+beyond = homeless = 0
+for number, sig, title, of, start, end, lat, lon, text, says in tsv("south.tsv")[1:]:
+    # Berlin is where SG-122 was bought; its find spot is unknown
+    if not lat or sig == "SG-122": homeless += 1; continue
+    place, what = title.split(", ")[0], title.split(", ")[-1].replace("Siebl\u00f6ffel", "strainer spoon").split("/r\u00fan")[0].split(" (Alm")[0]
+    place = re.sub(r" \(I+\)", "", RENAME.get(place, place)); x, y = xy(float(lon), float(lat))
+    if not (AX + 12 < x < AX + AW - 12 and AY < y < AY + AH - 12): beyond += 1; continue
+    lines = [plain(l) for l in re.split(r"[|\u2016]", text)]
+    lines = [l for l in lines if re.search(r"\w", l)]
+    says = re.sub(r"^\?PN$", "Perhaps a name", re.sub(r"^PN ", "The name ", says)).strip().rstrip(".")
+    row = {"n": int(number), "sig": sig, "place": place, "what": what, "of": of, "from": int(start or 0) or None, "to": int(end or 0) or None,
+           "near": 0, "words": [], "says": says, "lines": [[l, runes(l, sig)] for l in lines],
+           "xy": [round(x, 1), round(y, 1)]}
+    if number in notes: row["note"] = notes.pop(number)
+    finds.append(row)
+assert not notes, notes
 
 # Finds closer together than a fingertip share one point
 spots = []
 for r in sorted(finds, key=lambda r: (r["from"] or 9999)):
-    s = next((s for s in spots if math.dist(s["xy"], r["xy"]) < 12 and ("src" in s["finds"][0]) == ("src" in r)), None)
+    s = next((s for s in spots if math.dist(s["xy"], r["xy"]) < 12 and ("n" in s["finds"][0]) == ("n" in r)), None)
     if s: s["finds"].append(r)
     else: spots.append({"xy": r["xy"], "finds": [r]})
 for s in spots:
     for r in s["finds"]: del r["xy"]
 used = {w[0] for r in finds + nowhere for w in r["words"]}
 names = {n: [round(v) for v in xy(*at)] for n, at in {"Norway": (3.0, 62.9), "Sweden": (15.6, 61.6), "Denmark": (6.2, 56.3), "Germany": (13.6, 51.75)}.items()}
-data = {"views": VIEWS, "names": names, "land": path("ne_10m_land", 9), "lakes": path("ne_10m_lakes", 14), "spots": spots, "nowhere": nowhere}
+data = {"views": VIEWS, "names": names, "land": path("ne_10m_land", 9), "lakes": path("ne_10m_lakes", 14), "spots": spots, "nowhere": nowhere, "beyond": beyond, "homeless": homeless}
 json.dump(data, open(out, "w"), ensure_ascii=False, separators=(",", ":"))
 assert used == {k.split("/")[1] for k, w in words.items() if w[5]}, "the carved words here and in words.json differ"
-print(len(finds), "placed,", len(nowhere), "without a place,", len(spots), "points,", len(used), "words,", len(json.dumps(data)) // 1000, "kB")
+print(len(finds), "placed,", len(nowhere), "without a place,", len(spots), "points,", len(used), "words,", len(json.dumps(data)) // 1000, "kB,", beyond, "beyond the map,", homeless, "homeless")
