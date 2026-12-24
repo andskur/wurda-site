@@ -7,7 +7,7 @@ The landing page for [Wurda](https://github.com/andskur/wurda), an open system f
 - `film.js`: one WebGL2 canvas. Each scene is a height map lit by a torch. Runes become a distance field, so the grooves have a V profile.
 - `page.js`: word lookup, the map of finds, the tree lines and the copy button.
 - `data/words.json`: made by `tools/build-words.py` from the released packs (lexicon 2026.10.01-3, inscriptions 2026.12.20-1). Rebuild it after a data release and update the numbers in `index.html`.
-- `data/map.json`: where the carved words were found, made by `tools/build-map.py`. Ten finds without a usable coordinate in Rundata are placed by village or parish; they are listed in the script and drawn hollow.
+- `data/map.json`: where the carved words were found, made by `tools/build-map.py`. Ten finds without a usable coordinate in Rundata are placed by village or parish; they are listed in the script and drawn hollow. Finds from Germany and its neighbours are not in the released packs; they come from `tools/continent.tsv`, with a source for each reading.
 - `fonts/WurdaCarved.woff2`: the title font, drawn for this site by `tools/build-title-font.py`. It cuts Latin letters the way runes are cut: straight strokes, no level bars. It has only basic Latin letters, so keep words with ą, ǫ or þ in the serif.
 - `shots/`: screenshots of the web app.
 - Keep section backgrounds on `.band`, not on `.paper`: one very large opaque block makes Chromium drop the canvas behind it.
@@ -17,5 +17,6 @@ The landing page for [Wurda](https://github.com/andskur/wurda), an open system f
 - Dictionary data: English Wiktionary contributors via kaikki.org (wiktextract; Tatu Ylonen, LREC 2022) and Wurda contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Inscriptions: based on the Scandinavian Runic-text Database, Uppsala University, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
   `data/map.json` is derived from it and is offered under the same licence.
+- Finds in Germany and its neighbours: J. H. Looijenga, *Runes around the North Sea and on the Continent AD 150–700* (Groningen, 1997), and G. Köbler, *Runeninschriften*. Town coordinates: GeoNames, CC BY 4.0, and Wikipedia.
 - Map outline: [Natural Earth](https://www.naturalearthdata.com/), public domain.
 - Other fonts: SIL Open Font License 1.1, see `site/fonts/FONT-NOTICES.md`.

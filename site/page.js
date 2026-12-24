@@ -56,31 +56,42 @@ for (const c of ['raven', 'fire', 'sea', 'friend', 'gold', 'winter', 'sister', '
 }
 
 // Map of the finds
-const finds = fetch('data/map.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const finds = fetch('data/map.json?v=6').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 Promise.all([words, finds]).then(([list, map]) => {
   const svg = $('map'), panel = $('find-panel'), byId = new Map(list.map(w => [w[0], w]));
   const draw = (tag, attrs, parent = svg) => { const n = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.append(n); return n; };
-  svg.setAttribute('viewBox', `0 0 ${map.w} ${map.h}`);
   draw('path', {class: 'land', d: map.land}); draw('path', {class: 'lake', d: map.lakes});
-  for (const [name, x, y] of [['Norway', 330, 470], ['Sweden', 720, 480], ['Denmark', 150, 1010]]) draw('text', {class: 'country', x, y}).textContent = name;
-
-  const place = s => [...new Set(s.finds.map(f => f.place.replace('engmose', 'Engmose')))].join(', ');
+  const countries = Object.entries(map.names).map(([n, [x, y]]) => { const t = draw('text', {class: 'country', x, y}); t.textContent = n; return t; });
   const spots = map.spots.map(s => {
-    const [cx, cy] = s.xy, near = s.finds.every(f => f.near);
-    const dot = draw('circle', {class: near ? 'spot near' : 'spot', cx, cy, r: 8 + Math.min(3, s.finds.length - 1) * 2});
+    const [cx, cy] = s.xy, near = s.finds.every(f => f.near), south = !!s.finds[0].src;
+    const dot = draw('circle', {class: 'spot' + (near ? ' near' : '') + (south ? ' south' : ''), cx, cy});
     // The points light up in the order the words were carved
     dot.style.transitionDelay = Math.round(((s.finds[0].from || 600) - 160) * 3.2) + 'ms';
-    return {...s, dot, name: place(s), words: new Set(s.finds.flatMap(f => f.words.map(w => w[0])))};
+    return {...s, dot, south, name: [...new Set(s.finds.map(f => f.place.replace('engmose', 'Engmose')))].join(', '), words: new Set(s.finds.flatMap(f => f.words.map(w => w[0])))};
   });
-  const ring = draw('circle', {class: 'ring', r: 21}), tag = draw('g', {class: 'maptag'}), back = draw('rect', {rx: 8, height: 44}, tag), name = draw('text', {x: 14, y: 30}, tag);
-  let chosen = null;
+  const ring = draw('circle', {class: 'ring'}), tag = draw('g', {class: 'maptag'}), back = draw('rect', {rx: 5, height: 28}, tag), name = draw('text', {x: 9, y: 19}, tag);
+  let chosen = null, tagged = null, box = map.views.all, unit = 1, moving = 0;
   const point = s => {
-    tag.style.display = s ? '' : 'none'; if (!s) return;
-    name.textContent = s.name; const w = name.getComputedTextLength() + 28, [x, y] = s.xy; back.setAttribute('width', w);
-    // The map shrinks on a phone, so the label grows to stay readable
-    const k = Math.max(1, Math.min(2, map.w / 1.6 / (svg.clientWidth || map.w)));
-    tag.setAttribute('transform', `translate(${Math.min(map.w - w * k - 4, Math.max(4, x - w * k / 2))} ${y < 44 * k + 40 ? y + 30 : y - 44 * k - 30}) scale(${k})`);
+    tagged = s; tag.style.display = s ? '' : 'none'; if (!s) return;
+    name.textContent = s.name; const w = name.getComputedTextLength() + 18, [x, y] = s.xy, [vx, vy, vw] = box; back.setAttribute('width', w);
+    tag.setAttribute('transform', `translate(${Math.min(vx + vw - (w + 3) * unit, Math.max(vx + 3 * unit, x - w * unit / 2))} ${y - vy < 52 * unit ? y + 18 * unit : y - 46 * unit}) scale(${unit})`);
   };
+  // Points and labels keep their size on the screen while the map zooms
+  const fit = () => {
+    svg.setAttribute('viewBox', box.join(' ')); unit = box[2] / (svg.getBoundingClientRect().height * box[2] / box[3] || box[2]);
+    const wide = box[2] > map.views.north[2] * 1.4 ? (svg.clientWidth < 500 ? .62 : .8) : svg.clientWidth < 500 ? .85 : 1;
+    for (const s of spots) s.dot.setAttribute('r', (5.4 + Math.min(3, s.finds.length - 1)) * unit * wide);
+    for (const t of countries) t.setAttribute('font-size', 17 * unit);
+    ring.setAttribute('r', 13 * unit); point(tagged);
+  };
+  const go = (view, now) => {
+    const to = map.views[view], from = box, start = performance.now(); cancelAnimationFrame(moving);
+    for (const b of $('views').children) b.setAttribute('aria-pressed', b.dataset.view === view);
+    if (now || matchMedia('(prefers-reduced-motion: reduce)').matches) { box = to; return fit(); }
+    const step = t => { const k = Math.min(1, Math.max(0, (t - start) / 700)), e = k * k * (3 - 2 * k); box = to.map((v, i) => from[i] + (v - from[i]) * e); fit(); if (k < 1) moving = requestAnimationFrame(step); };
+    moving = requestAnimationFrame(step);
+  };
+  const inView = s => { const [x, y, w, h] = box; return s.xy[0] > x && s.xy[0] < x + w && s.xy[1] > y && s.xy[1] < y + h; };
   const mark = id => {
     for (const s of spots) s.dot.classList.toggle('dim', !!id && !s.words.has(id));
     for (const b of document.querySelectorAll('[data-word]')) b.setAttribute('aria-pressed', b.dataset.word === id);
@@ -91,25 +102,34 @@ Promise.all([words, finds]).then(([list, map]) => {
   // “warrior” is the sense meant on the carvings and used on the rest of this page
   const sense = w => w[0] === 'harjaz-1' ? 'warrior; army' : w[2].length > 60 ? w[2].split(';')[0] : w[2];
   const inscription = (f, before = '') => { const a = el('a', before + f.sig); a.href = 'https://app.wurda.net/inscription/' + f.id; return a; };
+  const books = {
+    L: ['Looijenga 1997', 'https://research.rug.nl/files/3230056/c7.pdf'], N: ['Looijenga 1997', 'https://www.arild-hauge.com/PDF/Runes-around-north-sea-c9.pdf'],
+    K: ['Köbler, Runeninschriften', 'https://www.koeblergerhard.de/Fontes/Runeninschriften.htm'],
+  };
   const card = f => {
-    const box = el('article'), ul = el('ul');
-    box.append(el('p', `${cap(f.what)}, ${f.what.includes(f.of) ? '' : f.of + ', '}${when(f)}`, 'what'), ul);
+    const item = el('article'), ul = el('ul');
+    item.append(el('p', `${cap(f.what)}, ${!f.of || f.what.includes(f.of) ? '' : f.of + ', '}${f.when || when(f)}`, 'what'), ul);
+    if (f.src) {
+      for (const [text, runes] of f.lines) { const li = el('li'), say = el('p'); say.append(el('b', text)); li.append(el('span', runes, 'r'), say); ul.append(li); }
+      const [book, url] = books[f.src], a = el('a', book); a.href = url;
+      const from = el('p', 'Reading: ', 'what'); from.append(a); item.append(el('p', f.says + '.'), from); return item;
+    }
     for (const [id, text, runes, part] of f.words) {
       const w = byId.get(id), li = el('li'), say = el('p'), a = el('a', show(w[1]));
       a.href = link(id); say.append(el('b', text), part ? ', with the word ' : ', the word ', a, ` “${sense(w)}”`);
       li.append(el('span', runes, 'r'), say); ul.append(li);
     }
-    box.append(inscription(f, 'Open inscription ')); return box;
+    item.append(inscription(f, 'Open inscription ')); return item;
   };
   const choose = s => {
-    chosen = s; mark(null); point(s);
+    chosen = s; mark(null); if (!inView(s)) go(s.south ? 'south' : 'north'); point(s);
     ring.style.display = ''; ring.setAttribute('cx', s.xy[0]); ring.setAttribute('cy', s.xy[1]);
     const several = new Set(s.finds.map(f => f.place)).size > 1;
     panel.replaceChildren(el('h3', s.name), ...s.finds.map(f => { const c = card(f); if (several) c.prepend(el('h4', f.place)); return c; }));
   };
   const chooseWord = id => {
     const w = byId.get(id), on = spots.filter(s => s.words.has(id)), lost = map.nowhere.filter(f => f.words.some(x => x[0] === id));
-    chosen = null; point(null); ring.style.display = 'none'; mark(id);
+    chosen = null; point(null); ring.style.display = 'none'; mark(id); if (on.length && !on.every(inView)) go('north');
     const open = el('a', 'Open the word'); open.href = link(id);
     const where = el('p', on.length ? `Found at ${on.length === 1 ? 'one point' : on.length + ' points'} on the map` : 'The place where it was found is not known', 'what'), row = el('p', '', 'places');
     for (const s of on) { const b = el('button', s.name); b.type = 'button'; b.onclick = () => { choose(s); see(); }; row.append(b); }
@@ -121,8 +141,8 @@ Promise.all([words, finds]).then(([list, map]) => {
   // On a phone the words sit below the answer, so bring it back into view
   const see = () => { if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView({block: 'start'}); };
   const nearest = e => {
-    const b = svg.getBoundingClientRect(), k = map.w / b.width, x = (e.clientX - b.left) * k, y = (e.clientY - b.top) * k;
-    let got = null, d = Math.max(30, 26 * k); // at least a fingertip wide on a phone
+    const b = svg.getBoundingClientRect(), x = box[0] + (e.clientX - b.left - (b.width - box[2] / unit) / 2) * unit, y = box[1] + (e.clientY - b.top) * unit;
+    let got = null, d = 24 * unit; // about a fingertip
     for (const s of spots) { const q = Math.hypot(s.xy[0] - x, s.xy[1] - y); if (q < d) { d = q; got = s; } }
     return got;
   };
@@ -133,6 +153,11 @@ Promise.all([words, finds]).then(([list, map]) => {
   const button = id => { const b = el('button', show(byId.get(id)[1])); b.type = 'button'; b.dataset.word = id; b.title = byId.get(id)[2]; b.onclick = () => { chooseWord(id); see(); }; return b; };
   for (const id of ['alu-1', 'runo-1', 'erlaz-1', 'laukaz-1', 'harjaz-1', 'hurna-1', 'swester-1', 'hrabnaz-1']) $('mapwords').append(button(id));
   for (const w of list) if (w[5]) $('carved').append(button(w[0]));
+  for (const [view, text] of [['all', 'Everything'], ['north', 'The north'], ['south', 'Germany and around']]) {
+    const b = el('button', text); b.type = 'button'; b.dataset.view = view; b.onclick = () => go(view); $('views').append(b);
+  }
+  go('all', true); let wide = 0;
+  new ResizeObserver(() => { if (svg.clientWidth !== wide) { wide = svg.clientWidth; fit(); } }).observe(svg);
   choose(spots.find(s => s.finds.some(f => f.id === 'dr-12')));
   document.fonts.ready.then(() => point(chosen));
   new IntersectionObserver((seen, io) => { if (seen.some(x => x.isIntersecting)) { svg.classList.add('in'); io.disconnect(); setTimeout(() => { for (const s of spots) s.dot.style.transitionDelay = ''; }, 2600); } }, {threshold: .15}).observe(svg);

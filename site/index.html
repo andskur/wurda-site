@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/NotoSansRunic-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SourceSerif4-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#lookup">Skip to the word lookup</a>
@@ -159,10 +159,12 @@
     <div class="findtext">
       <h2>Where the words were carved</h2>
       <p>The first dictionary, Proto-Germanic, has 5,764 entries. So far, 75 of them are linked to early inscriptions, 82 in all, on stones, combs, brooches and gold. The rest are reconstructed, and Wurda says so on every word.</p>
+      <p class="key"><span><b class="k1"></b>Linked to a word in Wurda</span><span><b class="k2"></b>Germany and its neighbours, not in Wurda yet</span></p>
     </div>
     <figure class="findmap">
-      <svg id="map" role="img" aria-label="Map of Norway, Sweden and Denmark with the places where carved words were found. The word buttons on this page list the same places."></svg>
-      <figcaption>Hollow points are placed by village or parish, because the exact spot is not recorded. Four more finds have no known place.</figcaption>
+      <div class="views" id="views" role="group" aria-label="Part of the map"></div>
+      <svg id="map" role="img" aria-label="Map of northern Europe with the places where early runes were found. The word buttons on this page list the places in the north."></svg>
+      <figcaption>Hollow and dark points are placed by village, town or parish. Four more finds from the north have no known place.</figcaption>
     </figure>
     <div class="findside">
       <p class="hint">Choose a point on the map, or start with a word.</p>
@@ -284,13 +286,13 @@ n before d is not written</pre>
       <a class="btn" href="https://app.wurda.net">Open the dictionary</a>
     </div>
     <footer>
-      <p>Dictionary data from English Wiktionary contributors via <a href="https://kaikki.org/dictionary/">kaikki.org</a> (wiktextract; Tatu Ylonen, LREC 2022) and Wurda contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Inscriptions based on the <a href="https://www.uu.se/institution/nordiska-sprak/forskning/projekt/samnordisk-runtextdatabas">Scandinavian Runic-text Database</a>, Uppsala University, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>. The story of the horn: <a href="https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-late-iron-age/the-golden-horns">National Museum of Denmark</a>. Map: places from Rundata, land from <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Age of the comb: <a href="https://en.wikipedia.org/wiki/Vimose_inscriptions">Vimose inscriptions</a>.</p>
+      <p>Dictionary data from English Wiktionary contributors via <a href="https://kaikki.org/dictionary/">kaikki.org</a> (wiktextract; Tatu Ylonen, LREC 2022) and Wurda contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Inscriptions based on the <a href="https://www.uu.se/institution/nordiska-sprak/forskning/projekt/samnordisk-runtextdatabas">Scandinavian Runic-text Database</a>, Uppsala University, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>. The story of the horn: <a href="https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-late-iron-age/the-golden-horns">National Museum of Denmark</a>. Finds in Germany and around it: T. Looijenga, <i>Runes around the North Sea and on the Continent</i> (Groningen, 1997), and G. Köbler. Map: places from Rundata and <a href="https://www.geonames.org/">GeoNames</a>, land from <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Age of the comb: <a href="https://en.wikipedia.org/wiki/Vimose_inscriptions">Vimose inscriptions</a>.</p>
       <p>The stone, comb and horn on this page are drawn by code. They are not photographs, and the letter shapes are a modern font.</p>
     </footer>
   </div>
 </section>
 </main>
-<script src="film.js?v=4"></script>
-<script src="page.js?v=4"></script>
+<script src="film.js?v=6"></script>
+<script src="page.js?v=6"></script>
 </body>
 </html>

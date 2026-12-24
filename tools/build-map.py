@@ -5,9 +5,10 @@ Usage: python3 build-map.py <wurda-inscriptions checkout> <coordinates.sqlite3> 
 - Inscriptions and their links to words: wurda-inscriptions (Rundata, ODbL). Only accepted links are used.
 - Coordinates: Rundata, read from the copy that rundata-net ships. PLACED below holds the few it lacks or
   has in the wrong parish; those are the village or parish, and are marked as approximate on the map.
+- Germany and its neighbours: continent.tsv beside this script, with its sources.
 - Land and lakes: Natural Earth 1:10m (public domain).
 Needs shapely."""
-import glob, json, math, re, sqlite3, subprocess, sys
+import glob, json, math, pathlib, re, sqlite3, subprocess, sys
 from shapely.geometry import box, shape
 from shapely import transform
 from shapely.ops import unary_union
@@ -27,30 +28,30 @@ PLACED = {
     "DR IK135": (56.3874, 10.0845),    # Ølst
     "DR IK166": (55.2430, 9.2630),     # Skrydstrup, 3 km west of Vojens
 }
-WEST, EAST, SOUTH, NORTH = 4.2, 19.4, 54.35, 64.15
-WIDTH = 1000
-
-# Lambert conformal conic, as on most maps of the region
-P1, P2, P0, L0 = (math.radians(v) for v in (56, 62, 59, 11.5))
+# Lambert conformal conic, as on most maps of northern Europe
+P1, P2, P0, L0 = (math.radians(v) for v in (50, 62, 56, 11))
 _t = lambda p: math.tan(math.pi / 4 + p / 2)
 N = math.log(math.cos(P1) / math.cos(P2)) / math.log(_t(P2) / _t(P1))
 F = math.cos(P1) * _t(P1) ** N / N
-def raw(lon, lat):
-    r, a = F / _t(math.radians(lat)) ** N, N * (math.radians(lon) - L0)
-    return r * math.sin(a), r * math.cos(a) - F / _t(P0) ** N
-edge = [raw(lon, lat) for lon in (WEST, L0 * 180 / math.pi, EAST) for lat in (SOUTH, NORTH)]
-X0, X1 = raw(WEST + .3, 59)[0], raw(EAST - .6, 57.5)[0]
-Y0, Y1 = raw(11.5, NORTH)[1], raw(11.5, SOUTH)[1]
-K = WIDTH / (X1 - X0); HEIGHT = round((Y1 - Y0) * K)
+K = 6000  # map units per earth radius
 def xy(lon, lat):
-    x, y = raw(lon, lat); return (x - X0) * K, (y - Y0) * K
+    r, a = F / _t(math.radians(lat)) ** N, N * (math.radians(lon) - L0)
+    return r * math.sin(a) * K, (r * math.cos(a) - F / _t(P0) ** N) * K
+
+# The three views of the map: centre and height. All have the same shape.
+SHAPE = .78
+def view(lon, top, bottom):
+    x, y0, y1 = xy(lon, 60)[0], xy(11, top)[1], xy(11, bottom)[1]
+    h = y1 - y0; return [round(v) for v in (x - h * SHAPE / 2, y0, h * SHAPE, h)]
+VIEWS = {"all": view(11.6, 64.6, 44.9), "north": view(11.9, 64.3, 54.3), "south": view(12.35, 58.0, 44.9)}
+AX, AY, AW, AH = VIEWS["all"]
 
 def path(name, least):
-    area = box(WEST - 6, SOUTH - 2, EAST + 8, NORTH + 2)
+    area = box(-15, 42, 40, 70)
     parts = [shape(f["geometry"]).buffer(0).intersection(area) for f in json.load(open(f"{ne}/{name}.json"))["features"]
              if shape(f["geometry"]).intersects(area)]
     flat = transform(unary_union(parts).segmentize(.2), lambda pts: [xy(a, b) for a, b in pts])
-    flat = flat.buffer(0).intersection(box(0, 0, WIDTH, HEIGHT)).simplify(.7)
+    flat = flat.buffer(0).intersection(box(AX - 60, AY, AX + AW + 60, AY + AH)).simplify(1)
     d = []
     for g in getattr(flat, "geoms", [flat]):
         if g.geom_type != "Polygon" or g.area < least: continue
@@ -88,16 +89,30 @@ for f in sorted(glob.glob(f"{src}/inscriptions/*.json")):
     row["xy"] = [round(v, 1) for v in xy(pos[1], pos[0])]
     finds.append(row)
 
+def runes(text):
+    out = []
+    for w in text.split():
+        got = json.loads(subprocess.run([WURDA, "translit", "--reverse", w, "--json"], capture_output=True, text=True).stdout)
+        assert got["ok"], (w, got["error"])
+        out.append(got["result"]["output"])
+    return " ".join(out)
+for l in open(pathlib.Path(__file__).with_name("continent.tsv")):
+    if l.startswith("#"): continue
+    land, place, what, of, date, year, text, says, lat, lon, source = l.rstrip("\n").split("\t")
+    finds.append({"place": place, "what": what, "of": of, "when": date, "from": int(year), "near": 0, "words": [], "says": says, "src": source,
+                  "lines": [[t, runes(t)] for t in text.split(" / ")], "xy": [round(v, 1) for v in xy(float(lon), float(lat))]})
+
 # Finds closer together than a fingertip share one point
 spots = []
 for r in sorted(finds, key=lambda r: (r["from"] or 9999)):
-    s = next((s for s in spots if math.dist(s["xy"], r["xy"]) < 15), None)
+    s = next((s for s in spots if math.dist(s["xy"], r["xy"]) < 12 and ("src" in s["finds"][0]) == ("src" in r)), None)
     if s: s["finds"].append(r)
     else: spots.append({"xy": r["xy"], "finds": [r]})
 for s in spots:
     for r in s["finds"]: del r["xy"]
 used = {w[0] for r in finds + nowhere for w in r["words"]}
-data = {"w": WIDTH, "h": HEIGHT, "land": path("ne_10m_land", 5), "lakes": path("ne_10m_lakes", 12), "spots": spots, "nowhere": nowhere}
+names = {n: [round(v) for v in xy(*at)] for n, at in {"Norway": (3.0, 62.9), "Sweden": (15.6, 61.6), "Denmark": (6.2, 56.3), "Germany": (13.6, 51.75)}.items()}
+data = {"views": VIEWS, "names": names, "land": path("ne_10m_land", 9), "lakes": path("ne_10m_lakes", 14), "spots": spots, "nowhere": nowhere}
 json.dump(data, open(out, "w"), ensure_ascii=False, separators=(",", ":"))
 assert used == {k.split("/")[1] for k, w in words.items() if w[5]}, "the carved words here and in words.json differ"
-print(len(finds), "placed,", len(nowhere), "without a place,", len(spots), "points,", len(used), "words,", HEIGHT, "high,", len(json.dumps(data)) // 1000, "kB")
+print(len(finds), "placed,", len(nowhere), "without a place,", len(spots), "points,", len(used), "words,", len(json.dumps(data)) // 1000, "kB")
