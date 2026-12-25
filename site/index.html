@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/NotoSansRunic-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SourceSerif4-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <a class="skip" href="#lookup">Skip to the word lookup</a>
@@ -28,10 +28,18 @@
   <a class="mark" href="#top"><img src="favicon.svg" alt="" width="34" height="34">Wurda</a>
   <nav aria-label="Main">
     <a href="#languages">Languages</a>
-    <a href="#live">What’s live</a>
-    <a href="#build">Build with it</a>
-    <a href="https://github.com/andskur/wurda">GitHub</a>
+    <a href="web/">Web app</a>
+    <a href="engine/">Engine</a>
+    <a href="cli/">Command line</a>
+    <a href="https://andskur.com/wurda/">Docs</a>
     <a class="btn small" href="https://app.wurda.net">Open Wurda</a>
+    <details class="menu"><summary>Menu</summary><div>
+      <a href="#languages">Languages</a>
+      <a href="web/">Web app</a>
+      <a href="engine/">Engine</a>
+      <a href="cli/">Command line</a>
+      <a href="https://andskur.com/wurda/">Docs</a>
+    </div></details>
   </nav>
 </header>
 
@@ -179,7 +187,7 @@
   <div class="wrap">
     <div class="two">
       <h2>One page holds a word’s whole life</h2>
-      <p>Meaning, runes, every form, its older root and the words it became. It loads once and then works in your browser, with no account, no ads and no tracking.</p>
+      <p>Meaning, runes, every form, its older root and the words it became. It loads once and then works in your browser, with no account, no ads and no tracking. <a href="web/">See the whole web app</a></p>
     </div>
     <a class="shot" href="https://app.wurda.net/entry/gem-pro%2Fharjaz-1"><picture><source media="(max-width:700px)" srcset="shots/entry-phone.jpg"><img src="shots/entry.jpg" alt="The Wurda entry for harjaz with its runes, attested label, inscriptions and table of forms" width="2400" height="1500" loading="lazy"></picture></a>
   </div>
@@ -253,7 +261,9 @@
       <h2>The whole engine is open</h2>
       <p>Wurda is written in Rust and runs in a terminal, a browser or a Swift app. Take the parts you need. The engine code is MPL-2.0, and the data packs are signed.</p>
       <ul class="links">
-        <li><a href="https://github.com/andskur/wurda">Rust library and command line</a></li>
+        <li><a href="engine/">How the four engines work</a></li>
+        <li><a href="cli/">The command line</a></li>
+        <li><a href="https://github.com/andskur/wurda">Source code on GitHub</a></li>
         <li><a href="https://github.com/andskur/wurda-swift">Swift package</a></li>
         <li><a href="https://github.com/andskur/wurda-lexicon-data">Dictionary data</a></li>
         <li><a href="https://github.com/andskur/wurda-inscriptions">Inscriptions data</a></li>
@@ -292,8 +302,8 @@ n before d is not written</pre>
   </div>
 </section>
 </main>
-<script src="data/runes.js?v=10"></script>
-<script src="film.js?v=10"></script>
-<script src="page.js?v=10"></script>
+<script src="data/runes.js?v=11"></script>
+<script src="film.js?v=11"></script>
+<script src="page.js?v=11"></script>
 </body>
 </html>

@@ -245,6 +245,15 @@ const scenes = {
   horn:  {m: 3, text: 'ᛖᚲ ᚺᛚᛖᚹᚨᚷᚨᛊᛏᛁᛉ ᚺᛟᛚᛏᛁᛃᚨᛉ ᚺᛟᚱᚾᚨ ᛏᚨᚹᛁᛞᛟ', h: .30, y: 0, cut: 1, pan: 1},
   hand:  {m: 2, text: 'ᚺᚨᛞᚢᛉ', h: .30, w: .8, y: .29, cut: 1, chalk: 1},
   carve: {m: 0, text: 'ᚹᚢᛚᚠᚨᛉ', h: .36, w: .86, y: .2, cut: 0, dawn: .5, glow: 1},
+  // The other pages
+  smith:   {m: 0, text: 'ᛊᛗᛁᚦᚨᛉ', h: .4, w: .84, y: .2, cut: 0, glow: .6},
+  lexicon: {m: 2, text: 'ᚺᚨᚱᛃᚨᛉ', h: .3, w: .8, y: .24, cut: 1, paint: 1},
+  forms:   {m: 2, text: 'ᚺᚨᚱᛃᚨᛗᚨᛉ', h: .3, w: .86, y: .24, cut: 1, chalk: 1},
+  letters: {m: 1, text: 'ᚺᚨᚱᛃᚨ', h: .21, w: .66, y: .15, cut: 0},
+  stave:   {m: 0, text: 'ᚺ', h: .5, w: .5, y: .17, cut: 0, glow: 1},
+  book:    {m: 1, text: 'ᛒᛟᚲᛊ', h: .25, w: .6, y: .15, cut: 0},
+  gold:    {m: 3, text: 'ᚺᚢᚱᚾᚨ', h: .3, w: .6, x: -.24, y: 0, up: .14, cut: 1},
+  shell:   {m: 0, text: 'ᚹᚢᛚᚠᚨᛉ', h: .3, w: .84, y: .25, cut: 0, glow: 1},
   end:   {m: 0, text: 'ᚹᚢᚱᛞᚨ', h: .46, w: .86, y: .2, cut: 1, paint: 2},
 };
 const els = [...document.querySelectorAll('.scene')];
@@ -266,7 +275,7 @@ function size() {
   const w = Math.round(canvas.clientWidth * scale), h = Math.round(canvas.clientHeight * scale);
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
 }
-film.carve = text => { const s = scenes.carve; s.text = text; s.cut = still ? 1 : 0; };
+film.carve = (text, name = 'carve') => { const s = scenes[name]; s.text = text; s.cut = still ? 1 : 0; };
 
 // The painted surface of the current scene
 let sheet = null;
@@ -306,15 +315,15 @@ film.draw = dt => {
   if (!el) return false;
   size();
   const r = el.getBoundingClientRect(), name = el.dataset.scene, s = scenes[name];
-  const enter = name === 'hero' ? 1 : 1 - r.top / vh, exit = name === 'end' ? 0 : (vh - r.bottom) / vh;
+  const enter = el === els[0] ? 1 : 1 - r.top / vh, exit = name === 'end' ? 0 : (vh - r.bottom) / vh;
   const go = clamp(-r.top / (r.height - vh));
-  let lit = (name === 'end' ? 1 : ease(.5, .95, enter)) * (name === 'carve' ? 1 : 1 - ease(-.2, .26, exit));
+  let lit = (name === 'end' ? 1 : ease(.5, .95, enter)) * (name === 'carve' || name === 'shell' ? 1 : 1 - ease(-.2, .26, exit));
   const asp = canvas.width / canvas.height, tex = runeTexture(s.text);
   // Fit the runes to the screen
   let h = s.h * 1.336, w = h * tex.asp;
   if (s.w && w > asp * s.w) { w = asp * s.w; h = w / tex.asp; }
   const tall = asp < .8, y = tall && !s.pan ? s.y + .07 : s.y;
-  let cam = [0, 0], zoom = 1, melt = 0;
+  let cam = s.up ? (tall ? [.1, -.18] : [-s.x * asp / 1.6, -s.up]) : [0, 0], zoom = 1, melt = 0;
   if (s.pan) {
     zoom = tall ? .72 : 1;
     const run = ease(0, .74, go), edge = Math.max(0, w / 2 - asp / zoom * .36);
@@ -390,7 +399,7 @@ function loop(now) {
 film.ready = Promise.resolve().then(() => {
   film.draw(0);
   // Prepare the later scenes while nothing else happens
-  const rest = Object.values(scenes).map(s => s.text), idle = window.requestIdleCallback || (f => setTimeout(f, 60));
+  const rest = els.map(e => scenes[e.dataset.scene].text), idle = window.requestIdleCallback || (f => setTimeout(f, 60));
   const next = () => { const x = rest.shift(); if (x) { runeTexture(x); idle(next); } };
   idle(next);
   requestAnimationFrame(n => { last = n; loop(n); });

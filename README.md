@@ -2,9 +2,10 @@
 
 The landing page for [Wurda](https://github.com/andskur/wurda), an open system for the old Germanic languages.
 
-`site/` is the whole page: plain HTML, CSS and JavaScript with no build step. Serve the folder and open it, for example with `python3 -m http.server -d site`. Every push to `main` deploys it to GitHub Pages.
+`site/` is the whole site: plain HTML, CSS and JavaScript with no build step. Serve the folder and open it, for example with `python3 -m http.server -d site`. Every push to `main` deploys it to GitHub Pages.
 
 - `film.js`: one WebGL2 canvas. Each scene is a height map lit by a torch. Runes become a distance field, so the grooves have a V profile.
+- `engine/`, `web/`, `cli/`: one page each, with `pages.js` for the terminal and copy buttons. Command output on them is real output of wurda 0.7.0, shortened; run the commands again after a release.
 - `page.js`: word lookup, the map of finds, the tree lines and the copy button.
 - `data/words.json`: made by `tools/build-words.py` from the released packs (lexicon 2026.10.01-3, inscriptions 2026.12.20-1). Rebuild it after a data release and update the numbers in `index.html`.
 - `data/map.json`: where the carved words were found, made by `tools/build-map.py`. Ten finds without a usable coordinate in Rundata are placed by village or parish; they are listed in the script and drawn hollow. Finds from Germany and its neighbours are not in the released packs; they come from `tools/south.tsv`, which `tools/south.py` takes from the RuneS database, and `tools/notes.tsv`, with a source for each note.

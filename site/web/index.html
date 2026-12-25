@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wurda on the web: the Proto-Germanic dictionary in your browser</title>
+<meta name="description" content="Look up 5,764 Proto-Germanic words, write them in runes and see where they were carved. Free, in your browser, with no account.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="preload" href="../fonts/WurdaCarved.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://wurda.net/web/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wurda on the web: the Proto-Germanic dictionary in your browser">
+<meta property="og:description" content="Look up 5,764 Proto-Germanic words, write them in runes and see where they were carved. Free, in your browser, with no account.">
+<meta property="og:url" content="https://wurda.net/web/">
+<meta property="og:image" content="https://wurda.net/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/NotoSansRunic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=11">
+</head>
+<body class="sub">
+<a class="skip" href="#more">Skip the opening</a>
+<canvas id="film" aria-hidden="true"></canvas>
+
+<header>
+  <a class="mark" href="../"><img src="../favicon.svg" alt="" width="34" height="34">Wurda</a>
+  <nav aria-label="Main">
+    <a href="../#languages">Languages</a>
+    <a href="../web/" aria-current="page">Web app</a>
+    <a href="../engine/">Engine</a>
+    <a href="../cli/">Command line</a>
+    <a href="https://andskur.com/wurda/">Docs</a>
+    <a class="btn small" href="https://app.wurda.net">Open Wurda</a>
+    <details class="menu"><summary>Menu</summary><div>
+      <a href="../#languages">Languages</a>
+      <a href="../web/" aria-current="page">Web app</a>
+      <a href="../engine/">Engine</a>
+      <a href="../cli/">Command line</a>
+      <a href="https://andskur.com/wurda/">Docs</a>
+    </div></details>
+  </nav>
+</header>
+
+<main>
+<section class="scene hero" data-scene="book">
+  <div class="pin">
+    <div class="copy">
+      <h1>The oldest words, open in a tab</h1>
+      <div class="side">
+        <p>A dictionary of 5,764 Proto-Germanic words, with their runes, their forms and the objects they were carved on. Free, with no account.</p>
+        <p class="acts"><a class="btn" href="https://app.wurda.net">Open the web app</a> <a class="btn ghost" href="#more">Look around</a></p>
+      </div>
+    </div>
+    <p class="tag"><span class="r">ᛒᛟᚲᛊ</span> <i>*bōks</i>, “letter, written message”, the word behind “book”. Elder Futhark, reconstructed spelling.</p>
+  </div>
+</section>
+
+<div class="paper" id="more">
+<section class="band">
+  <div class="wrap tour">
+    <article>
+      <div><h3>Ask in English</h3><p>Type “wolf” and meet every old word for it. An old word or one of its forms works too, even with a small typing mistake.</p><a href="https://app.wurda.net/?q=wolf">Search for “wolf”</a></div>
+      <a class="shot" href="https://app.wurda.net/?q=wolf"><img src="../shots/web-search.webp" alt="Search results for wolf: wulfaz, freko, wargaz and wulbi, each labelled reconstructed" width="1800" height="1125" loading="lazy"></a>
+    </article>
+    <article>
+      <div><h3>See the whole word</h3><p>Meanings, runes, every form, its older root and a tree of the words it became. A label tells you if anyone really wrote it, or if scholars rebuilt it.</p><a href="https://app.wurda.net/entry/gem-pro%2Fharjaz-1">Open <i>harjaz</i>, “warrior”</a></div>
+      <a class="shot" href="https://app.wurda.net/entry/gem-pro%2Fharjaz-1"><img src="../shots/web-entry.webp" alt="The entry for harjaz with its runes and the inscriptions it is attested in" width="1800" height="1125" loading="lazy"></a>
+    </article>
+    <article>
+      <div><h3>Go to the carving</h3><p>Follow a word to the comb, stone or gold horn that carries it. Read the runes, the translation, the place and the date, with the known words marked.</p><a href="https://app.wurda.net/inscription/dr-12">Read the Gallehus horn</a></div>
+      <a class="shot" href="https://app.wurda.net/inscription/dr-12"><img src="../shots/web-dr12.webp" alt="The page of the gold horn from Gallehus, DR 12, with its runes, dating and translation" width="1800" height="1125" loading="lazy"></a>
+    </article>
+    <article>
+      <div><h3>Write it in runes</h3><p>Type an old word and get it in Elder Futhark, with the reason for each rune. Or tap runes on the keyboard and have them read back.</p><a href="https://app.wurda.net/runes?write=gastiz">Write <i>gastiz</i>, “guest”</a></div>
+      <a class="shot" href="https://app.wurda.net/runes?write=gastiz"><img src="../shots/web-runes.webp" alt="The rune page writing gastiz, beside a keyboard with the 24 runes" width="1800" height="1125" loading="lazy"></a>
+    </article>
+    <article>
+      <div><h3>Build a name</h3><p>Join two old elements into a name for a character, a boat or a child. If someone carried that name long ago, Wurda shows you where it was carved.</p><a href="https://app.wurda.net/name?first=hlewa&amp;second=gastiz">Build <i>Hlewagastiz</i></a></div>
+      <a class="shot" href="https://app.wurda.net/name?first=hlewa&amp;second=gastiz"><img src="../shots/web-name.webp" alt="The name builder making Hlewagastiz, attested on the gold horn DR 12" width="1800" height="1125" loading="lazy"></a>
+    </article>
+    <article>
+      <div><h3>Put words side by side</h3><p>Compare up to eight words. Save the ones you like, find what they alliterate or rhyme with, and test your own verse against six old metres.</p><a href="https://app.wurda.net/compare?words=gem-pro%2Fhanduz-1,gem-pro%2Ffots-1">Compare hand and foot</a></div>
+      <a class="shot" href="https://app.wurda.net/compare?words=gem-pro%2Fhanduz-1,gem-pro%2Ffots-1"><img src="../shots/web-compare.webp" alt="A table comparing handuz, hand, with fots, foot" width="1800" height="1125" loading="lazy"></a>
+    </article>
+  </div>
+</section>
+
+<section class="ink band">
+  <div class="wrap">
+    <div class="two">
+      <h2>It fits in your pocket too</h2>
+      <p>The same app opens in the browser on your phone. There is nothing to install.</p>
+    </div>
+    <div class="trio">
+      <span class="device"><img src="../shots/web-phone-search.webp" alt="Search on a phone" width="720" height="1403" loading="lazy"></span>
+      <span class="device"><img src="../shots/web-phone-entry.webp" alt="The entry for harjaz on a phone" width="720" height="1403" loading="lazy"></span>
+      <span class="device"><img src="../shots/web-phone-dr12.webp" alt="The Gallehus horn on a phone" width="720" height="1403" loading="lazy"></span>
+    </div>
+  </div>
+</section>
+
+<section class="red band">
+  <div class="wrap">
+    <h2>Just you and the words</h2>
+    <ul class="facts">
+      <li><h3>It works on your side</h3><p>The dictionary loads into your browser and answers there. No server looks anything up for you.</p></li>
+      <li><h3>No account, no ads</h3><p>Nothing to sign up for and no tracking. Saved words stay in your own browser.</p></li>
+      <li><h3>Always a source</h3><p>Every word links to where it comes from, and every carving to its record.</p></li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<section class="scene end" data-scene="end">
+  <div class="pin">
+    <div class="copy endcopy">
+<h2>Look one up</h2>
+      <a class="btn" href="https://app.wurda.net">Open the web app</a>
+    </div>
+    <footer>
+<p>Dictionary data from English Wiktionary contributors via <a href="https://kaikki.org/dictionary/">kaikki.org</a> (wiktextract; Tatu Ylonen, LREC 2022) and Wurda contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Inscriptions based on the <a href="https://www.uu.se/institution/nordiska-sprak/forskning/projekt/samnordisk-runtextdatabas">Scandinavian Runic-text Database</a>, Uppsala University, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>.</p>
+      <p>The bone on this page is drawn by code. It is not a photograph, and the letter shapes are a modern font.</p>
+    </footer>
+  </div>
+</section>
+</main>
+<script src="../data/runes.js?v=11"></script>
+<script src="../film.js?v=11"></script>
+<script src="../pages.js?v=11"></script>
+</body>
+</html>

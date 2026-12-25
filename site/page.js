@@ -187,4 +187,7 @@ $('copy').addEventListener('click', async e => {
   catch { getSelection().selectAllChildren($('cmd')); b.textContent = 'Selected'; }
   setTimeout(() => b.textContent = 'Copy', 1800);
 });
+
+// The phone menu closes after a choice or a tap beside it
+addEventListener('click', e => { const m = document.querySelector('.menu'); if (m.open && (!m.contains(e.target) || e.target.closest('a'))) m.open = false; });
 }

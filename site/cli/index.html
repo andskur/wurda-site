@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wurda on the command line: old Germanic words in your terminal</title>
+<meta name="description" content="Search, inflect, write runes, read inscriptions and build names from your terminal. Free and open source, with JSON output for scripts.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="preload" href="../fonts/WurdaCarved.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://wurda.net/cli/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wurda on the command line: old Germanic words in your terminal">
+<meta property="og:description" content="Search, inflect, write runes, read inscriptions and build names from your terminal. Free and open source, with JSON output for scripts.">
+<meta property="og:url" content="https://wurda.net/cli/">
+<meta property="og:image" content="https://wurda.net/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/NotoSansRunic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=11">
+</head>
+<body class="sub">
+<a class="skip" href="#more">Skip the opening</a>
+<canvas id="film" aria-hidden="true"></canvas>
+
+<header>
+  <a class="mark" href="../"><img src="../favicon.svg" alt="" width="34" height="34">Wurda</a>
+  <nav aria-label="Main">
+    <a href="../#languages">Languages</a>
+    <a href="../web/">Web app</a>
+    <a href="../engine/">Engine</a>
+    <a href="../cli/" aria-current="page">Command line</a>
+    <a href="https://andskur.com/wurda/">Docs</a>
+    <a class="btn small" href="https://app.wurda.net">Open Wurda</a>
+    <details class="menu"><summary>Menu</summary><div>
+      <a href="../#languages">Languages</a>
+      <a href="../web/">Web app</a>
+      <a href="../engine/">Engine</a>
+      <a href="../cli/" aria-current="page">Command line</a>
+      <a href="https://andskur.com/wurda/">Docs</a>
+    </div></details>
+  </nav>
+</header>
+
+<main>
+<section class="scene hero shell" data-scene="shell">
+  <div class="pin">
+    <div class="copy">
+      <div class="side">
+        <h1>Type a word, cut a stone</h1>
+        <p>The whole of Wurda in your terminal: words, forms, runes, carvings and verse.</p>
+        <p class="acts"><button class="btn" type="button" data-copy="cargo install wurda --features cli --locked">Copy the install command</button> <a class="btn ghost" href="#more">See what it can do</a></p>
+      </div>
+      <div class="tty"><pre id="tty" aria-live="off"></pre><p class="chips" id="ttychips"></p></div>
+    </div>
+    <div id="runs" hidden>
+      <template data-name="Write" data-cmd="wurda write wulfaz" data-runes="ᚹᚢᛚᚠᚨᛉ"><span class="r">ᚹᚢᛚᚠᚨᛉ</span>   wulfaz   <em>reconstructed</em>
+
+Trace
+  w u l f a z   sounds from wulfaz
+  eld.z         z is written <span class="r">ᛉ</span>; it never starts a word</template>
+      <template data-name="Read" data-cmd="wurda read ᚺᛟᚱᚾᚨ" data-runes="ᚺᛟᚱᚾᚨ">horna
+  horna   gem-pro/hurna-1   DR 12 (horna)   <em>inscription</em></template>
+      <template data-name="Name" data-cmd="wurda name hlewa gastiz" data-runes="ᚺᛚᛖᚹᚨᚷᚨᛊᛏᛁᛉ">Hlewagastiz  masculine, i-stem (like *gastiz)
+<em>attested</em>  DR 12, gold horn, Gallehus
+hlewa-   *hlewaz "fame"
+-gastiz  *gastiz "stranger, guest"
+runes    <span class="r">ᚺᛚᛖᚹᚨᚷᚨᛊᛏᛁᛉ</span></template>
+      <template data-name="Look up" data-cmd="wurda entry wurkijaną" data-runes="ᚹᚢᚱᚲᛁᛃᚨᚾᚨ">wurkijaną  verb, weak class 1  <em>attested</em>
+Runes: <span class="r">ᚹᚢᚱᚲᛁᛃᚨᚾᚨ</span> (wurkijana)  reconstructed
+1. to work, to do work
+2. to make</template>
+    </div>
+  </div>
+</section>
+
+<div class="paper" id="more">
+<section class="band codes">
+  <div class="wrap">
+    <div class="two">
+      <h2>One line each</h2>
+      <p>Copy a command and run it. The answers here are real, only shortened.</p>
+    </div>
+    <article>
+      <div><h3>Find a word by its meaning</h3><p>Ask in English, or give a Proto-Germanic word or one of its forms.</p></div>
+      <div class="run"><div class="line1"><code>wurda search wolf</code><button class="cp" type="button" data-copy aria-label="Copy the command">Copy</button></div>
+<pre class="out" tabindex="0">*wulfaz    noun, masculine, a-stem    wolf   reconstructed
+*frekô     noun, masculine, an-stem   wolf   reconstructed
+*wargaz    noun, masculine, a-stem    wolf   reconstructed
+6 results.</pre></div>
+    </article>
+    <article>
+      <div><h3>Get every form</h3><p>The full table, with the forms that someone really carved.</p></div>
+      <div class="run"><div class="line1"><code>wurda forms harjaz</code><button class="cp" type="button" data-copy aria-label="Copy the command">Copy</button></div>
+<pre class="out" tabindex="0">Carved: <em>harja</em> (DR 207), in <em>swabaharjaz</em> (Bo KJ73)
+
+               Singular        Plural
+Nominative     harjaz          harjōz, harjōs
+Accusative     harją           harjanz
+Genitive       harjas, haris   harjǫ̂</pre></div>
+    </article>
+    <article>
+      <div><h3>Name an unknown form</h3><p>Found a form in a book? Ask which word it belongs to.</p></div>
+      <div class="run"><div class="line1"><code>wurda analyse gastimaz</code><button class="cp" type="button" data-copy aria-label="Copy the command">Copy</button></div>
+<pre class="out" tabindex="0">*gastiz   gem-pro/gastiz-1   <em>dative plural</em></pre></div>
+    </article>
+    <article>
+      <div><h3>See who carved it</h3><p>Every linked inscription, with its runes, reading and translation.</p></div>
+      <div class="run"><div class="line1"><code>wurda attests hurną</code><button class="cp" type="button" data-copy aria-label="Copy the command">Copy</button></div>
+<pre class="out" tabindex="0">DR 12   horn, Gallehus, Sønderjylland, Denmark
+  Runes: <span class="r">ᛖᚲ ᚺᛚᛖᚹᚨᚷᚨᛊᛏᛁᛉ ᚺᛟᛚᛏᛁᛃᚨᛉ</span> <em><span class="r">ᚺᛟᚱᚾᚨ</span></em> <span class="r">ᛏᚨᚹᛁᛞᛟ</span>
+  Translation: I Hlewagastiz Holtijaz
+  (of Holt, Holti’s son) made the horn.</pre></div>
+    </article>
+    <article>
+      <div><h3>Set two words side by side</h3><p>Up to eight at once.</p></div>
+      <div class="run"><div class="line1"><code>wurda compare handuz fōts</code><button class="cp" type="button" data-copy aria-label="Copy the command">Copy</button></div>
+<pre class="out" tabindex="0">               *handuz            *fōts
+runes          <span class="r">ᚺᚨᛞᚢᛉ</span> 5            <span class="r">ᚠᛟᛏᛊ</span> 4
+meaning        hand               foot
+class          feminine, u-stem   masculine, root-s stem
+rhymes on      -and- (54)         -ōts- (1)</pre></div>
+    </article>
+    <article>
+      <div><h3>Use it in a script</h3><p>Add <code>--json</code> to any command and pass the answer on.</p></div>
+      <div class="run"><div class="line1"><code>wurda --json search wolf | jq -r '.result.hits[].lemma'</code><button class="cp" type="button" data-copy aria-label="Copy the command">Copy</button></div>
+<pre class="out" tabindex="0">wulfaz
+frekô
+wargaz
+wulbī</pre></div>
+    </article>
+  </div>
+</section>
+
+<section class="ink band" id="install">
+  <div class="wrap">
+    <div class="two">
+      <h2>Set it up in three steps</h2>
+      <p>You need Rust. The tool itself never goes online, so you fetch the dictionary once, and Wurda checks its signature before it installs it.</p>
+    </div>
+    <div class="run"><div class="line1"><code>cargo install wurda --features cli --locked</code><button class="cp" type="button" data-copy aria-label="Copy the install command">Copy</button></div>
+<p class="out note">1. Install the tool. Rust builds it for your computer.</p></div>
+    <div class="run"><div class="line1"><code>curl -fLO "https://github.com/andskur/wurda-lexicon-data/releases/download/2026.10.01-3/wurda-lexicon-gem-pro-2026.10.01-3.wpk{,.minisig}"</code><button class="cp" type="button" data-copy aria-label="Copy the download command">Copy</button></div>
+<p class="out note">2. Fetch the dictionary and its signature.</p></div>
+    <div class="run"><div class="line1"><code>wurda data install wurda-lexicon-gem-pro-2026.10.01-3.wpk</code><button class="cp" type="button" data-copy aria-label="Copy the data command">Copy</button></div>
+<p class="out note">3. Install it. The <a href="https://github.com/andskur/wurda-inscriptions/releases">inscriptions</a> are a second file, added the same way.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>All the commands</h2>
+    <div class="names">
+      <div><h3>Words</h3><ul>
+        <li><code>search</code>Find words by meaning, headword or form</li>
+        <li><code>entry</code>Show a whole entry</li>
+        <li><code>forms</code>Show its table of forms</li>
+        <li><code>analyse</code>Trace a form back to its word</li>
+        <li><code>compare</code>Put two to eight words side by side</li>
+        <li><code>name</code>Build a name from two elements</li></ul></div>
+      <div><h3>Runes and carvings</h3><ul>
+        <li><code>write</code>Write a word in runes, with the reasons</li>
+        <li><code>read</code>Read runes and find the word</li>
+        <li><code>translit</code>Swap runes and Latin letters</li>
+        <li><code>attests</code>List the carvings that have a word</li>
+        <li><code>inscription</code>Show one carving</li>
+        <li><code>scripts</code>List the scripts</li></ul></div>
+      <div><h3>Verse and data</h3><ul>
+        <li><code>alliterate</code>Find words with the same first sound</li>
+        <li><code>rhyme</code>Find words that rhyme</li>
+        <li><code>metre</code>Check a verse against six metres</li>
+        <li><code>data</code>Check and install data files</li>
+        <li><code>info</code>Show versions and sources</li>
+        <li><code>profiles</code>List languages and their spelling rules</li></ul></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="scene end" data-scene="end">
+  <div class="pin">
+    <div class="copy endcopy">
+<h2>Your turn to carve</h2>
+      <p class="acts"><button class="btn" type="button" data-copy="cargo install wurda --features cli --locked">Copy the install command</button> <a class="btn ghost" href="https://andskur.com/wurda/">Read the docs</a></p>
+    </div>
+    <footer>
+<p>Dictionary data from English Wiktionary contributors via <a href="https://kaikki.org/dictionary/">kaikki.org</a> (wiktextract; Tatu Ylonen, LREC 2022) and Wurda contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Inscriptions based on the <a href="https://www.uu.se/institution/nordiska-sprak/forskning/projekt/samnordisk-runtextdatabas">Scandinavian Runic-text Database</a>, Uppsala University, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>.</p>
+      <p>The stone on this page is drawn by code. It is not a photograph, and the letter shapes are a modern font.</p>
+    </footer>
+  </div>
+</section>
+</main>
+<script src="../data/runes.js?v=11"></script>
+<script src="../film.js?v=11"></script>
+<script src="../pages.js?v=11"></script>
+</body>
+</html>
