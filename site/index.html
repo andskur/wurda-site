@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/NotoSansRunic-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SourceSerif4-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <a class="skip" href="#lookup">Skip to the word lookup</a>
@@ -27,14 +27,25 @@
 <header>
   <a class="mark" href="#top"><img src="favicon.svg" alt="" width="34" height="34">Wurda</a>
   <nav aria-label="Main">
-    <a href="#languages">Languages</a>
+    <details class="langmenu"><summary>Languages</summary><div>
+      <a href="proto-germanic/">Proto-Germanic</a>
+      <a href="old-norse/">Old Norse</a>
+      <a href="old-english/">Old English</a>
+      <a href="old-frisian/">Old Frisian</a>
+      <a href="gothic/">Gothic</a>
+    </div></details>
     <a href="web/">Web app</a>
     <a href="engine/">Engine</a>
     <a href="cli/">Command line</a>
     <a href="https://andskur.com/wurda/">Docs</a>
     <a class="btn small" href="https://app.wurda.net">Open Wurda</a>
     <details class="menu"><summary>Menu</summary><div>
-      <a href="#languages">Languages</a>
+      <p>Languages</p>
+      <a class="sub" href="proto-germanic/">Proto-Germanic</a>
+      <a class="sub" href="old-norse/">Old Norse</a>
+      <a class="sub" href="old-english/">Old English</a>
+      <a class="sub" href="old-frisian/">Old Frisian</a>
+      <a class="sub" href="gothic/">Gothic</a>
       <a href="web/">Web app</a>
       <a href="engine/">Engine</a>
       <a href="cli/">Command line</a>
@@ -303,8 +314,8 @@ n before d is not written</pre>
   </div>
 </section>
 </main>
-<script src="data/runes.js?v=13"></script>
-<script src="film.js?v=13"></script>
-<script src="page.js?v=13"></script>
+<script src="data/runes.js?v=14"></script>
+<script src="film.js?v=14"></script>
+<script src="page.js?v=14"></script>
 </body>
 </html>

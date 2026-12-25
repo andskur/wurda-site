@@ -40,6 +40,8 @@ if (tty) {
   play(0);
 }
 
-// The phone menu closes after a choice or a tap beside it
-addEventListener('click', e => { const m = document.querySelector('.menu'); if (m.open && (!m.contains(e.target) || e.target.closest('a'))) m.open = false; });
+// An open menu closes after a choice, a tap beside it or the Escape key
+const menus = [...document.querySelectorAll('nav details')];
+addEventListener('click', e => menus.forEach(m => { if (m.open && (!m.contains(e.target) || e.target.closest('a'))) m.open = false; }));
+addEventListener('keydown', e => { if (e.key === 'Escape') menus.forEach(m => { if (m.open) { m.open = false; m.querySelector('summary').focus(); } }); });
 }
