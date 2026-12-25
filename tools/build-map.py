@@ -6,6 +6,7 @@ Usage: python3 build-map.py <wurda-inscriptions checkout> <coordinates.sqlite3> 
 - Coordinates: Rundata, read from the copy that rundata-net ships. PLACED below holds the few it lacks or
   has in the wrong parish; those are the village or parish, and are marked as approximate on the map.
 - Germany and its neighbours: south.tsv, which south.py takes from the RuneS database, and notes.tsv.
+  continental_ids.json gives the page of each find in the web app: RuneS number to record id in wurda-inscriptions-continental.
 - Land and lakes: Natural Earth 1:10m (public domain).
 Needs shapely."""
 import glob, json, math, pathlib, re, sqlite3, subprocess, sys
@@ -110,6 +111,7 @@ def runes(line, family):
 def tsv(name):
     return [l.rstrip("\n").split("\t") for l in open(pathlib.Path(__file__).with_name(name)) if not l.startswith("#")]
 notes = {n: (text, source) for n, text, source in tsv("notes.tsv")}
+page_ids = json.load(open(pathlib.Path(__file__).with_name("continental_ids.json")))
 RENAME = {"Raum Debrecen": "Near Debrecen", "Wurt Hitsum": "Hitsum"}
 beyond = homeless = 0
 for number, sig, title, of, start, end, lat, lon, text, says in tsv("south.tsv")[1:]:
@@ -125,11 +127,7 @@ for number, sig, title, of, start, end, lat, lon, text, says in tsv("south.tsv")
            "near": 0, "words": [], "says": says, "lines": [[l, runes(l, sig)] for l in lines],
            "xy": [round(x, 1), round(y, 1)]}
     if number in notes: row["note"] = notes.pop(number)
-    # Optional slug mapping to app.wurda.net/inscription/<id> when present in the continental corpus
-    cid_file = pathlib.Path(__file__).with_name("continental_ids.json")
-    if cid_file.exists():
-        cid = json.load(open(cid_file)).get(str(number))
-        if cid: row["id"] = cid
+    row["id"] = page_ids[number]  # its page: app.wurda.net/inscription/<id>
     finds.append(row)
 assert not notes, notes
 
