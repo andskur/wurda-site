@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wurda engine: four small engines for old Germanic words</title>
+<meta name="description" content="Open source Rust engines for the old Germanic languages: dictionary, word forms, runes, alliteration and rhyme. For Rust, the browser and Swift.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="preload" href="../fonts/WurdaCarved.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://wurda.net/engine/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Wurda engine: four small engines for old Germanic words">
+<meta property="og:description" content="Open source Rust engines for the old Germanic languages: dictionary, word forms, runes, alliteration and rhyme. For Rust, the browser and Swift.">
+<meta property="og:url" content="https://wurda.net/engine/">
+<meta property="og:image" content="https://wurda.net/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/NotoSansRunic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=11">
+</head>
+<body class="sub">
+<a class="skip" href="#more">Skip the opening</a>
+<canvas id="film" aria-hidden="true"></canvas>
+
+<header>
+  <a class="mark" href="../"><img src="../favicon.svg" alt="" width="34" height="34">Wurda</a>
+  <nav aria-label="Main">
+    <a href="../#languages">Languages</a>
+    <a href="../web/">Web app</a>
+    <a href="../engine/" aria-current="page">Engine</a>
+    <a href="../cli/">Command line</a>
+    <a href="https://andskur.com/wurda/">Docs</a>
+    <a class="btn small" href="https://app.wurda.net">Open Wurda</a>
+    <details class="menu"><summary>Menu</summary><div>
+      <a href="../#languages">Languages</a>
+      <a href="../web/">Web app</a>
+      <a href="../engine/" aria-current="page">Engine</a>
+      <a href="../cli/">Command line</a>
+      <a href="https://andskur.com/wurda/">Docs</a>
+    </div></details>
+  </nav>
+</header>
+
+<main>
+<section class="scene hero" data-scene="smith">
+  <div class="pin">
+    <div class="copy">
+      <h1>Four engines,<br> one old word</h1>
+      <div class="side">
+        <p>Wurda is a set of small Rust engines that know old Germanic words, their forms, their runes and their sound. Follow <i>harjaz</i>, “warrior”, through all four.</p>
+        <p class="acts"><a class="btn" href="https://andskur.com/wurda/">Read the docs</a> <a class="btn ghost" href="https://github.com/andskur/wurda">See the code</a></p>
+      </div>
+    </div>
+    <p class="tag"><span class="r">ᛊᛗᛁᚦᚨᛉ</span> <i>*smiþaz</i>, “craftsman, smith”. Elder Futhark, reconstructed spelling.</p>
+  </div>
+</section>
+
+<section class="scene" data-scene="lexicon" id="more">
+  <div class="pin">
+    <div class="copy">
+      <h2>Lexicon knows what the word means</h2>
+      <div class="side">
+        <p>Meanings, roots, descendants, and the carvings that prove a word was really used. All 5,764 entries sit in one signed file of 5 MB.</p>
+<pre class="out" tabindex="0"><b>$ wurda entry harjaz</b>
+harjaz  noun, masculine, ja-stem  <em>attested</em>
+1. army
+2. army leader; commander; warrior
+Attested in: DR 207, comb, Vimose, ca 160</pre>
+        <p class="src"><span class="r">ᚺᚨᚱᛃᚨᛉ</span> harjaz, Elder Futhark, <b class="rec">reconstructed</b> spelling. <a href="https://crates.io/crates/wurda-lexicon">wurda-lexicon</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" data-scene="forms">
+  <div class="pin">
+    <div class="copy">
+      <h2>Morphology gives it every form</h2>
+      <div class="side">
+        <p>It inflects nouns, adjectives, pronouns and verbs, and works backwards too: give it a form, and it names the word and the case.</p>
+<pre class="out" tabindex="0"><b>$ wurda forms harjaz</b>
+               Singular        Plural
+Nominative     harjaz          harjōz, harjōs
+Accusative     harją           harjanz
+Genitive       harjas, haris   harjǫ̂
+Dative         harjai          <em>harjamaz</em></pre>
+        <p class="src"><span class="r">ᚺᚨᚱᛃᚨᛗᚨᛉ</span> harjamaz, dative plural, “for the warriors”, <b class="rec">reconstructed</b>. <a href="https://crates.io/crates/wurda-morphology">wurda-morphology</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" data-scene="letters">
+  <div class="pin">
+    <div class="copy">
+      <h2>Alphabet reads its runes, and writes them</h2>
+      <div class="side">
+        <p>Type the five runes from the Vimose comb, and it finds the word behind them. In the other direction it writes the word in runes and explains each choice.</p>
+<pre class="out" tabindex="0"><b>$ wurda read <span class="r">ᚺᚨᚱᛃᚨ</span></b>
+harja
+  harja    harjaz   DR 207 (harja)        inscription
+  *harją   harjaz   accusative singular   rune key</pre>
+        <p class="src"><span class="r">ᚺᚨᚱᛃᚨ</span> harja, Elder Futhark, <b class="att">attested</b>. Comb from Vimose, Denmark, <a href="https://app.wurda.net/inscription/dr-207">DR 207</a>. <a href="https://crates.io/crates/wurda-alphabet">wurda-alphabet</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" data-scene="stave">
+  <div class="pin">
+    <div class="copy">
+      <h2>Prosody hears what it rings with</h2>
+      <div class="side">
+        <p>Germanic verse was tied together by first sounds. This engine finds words that alliterate or rhyme, and checks lines against six old metres.</p>
+<pre class="out" tabindex="0"><b>$ wurda alliterate harjaz</b>
+*<em>h</em>abukaz      hawk
+*<em>h</em>afraz       he-goat
+<em>h</em>agustaldaz   young man   attested
+*<em>h</em>aimaz       home</pre>
+        <p class="src"><span class="r">ᚺ</span> h, the sound that carries the verse. <a href="https://crates.io/crates/wurda-prosody">wurda-prosody</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="paper">
+<section class="band">
+  <div class="wrap">
+    <div class="two">
+      <h2>It shows its work</h2>
+      <p>Nobody wrote Proto-Germanic down, so every answer has to say how it is known. Wurda labels each word as attested or reconstructed, names its source, and lists the rules it used.</p>
+    </div>
+<pre class="out" tabindex="0"><b>$ wurda write rūnō</b>
+<span class="r">ᚱᚢᚾᛟ</span>   runo   <em>reconstructed</em>
+
+Trace
+  r u:long n o:long   sounds from rūnō
+  eld.length          u:long -> u  (Long and overlong vowels are written like short ones)
+  eld.length          o:long -> o  (Long and overlong vowels are written like short ones)
+  <span class="r">ᚱ ᚢ ᚾ ᛟ</span>             letters</pre>
+  </div>
+</section>
+
+<section class="band codes">
+  <div class="wrap">
+    <div class="two">
+      <h2>It runs where you work</h2>
+      <p>One engine, the same answers everywhere. You hand it the data file; it never goes looking for one.</p>
+    </div>
+    <article>
+      <div><h3>Rust</h3><p>One crate brings all four engines together behind a single type, <code>Core</code>.</p><p><a href="https://crates.io/crates/wurda">wurda on crates.io</a></p></div>
+<pre class="out" tabindex="0">use wurda::{Core, SearchRequest};
+
+let pack = std::fs::read("wurda-lexicon-gem-pro.wpk")?;
+let wurda = Core::open_builtin(vec![pack.into()], true)?;
+
+let found = wurda.search(&amp;SearchRequest::new("wolf"))?;
+println!("{}", found.hits[0].lemma);   <em>// wulfaz</em></pre>
+    </article>
+    <article>
+      <div><h3>Browser and Node.js</h3><p>The same engine compiled to WebAssembly, with TypeScript types. The Wurda web app runs on it.</p><p><a href="https://github.com/andskur/wurda/tree/main/wasm">How to build it</a></p></div>
+<pre class="out" tabindex="0">import { Wurda } from "./wurda_wasm.js";
+
+const wurda = new Wurda([new Uint8Array(pack)]);
+
+const runes = wurda.write({ text_or_id: "wulfaz" });
+console.log(runes.result.text);        <em>// <span class="r">ᚹᚢᛚᚠᚨᛉ</span></em></pre>
+    </article>
+    <article>
+      <div><h3>Swift</h3><p>A Swift package for iOS 16, macOS 13 and watchOS 27 or later.</p><p><a href="https://github.com/andskur/wurda-swift">wurda-swift on GitHub</a></p></div>
+<pre class="out" tabindex="0">import Wurda
+
+let wurda = try Wurda(lexicon: lexiconURL,
+                      inscriptions: inscriptionsURL)
+
+let hits = try wurda.search(SearchRequest(query: "wolf", limit: 3))
+let runes = try wurda.write(WriteRequest(textOrId: "wulfaz"))</pre>
+    </article>
+  </div>
+</section>
+
+<section class="red band">
+  <div class="wrap">
+    <h2>Small, quiet and predictable</h2>
+    <ul class="facts">
+      <li><h3>It stays home</h3><p>The library makes no network calls, opens no files and reads no clock. Your app decides what it may touch.</p></li>
+      <li><h3>Same question, same answer</h3><p>Fixed order and whole-number scores, so results do not drift between machines.</p></li>
+      <li><h3>Signed data</h3><p>Dictionary and inscriptions come as signed packs. A pack that was changed on the way does not open.</p></li>
+      <li><h3>Open</h3><p>The code is MPL-2.0. The dictionary data is CC BY-SA 4.0, and the Scandinavian inscriptions are ODbL.</p></li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<section class="scene end" data-scene="end">
+  <div class="pin">
+    <div class="copy endcopy">
+<h2>Put it to work</h2>
+      <p class="acts"><a class="btn" href="https://andskur.com/wurda/">Read the docs</a> <a class="btn ghost" href="../cli/">Try the command line</a></p>
+    </div>
+    <footer>
+<p>Dictionary data from English Wiktionary contributors via <a href="https://kaikki.org/dictionary/">kaikki.org</a> (wiktextract; Tatu Ylonen, LREC 2022) and Wurda contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Inscriptions based on the <a href="https://www.uu.se/institution/nordiska-sprak/forskning/projekt/samnordisk-runtextdatabas">Scandinavian Runic-text Database</a>, Uppsala University, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>.</p>
+      <p>Output on this page is real and shortened. The stone and bone are drawn by code. They are not photographs, and the letter shapes are a modern font.</p>
+    </footer>
+  </div>
+</section>
+</main>
+<script src="../data/runes.js?v=11"></script>
+<script src="../film.js?v=11"></script>
+<script src="../pages.js?v=11"></script>
+</body>
+</html>
