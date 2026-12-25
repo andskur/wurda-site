@@ -262,7 +262,6 @@ const scenes = {
   gold:    {m: 3, text: 'ᚺᚢᚱᚾᚨ', h: .3, w: .6, x: -.24, y: 0, up: .14, cut: 1},
   shell:   {m: 0, text: 'ᚹᚢᛚᚠᚨᛉ', h: .3, w: .84, y: .25, cut: 0, glow: 1},
   // The languages
-  wolf:    {m: 0, text: 'ᚹᚢᛚᚠᚨᛉ', h: .4, w: .84, y: .2, cut: 0, glow: .6},
   stone:   {m: 2, text: 'ᛊᛏᚨᛁᚾᚨᛉ', h: .3, w: .84, y: .22, cut: 1, chalk: 1},
   ulf:     {m: 0, text: 'ᚢᛚᚠᛦ', h: .44, w: .8, y: .19, cut: 0, glow: .6},
   king:    {m: 2, text: 'ᚼᛅᚱᛅᛚᛏᚱ', h: .32, w: .86, y: .2, cut: 1, paint: 1},
@@ -270,6 +269,10 @@ const scenes = {
   wulf:    {m: 0, text: 'ᚹᚢᛚᚠ', h: .44, w: .8, y: .19, cut: 0, glow: .6},
   cross:   {m: 0, text: 'ᛣᚱᛁᛋᛏ ᚹᚫᛋ', h: .32, w: .88, y: .2, cut: 1, paint: 1},
   day:     {m: 2, text: 'ᛞᚫᚷ', h: .36, w: .7, y: .22, cut: 1, chalk: 1},
+  early:   {m: 1, text: 'ᚺᚨᚱᛃᚨ', h: .25, w: .72, y: .17, cut: 0},
+  horna:   {m: 3, text: 'ᚺᛟᚱᚾᚨ', h: .28, w: .74, y: 0, cut: 1},
+  hada:    {m: 3, text: 'ᚻᚪᛞᚪ', h: .28, w: .7, y: 0, cut: 1},
+  dei:     {m: 2, text: 'ᛞᛖᛁ', h: .36, w: .7, y: .22, cut: 1, chalk: 1},
   silver:  {m: 4, text: '𐌰𐍄𐍄𐌰 𐌿𐌽𐍃𐌰𐍂', h: .34, w: .88, y: .17, cut: 0},
   abc:     {m: 4, text: '𐌰𐌱𐌲𐌳𐌴', h: .4, w: .84, y: .18, cut: 0},
   end:   {m: 0, text: 'ᚹᚢᚱᛞᚨ', h: .46, w: .86, y: .2, cut: 1, paint: 2},
@@ -340,7 +343,7 @@ film.draw = dt => {
   // Fit the runes to the screen
   let h = s.h * 1.336, w = h * tex.asp;
   if (s.w && w > asp * s.w) { w = asp * s.w; h = w / tex.asp; }
-  const tall = asp < .8, y = tall && !s.pan ? s.y + .07 : s.y;
+  const tall = asp < .8, y = tall && s.m !== 3 ? s.y + .07 : s.y;
   let cam = s.up ? (tall ? [.1, -.18] : [-s.x * asp / 1.6, -s.up]) : [0, 0], zoom = 1, melt = 0;
   if (s.pan) {
     zoom = tall ? .72 : 1;

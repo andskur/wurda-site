@@ -208,10 +208,12 @@ pre{margin:16px 0 8px;overflow-x:auto;color:var(--ash)}pre b{color:var(--bone);f
 /* The languages */
 .signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
 .signs li{display:grid;justify-items:center;gap:6px;padding:14px 0 10px;border-radius:8px;background:#ebe5d9}.signs span{font-size:34px;line-height:1.1;letter-spacing:0;color:var(--red)}.signs small{font-size:14px;color:var(--soft)}
-.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.four{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
 .four a{display:block;padding-top:20px;border-top:1px solid #57534a;text-decoration:none}.four a[href]:hover h3{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}.four a[aria-current]{border-color:var(--ember)}
 .four b{display:block;margin:22px 0 4px;font:400 clamp(34px,3.6vw,58px)/1.1 var(--serif)}.four span{font-size:clamp(27px,2.5vw,40px);line-height:1.3;color:var(--ember)}.four small{display:block;margin-top:8px;font-size:14px;color:#a8a193}
 .gloss4{display:flex;flex-wrap:wrap;gap:28px clamp(24px,4vw,64px)}.gloss4 li{display:grid;gap:6px}.gloss4 span{font-size:clamp(38px,5vw,78px);line-height:1.15;color:#5a2347}.gloss4 b{font:400 clamp(22px,2vw,30px)/1.2 var(--serif)}.gloss4 small{font-size:15px;color:var(--soft)}
+.finds th .r{display:block;font-size:26px;line-height:1.2;color:var(--red)}.finds td:last-child{white-space:nowrap}
+.gloss4.latin b{font-size:clamp(40px,5.4vw,84px);line-height:1.1;color:var(--red)}
 .langs h3 a{text-decoration-color:var(--red)}
 
 .end{height:140vh}
@@ -235,6 +237,7 @@ footer{margin-top:clamp(28px,5vh,56px);padding-top:18px;border-top:1px solid #f6
   .app .device{width:min(42vw,17svh);order:-1;justify-self:end}
   .trio{gap:12px}.trio .device:nth-child(2){margin-top:24px;margin-bottom:-24px}
   .tty pre{height:15em;padding:12px 14px;font-size:12.5px}.tty .chips{padding:2px 14px}
+  .finds td{font-size:17px}
   .four{grid-template-columns:repeat(2,minmax(0,1fr))}
   .out{font-size:12.5px;padding:12px 14px}
   .langs li,.status{grid-template-columns:minmax(0,1fr)}
