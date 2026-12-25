@@ -1,0 +1,63 @@
+---
+import Search from 'virtual:starlight/components/Search';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+
+const languages = [
+  ['Proto-Germanic', '/proto-germanic/'],
+  ['Old Norse', '/old-norse/'],
+  ['Old English', '/old-english/'],
+  ['Old Frisian', '/old-frisian/'],
+  ['Gothic', '/gothic/'],
+];
+---
+
+<div class="wh">
+  <div class="brand">
+    <a class="mark" href="/"><img src="/favicon.svg" alt="" width="30" height="30" />Wurda</a>
+    <a class="here" href="/docs/">Docs</a>
+  </div>
+  <div class="find"><Search /></div>
+  <nav aria-label="Wurda">
+    <details class="langs">
+      <summary>Languages</summary>
+      <div>{languages.map(([name, href]) => <a href={href}>{name}</a>)}</div>
+    </details>
+    <a href="/web/">Web app</a>
+    <a href="/engine/">Engine</a>
+    <a href="/cli/">Command line</a>
+    <ThemeSelect />
+  </nav>
+</div>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.langs');
+  document.addEventListener('click', (e) => {
+    if (menu && !menu.contains(e.target as Node)) menu.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu?.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+</script>
+
+<style>
+  .wh { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; height: 100%; }
+  .brand { display: flex; align-items: center; gap: 0.75rem; }
+  .mark { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; font-size: 1.15rem; }
+  a, summary { color: var(--sl-color-white); text-decoration: none; }
+  .here { padding-inline-start: 0.75rem; border-inline-start: 1px solid var(--sl-color-gray-5); line-height: 1.6; }
+  a:hover, summary:hover { text-decoration: underline; text-decoration-color: var(--sl-color-accent); text-underline-offset: 0.25em; }
+  .find { display: flex; flex: 1; max-width: 24rem; }
+  nav { display: none; align-items: center; gap: 1.5rem; font-size: 0.9375rem; white-space: nowrap; }
+  .langs { position: relative; }
+  summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.5rem; line-height: 2.75rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; width: 6px; height: 6px; margin-top: -4px; border: solid; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .langs div { position: absolute; top: 3rem; left: -1.25rem; width: 13rem; padding: 0.4rem 1.25rem; border-radius: 12px; background: var(--sl-color-bg-nav); border: 1px solid var(--sl-color-gray-5); box-shadow: 0 1.25rem 2.5rem #0005; }
+  .langs div a { display: block; line-height: 2.75rem; }
+  .langs div a + a { border-top: 1px solid var(--sl-color-gray-5); }
+  @media (max-width: 50rem) { .find { flex: none; margin-inline-start: auto; } }
+  @media (min-width: 64rem) { nav { display: flex; } }
+</style>

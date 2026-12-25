@@ -1,0 +1,21 @@
+---
+import EditLink from 'virtual:starlight/components/EditLink';
+import LastUpdated from 'virtual:starlight/components/LastUpdated';
+import Pagination from 'virtual:starlight/components/Pagination';
+---
+
+<footer>
+  <div class="meta"><EditLink /><LastUpdated /></div>
+  <Pagination />
+  <p>
+    Dictionary data: English Wiktionary contributors via <a href="https://kaikki.org/dictionary/">kaikki.org</a> (wiktextract; Tatu Ylonen, LREC 2022) and Wurda contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+    Inscriptions: based on the <a href="https://www.uu.se/institution/nordiska-sprak/forskning/projekt/samnordisk-runtextdatabas">Scandinavian Runic-text Database</a>, Uppsala University (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>), and on <a href="https://zenodo.org/records/17531311">RunesDB.de find data</a>, Göttingen Academy of Sciences and Humanities in Lower Saxony (RuneS), CC BY-SA 4.0. <a href="/docs/about/licences/">All licences</a>
+  </p>
+</footer>
+
+<style>
+  footer { display: flex; flex-direction: column; gap: 1.5rem; }
+  .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1rem; }
+  p { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--sl-color-gray-5); font-size: 0.8125rem; color: var(--sl-color-gray-3); }
+  p a { color: inherit; }
+</style>
