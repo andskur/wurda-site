@@ -12,10 +12,13 @@ These pages describe Wurda 0.7.0. It works with Proto-Germanic written in Elder 
 | You want to | Go to |
 | --- | --- |
 | Look up a word right now, with nothing to install | [app.wurda.net](https://app.wurda.net) |
+| Learn what the web app can do, page by page | [Guide to the web app](/docs/web/) |
 | Use Wurda in a terminal | [Install the command line](/docs/start/install/) |
 | Get the dictionary and the inscriptions as files | [Get the data](/docs/start/data/) |
 | Try the main commands in five minutes | [First steps](/docs/start/first-steps/) |
 | Build Wurda into an app or a website | [In your own program](/docs/code/overview/) |
+| Look up one call with all its fields | [Call reference](/docs/reference/) |
+| Understand how Wurda gets to an answer, with every rule | [How the engine works](/docs/engine/overview/) |
 | Know what the word "attested" means here | [Attested and reconstructed](/docs/start/labels/) |
 
 ## One example

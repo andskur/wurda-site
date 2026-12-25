@@ -9,6 +9,8 @@ The landing page for [Wurda](https://github.com/andskur/wurda), an open system f
 - Pages are Markdown files in `docs/src/content/docs`. The order of the menu is in `docs/astro.config.mjs`.
 - `cd docs && npm ci && npm run dev` shows them while you write. Fonts and the logo come from `site/`, so look at the whole site for the real picture: `npm run build && rm -rf ../site/docs && cp -r dist ../site/docs`.
 - Blocks that start with ` ```console ` hold real output. After a release of wurda or its data, run `python3 docs/tools/examples.py --wurda PATH --data PACKS`, which runs every command again and writes the output into the pages. With `--check` it only reports differences.
+- Tables between `<!-- data:NAME -->` and `<!-- /data -->` come from the rule files of the engines. After a release of an engine, run `python3 docs/tools/engine-data.py --crates ~/.cargo/registry/src/INDEX --words word-index.json` (the crates as cargo unpacks them, and the word index that the web app builds).
+- The pages in `docs/src/content/docs/reference` are written by `docs/tools/reference.py` from the schemas of wurda and real answers of the JavaScript library. The texts are in `docs/tools/reference_pages.py`. Only `index.md` is written by hand.
 - `python3 docs/tools/check-links.py site` checks all links in the built documentation.
 
 ## Pages

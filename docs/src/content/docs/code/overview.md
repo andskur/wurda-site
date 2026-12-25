@@ -19,29 +19,31 @@ The command line, the web app and the libraries run the same engine. A question 
 
 ## What you can ask
 
+Each question leads to its page in the [call reference](/docs/reference/), with all fields and a real answer.
+
 | Question | Rust | JavaScript | Swift |
 | --- | --- | --- | --- |
-| Find words | `search` | `search` | `search` |
-| One entry | `entry` | `entry` | `entry` |
-| Origin | `etymology` | `etymology` | `etymology` |
-| Family tree | `descendants` | `descendants` | `descendants` |
-| Table of forms | `paradigm` | `paradigm` | `paradigm` |
-| From a form to its word | `analyse` | `analyse` | `analyse` |
-| Side by side | `compare` | `compare` | `compare` |
-| Write runes | `write` | `write` | `write` |
-| Read runes | `read` | `read` | `read` |
-| Letters only | `transliterate` | `transliterate` | `transliterate` |
-| Inscriptions of a word | `attests` | `attestations` | `attestations` |
-| One inscription | `inscription` | `inscription` | `inscription` |
-| All inscriptions | `inscriptions` | `inscriptions` | `inscriptions` |
-| Build a name | `build_name` | `buildName` | `buildName` |
-| Name parts | `name_elements` | `nameElements` | `nameElements` |
-| Alliteration | `alliterate` | `alliterate` | `alliterate` |
-| Rhyme | `rhyme` | `rhyme` | `rhyme` |
-| Check verse | `metre` | `metre` | `json("metre", …)` |
-| List the metres | `metres` | `metres` | `json("metres")` |
-| Scripts, pairings, rules | `scripts`, `pairings`, `profiles` | the same | the same |
-| Versions and credits | `info` | `info` | `info` |
+| [Find words](/docs/reference/search/) | `search` | `search` | `search` |
+| [One entry](/docs/reference/entry/) | `entry` | `entry` | `entry` |
+| [Origin](/docs/reference/etymology/) | `etymology` | `etymology` | `etymology` |
+| [Family tree](/docs/reference/descendants/) | `descendants` | `descendants` | `descendants` |
+| [Table of forms](/docs/reference/paradigm/) | `paradigm` | `paradigm` | `paradigm` |
+| [From a form to its word](/docs/reference/analyse/) | `analyse` | `analyse` | `analyse` |
+| [Side by side](/docs/reference/compare/) | `compare` | `compare` | `compare` |
+| [Write runes](/docs/reference/write/) | `write` | `write` | `write` |
+| [Read runes](/docs/reference/read/) | `read` | `read` | `read` |
+| [Letters only](/docs/reference/transliterate/) | `transliterate` | `transliterate` | `transliterate` |
+| [Inscriptions of a word](/docs/reference/attestations/) | `attests` | `attestations` | `attestations` |
+| [One inscription](/docs/reference/inscription/) | `inscription` | `inscription` | `inscription` |
+| [All inscriptions](/docs/reference/inscriptions/) | `inscriptions` | `inscriptions` | `inscriptions` |
+| [Build a name](/docs/reference/build-name/) | `build_name` | `buildName` | `buildName` |
+| [Name parts](/docs/reference/name-elements/) | `name_elements` | `nameElements` | `nameElements` |
+| [Alliteration](/docs/reference/alliterate/) | `alliterate` | `alliterate` | `alliterate` |
+| [Rhyme](/docs/reference/rhyme/) | `rhyme` | `rhyme` | `rhyme` |
+| [Check verse](/docs/reference/metre/) | `metre` | `metre` | `json("metre", …)` |
+| [List the metres](/docs/reference/metres/) | `metres` | `metres` | `json("metres")` |
+| [Scripts](/docs/reference/scripts/), [pairings](/docs/reference/pairings/), [rules](/docs/reference/profiles/) | `scripts`, `pairings`, `profiles` | the same | the same |
+| [Versions and credits](/docs/reference/info/) | `info` | `info` | `info` |
 
 ## Show the credits
 
