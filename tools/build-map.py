@@ -125,6 +125,11 @@ for number, sig, title, of, start, end, lat, lon, text, says in tsv("south.tsv")
            "near": 0, "words": [], "says": says, "lines": [[l, runes(l, sig)] for l in lines],
            "xy": [round(x, 1), round(y, 1)]}
     if number in notes: row["note"] = notes.pop(number)
+    # Optional slug mapping to app.wurda.net/inscription/<id> when present in the continental corpus
+    cid_file = pathlib.Path(__file__).with_name("continental_ids.json")
+    if cid_file.exists():
+        cid = json.load(open(cid_file)).get(str(number))
+        if cid: row["id"] = cid
     finds.append(row)
 assert not notes, notes
 
