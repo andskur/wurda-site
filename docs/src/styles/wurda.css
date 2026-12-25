@@ -1,0 +1,59 @@
+@font-face { font-family: Carved; src: url(/fonts/WurdaCarved.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: InterW; src: url(/fonts/Inter-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: InterW; src: url(/fonts/Inter-SemiBold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: RunesOnly; src: url(/fonts/NotoSansRunic-Regular.woff2) format('woff2'); font-display: block; size-adjust: 114%; unicode-range: U+16A0-16FF; }
+@font-face { font-family: GothicOnly; src: url(/fonts/NotoSansGothic-Regular.woff2) format('woff2'); font-display: swap; unicode-range: U+10330-1034F; }
+
+:root {
+  --sl-font: RunesOnly, GothicOnly, InterW;
+  --sl-font-mono: RunesOnly, GothicOnly, ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --sl-content-width: 46rem;
+  --sl-text-h1: 2.75rem;
+  --sl-text-h2: 1.6rem;
+  --sl-text-h3: 1.2rem;
+  /* Night: the stone of the front page */
+  --sl-color-accent-low: #3b1a12;
+  --sl-color-accent: #d0674c;
+  --sl-color-accent-high: #f0a183;
+  --sl-color-white: #f6f4ef;
+  --sl-color-gray-1: #e6e1d7;
+  --sl-color-gray-2: #cfc8bb;
+  --sl-color-gray-3: #a8a193;
+  --sl-color-gray-4: #6b6558;
+  --sl-color-gray-5: #3a362e;
+  --sl-color-gray-6: #221f1a;
+  --sl-color-black: #100f0d;
+  --sl-color-bg-nav: #16140f;
+  --sl-color-bg-sidebar: #100f0d;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #f3ddd5;
+  --sl-color-accent: #9a3324;
+  --sl-color-accent-high: #7a2418;
+  --sl-color-white: #1e1d1a;
+  --sl-color-gray-1: #2b2925;
+  --sl-color-gray-2: #403d36;
+  --sl-color-gray-3: #57534a;
+  --sl-color-gray-4: #8a8476;
+  --sl-color-gray-5: #d9d3c7;
+  --sl-color-gray-6: #ece8df;
+  --sl-color-gray-7: #f3f0e9;
+  --sl-color-black: #fbfaf7;
+  --sl-color-bg-nav: #f6f4ef;
+  --sl-color-bg-sidebar: #f6f4ef;
+}
+.content-panel h1 { font-family: Carved, Georgia, serif; font-weight: 400; line-height: 1.05; text-wrap: balance; }
+/* The heading font has basic Latin only */
+.sl-markdown-content h2 { line-height: 1.25; }
+.sl-markdown-content h2:not(:first-child) { margin-top: 2.5rem; }
+.sl-markdown-content table { font-size: 0.9375rem; }
+.sl-markdown-content td code { white-space: nowrap; }
+/* Command output: the command stands out, the output stays quiet */
+.expressive-code pre[data-language='console'] .ec-line span { color: var(--sl-color-gray-2) !important; }
+.expressive-code pre[data-language='console'] .ec-line:first-child span { color: var(--sl-color-accent-high) !important; font-weight: 600; }
+.expressive-code .frame pre { font-variant-ligatures: none; }
+@media (max-width: 50rem) { :root { --sl-text-h1: 2.1rem; } }
+
+/* screenshots of the web app */
+.sl-markdown-content img[src*="/shots/"] { display: block; width: 100%; border: 1px solid var(--sl-color-gray-5); border-radius: 12px; }
+.sl-markdown-content img[src$="runes-read.webp"] { max-width: 420px; }

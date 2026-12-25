@@ -1,0 +1,22 @@
+---
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+const links = [
+  ['Wurda home', '/'],
+  ['Web app', '/web/'],
+  ['Engine', '/engine/'],
+  ['Command line', '/cli/'],
+  ['Proto-Germanic', '/proto-germanic/'],
+  ['Old Norse', '/old-norse/'],
+  ['Old English', '/old-english/'],
+  ['Old Frisian', '/old-frisian/'],
+  ['Gothic', '/gothic/'],
+];
+---
+
+<nav aria-label="Wurda">{links.map(([name, href]) => <a href={href}>{name}</a>)}</nav>
+<ThemeSelect />
+
+<style>
+  nav { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--sl-color-gray-6); padding-block: 0.75rem; }
+  a { color: var(--sl-color-gray-2); text-decoration: none; line-height: 2.75rem; }
+</style>
