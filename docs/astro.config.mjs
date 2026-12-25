@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import plainLetters from './tools/plain-letters.mjs';
 
 const cmd = (name) => ({ label: name, slug: `cli/${name.replace(' ', '-')}` });
 
@@ -8,6 +9,7 @@ export default defineConfig({
   base: '/docs',
   trailingSlash: 'always',
   integrations: [
+    plainLetters(),
     starlight({
       title: 'Wurda docs',
       description: 'How to install and use Wurda: the command line, the Rust, browser and Swift libraries, and the data.',

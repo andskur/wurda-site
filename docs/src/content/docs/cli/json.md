@@ -3,7 +3,7 @@ title: JSON output
 description: The JSON envelope that every wurda command prints with the --json option.
 ---
 
-Add `--json` to any command, and it prints one JSON object. The browser and Swift libraries return the same object, so what you learn here works there too.
+Add `--json` to any command, and it prints one JSON object. The browser library returns the same object, so what you learn here works there too.
 
 ```console
 $ wurda --json analyse swerdamaz
