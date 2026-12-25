@@ -46,6 +46,7 @@ layout(location=0) out vec4 o;layout(location=1) out vec4 k;uniform vec2 uR;
 float S(vec2 p){vec4 a=N(p*.7);
  if(uM==0)return a.r*.066+a.g*.0085+N(p*1.9+.21).g*.0035;
  if(uM==1){vec4 f=N(p.yx*vec2(.22,.5));return a.r*.014+f.a*.0007+a.g*.0012-smoothstep(.79,.86,a.g)*.003+min(0.,smoothstep(0.,.009,body(p))-1.)*.007;}
+ if(uM==4)return a.r*.016+a.g*.0011+N(p*1.9+.21).g*.0006;
  vec4 f=N(mat2(.94,.34,-.34,.94)*p*vec2(.45,1.05)+.3);return f.r*.062+f.g*.007+a.r*.02+N(p*1.9+.21).g*.0035;}
 void main(){vec2 p=(gl_FragCoord.xy-.5*uR)/uR.y;float e=1.1/uR.y,h=S(p);vec4 a=N(p*.7),b=N(p*2.3+.37);
  float d=rune(uM==0?p+(a.ga-.5)*.0035:uM==2?p+(a.gr-.5)*.0045:p);
@@ -54,6 +55,7 @@ void main(){vec2 p=(gl_FragCoord.xy-.5*uR)/uR.y;float e=1.1/uR.y,h=S(p);vec4 a=N
  if(uM==0){al=mix(vec3(.20,.20,.21),vec3(.42,.42,.43),smoothstep(.2,.8,a.b*.6+b.g*.4));al=mix(al,vec3(.46,.36,.33),smoothstep(.66,.95,b.b)*.45);al*=1.-.6*smoothstep(.3,.18,b.b);
   al*=.62+.75*a.r;float li=smoothstep(.56,.66,N(p*.31+.6).r+.12*(b.g-.5));al=mix(al,vec3(.40,.41,.36)*(.5+b.g),li*.4*(1.-smoothstep(.02,.16,d)));sp=.1+1.5*step(.965,b.b);}
  else if(uM==1){float f=N(p.yx*vec2(.22,.5)).a;al=mix(vec3(.50,.39,.27),vec3(.78,.69,.55),smoothstep(.25,.75,f*.5+a.r*.6));al*=mix(1.,.55,smoothstep(.70,.86,a.g));sp=.35;}
+ else if(uM==4){al=mix(vec3(.045,.014,.055),vec3(.105,.034,.115),smoothstep(.25,.75,a.r*.7+a.g*.35));al*=.8+.4*b.g;al=mix(al,vec3(.13,.06,.10),smoothstep(.6,.85,N(p*.31+.6).r)*.5);sp=.12;}
  else{al=mix(vec3(.15,.17,.19),vec3(.32,.345,.37),smoothstep(.2,.8,a.b*.5+a.r*.6));al=mix(al,vec3(.36,.27,.2),smoothstep(.58,.78,N(p*.24+.1).r)*.35);sp=.2+1.6*step(.95,b.b);}
  k=vec4(sqrt(al),sp*.5);}`;
 
@@ -78,7 +80,7 @@ float halo(vec2 p){vec2 u=(p-uTc)/uTs+.5;if(u.x<-.02||u.x>1.02||u.y<-.1||u.y>1.1
  return s*e.x*e.y*smoothstep(-.02,.06,uCut*1.05-u.x);}
 void main(){
  vec2 p=(gl_FragCoord.xy-.5*uR)/uR.y/uZoom+uCam;float e=1.1/uR.y/uZoom;
- float deep=uHalf*(uM==1?.59:.95)*(1.-uChalk),x=px(p.x);
+ float deep=uHalf*(uM==1?.59:uM==4?.03:.95)*(1.-uChalk),x=px(p.x);
  vec4 s=texture(uS,at(p)),k=texture(uK,at(p));float d=s.a*cut(x),h=s.r-min(d,1.)*deep;
  float dx=min(texture(uS,at(p+vec2(e,0))).a*cut(px(p.x+e)),1.),dy=min(texture(uS,at(p+vec2(0,e))).a*cut(x),1.);
  vec3 n=normalize(vec3((vec2(dx,dy)-min(d,1.))/e*deep-s.gb,.95));
@@ -92,7 +94,9 @@ void main(){
  float att=1./(1.+r2*4.6),dif=max(dot(n,l),0.)*sh;
  vec3 al=k.rgb*k.rgb;float sp=k.a*2.,gl=uM==0?18.:uM==1?26.:30.;
  if(uM==1)al*=1.-.86*inside;if(uM==2)al*=1.-.75*inside*(1.-uChalk);
- float occ=1.-.5*min(d,1.)*(1.-uChalk);
+ // Silver ink, worn thin in places
+ if(uM==4){float ink=smoothstep(.02,.1,d)*(.62+.38*smoothstep(.3,.5,b.g*.5+a.r*.5));al=mix(al,vec3(.74,.75,.76)*(.7+.5*a.g),ink);sp=mix(sp,1.5,ink);gl=mix(gl,14.,ink);}
+ float occ=1.-.5*min(d,1.)*(1.-uChalk)*(uM==4?0.:1.);
  float red=inside*smoothstep(0.,.05,uPaint*1.05-x);al=mix(al,vec3(.56,.05,.03)*(.75+.5*b.g),red*.95);
  float ch=smoothstep(.05,.3,d)*smoothstep(.26,.46,b.g*.65+a.g*.45+a.r*.1)*uChalk;al=mix(al,vec3(.92,.91,.86),ch*.95);
  vec3 torch=vec3(1.,.55,.26)*(uM==1?2.2:3.1)*(1.-.62*uDawn);
@@ -100,6 +104,7 @@ void main(){
  vec3 moon=vec3(.42,.55,.8)*.085*max(dot(n,normalize(vec3(-.5,.75,.42))),0.);
  vec3 sun=vec3(1.,.62,.44)*2.1*pow(max(dot(n,normalize(vec3(.86,.34,.36))),0.),1.2)*uDawn+vec3(.40,.47,.68)*.34*uDawn;
  vec3 c=al*(dif*torch*att*occ+moon*occ+sun*occ)+spec*torch*att*.35;
+ if(uM==4)c+=vec3(.10,.10,.105)*inside;
  // Keep paint and chalk readable where the torch does not reach
  c+=vec3(.16,.012,.006)*red+vec3(.17,.155,.13)*ch;
  // Embers in the cut: hottest at the bottom of the groove and right behind the chisel
@@ -212,7 +217,9 @@ function runeTexture(text) {
   const size = Math.min(620, Math.floor(most / (wide + .3)));
   const c = document.createElement('canvas'), x = c.getContext('2d', {willReadFrequently: true});
   const pad = Math.ceil(size * .12), cap = size * .714;
-  const w = c.width = (Math.ceil(wide * size + pad * 2) + 1) & ~1, h = c.height = (Math.ceil(cap + pad * 2) + 1) & ~1;
+  // Some Gothic letters reach below the line
+  const below = /[\u{10330}-\u{1034a}]/u.test(text) ? size * .24 : 0;
+  const w = c.width = (Math.ceil(wide * size + pad * 2) + 1) & ~1, h = c.height = (Math.ceil(cap + below + pad * 2) + 1) & ~1;
   x.fillStyle = '#fff'; x.translate(pad, pad + cap); x.scale(size / em, -size / em);
   for (const g of list) { x.fill(new Path2D(g[1])); x.translate(g[0] + gap, 0); }
   const px = x.getImageData(0, 0, w, h).data, f = new Float32Array(w * h);
@@ -254,6 +261,17 @@ const scenes = {
   book:    {m: 1, text: 'ᛒᛟᚲᛊ', h: .25, w: .6, y: .15, cut: 0},
   gold:    {m: 3, text: 'ᚺᚢᚱᚾᚨ', h: .3, w: .6, x: -.24, y: 0, up: .14, cut: 1},
   shell:   {m: 0, text: 'ᚹᚢᛚᚠᚨᛉ', h: .3, w: .84, y: .25, cut: 0, glow: 1},
+  // The languages
+  wolf:    {m: 0, text: 'ᚹᚢᛚᚠᚨᛉ', h: .4, w: .84, y: .2, cut: 0, glow: .6},
+  stone:   {m: 2, text: 'ᛊᛏᚨᛁᚾᚨᛉ', h: .3, w: .84, y: .22, cut: 1, chalk: 1},
+  ulf:     {m: 0, text: 'ᚢᛚᚠᛦ', h: .44, w: .8, y: .19, cut: 0, glow: .6},
+  king:    {m: 2, text: 'ᚼᛅᚱᛅᛚᛏᚱ', h: .32, w: .86, y: .2, cut: 1, paint: 1},
+  window:  {m: 2, text: 'ᚢᛁᚾᛏᛅᚢᚴᛅ', h: .3, w: .86, y: .24, cut: 1, chalk: 1},
+  wulf:    {m: 0, text: 'ᚹᚢᛚᚠ', h: .44, w: .8, y: .19, cut: 0, glow: .6},
+  cross:   {m: 0, text: 'ᛣᚱᛁᛋᛏ ᚹᚫᛋ', h: .32, w: .88, y: .2, cut: 1, paint: 1},
+  day:     {m: 2, text: 'ᛞᚫᚷ', h: .36, w: .7, y: .22, cut: 1, chalk: 1},
+  silver:  {m: 4, text: '𐌰𐍄𐍄𐌰 𐌿𐌽𐍃𐌰𐍂', h: .34, w: .88, y: .17, cut: 0},
+  abc:     {m: 4, text: '𐌰𐌱𐌲𐌳𐌴', h: .4, w: .84, y: .18, cut: 0},
   end:   {m: 0, text: 'ᚹᚢᚱᛞᚨ', h: .46, w: .86, y: .2, cut: 1, paint: 2},
 };
 const els = [...document.querySelectorAll('.scene')];
