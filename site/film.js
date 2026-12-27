@@ -139,23 +139,42 @@ void main(){
 
 // The horn slides past and melts, so its relief is worked out per frame
 const GOLD = LIT + `
-vec2 horn(vec2 p){float c=.185-.004*p.x*p.x,r=1.-.025*p.x;return vec2(p.x,(p.y-c)/r);}
+// uSh: 0 the horn, 1 a neck ring seen as an arc, 2 a coin, 3 a buckle plate. uRad: its radius or half width.
+uniform int uSh;uniform float uRad;
+vec2 horn(vec2 p){
+ if(uSh==1){vec2 d=p-vec2(0.,.185-uRad);return vec2(atan(d.x,d.y)*uRad,length(d)-uRad);}
+ if(uSh>1)return p-vec2(0.,.185);
+ float c=.185-.004*p.x*p.x,r=1.-.025*p.x;return vec2(p.x,(p.y-c)/r);}
 vec2 flow(vec2 p,vec4 w){vec2 q=horn(p);float m=uMelt*uMelt;return q+vec2(m*(w.g-.5)*.12,m*(.18+.75*w.r));}
 vec4 wave(vec2 p){return uMelt>0.?N(vec2(p.x*.33,p.y*.12+uTime*.01)):vec4(.5);}
-float F(vec2 q){float y=abs(q.y),h=.006*(1.-smoothstep(.008,.013,abs(y-.205)))+.004*(1.-smoothstep(.004,.008,abs(y-.232)));
- float b=length(vec2((fract(q.x/.034)-.5)*.034,y-.258));if(uM==3)h+=sqrt(max(0.,.012*.012-b*b))*.8;
+float rim(vec2 q){
+ if(uSh==2)return uRad*(1.+.018*sin(atan(q.y,q.x)*3.+1.))-length(q);
+ if(uSh==3){vec2 b=abs(q)-vec2(uRad,.2)+.035;return .035-length(max(b,0.))-min(max(b.x,b.y),0.);}
+ return (uSh==1?.17:.312)-abs(q.y);}
+float F(vec2 q){float h=0.;
+ if(uSh==0){float y=abs(q.y);h=.006*(1.-smoothstep(.008,.013,abs(y-.205)))+.004*(1.-smoothstep(.004,.008,abs(y-.232)));
+  float b=length(vec2((fract(q.x/.034)-.5)*.034,y-.258));if(uM==3)h+=sqrt(max(0.,.012*.012-b*b))*.8;}
+ else if(uSh==2){float r=length(q),rb=uRad-.05,nb=floor(6.2832*rb/.03),b=length(vec2((fract(atan(q.y,q.x)/6.2832*nb)-.5)*6.2832/nb*r,r-rb));
+  h=.006*(1.-smoothstep(.005,.010,abs(r-uRad+.024)))+sqrt(max(0.,.009*.009-b*b))*.8;}
+ else if(uSh==3){float b=length(vec2(abs(q.x)-uRad+.045,abs(q.y)-.13));
+  h=.005*(1.-smoothstep(.005,.010,abs(rim(q)-.022)))+sqrt(max(0.,.013*.013-b*b))*.8;}
  return h-min(rune(q)*cut((q.x-uTc.x)/uTs.x+.5),1.)*uHalf*.665*(1.-.9*uMelt*uMelt);}
 float H(vec2 p){vec2 a=N(p*.7).rg;return a.r*.007+a.g*.0008+F(flow(p,wave(p)));}
 vec3 env(vec3 r){float s=exp(-pow((r.y-.42)*4.2,2.))*1.0+exp(-pow((r.y+.62)*6.,2.))*.42+exp(-pow((r.x-.5)*5.,2.))*.12;return vec3(.02,.014,.01)+vec3(1.,.82,.6)*s*.62;}
 void main(){
  vec2 p=(gl_FragCoord.xy-.5*uR)/uR.y/uZoom+uCam;float e=1.1/uR.y/uZoom;vec4 v=wave(p),a=N(p*.7);vec2 q=flow(p,v);
- vec3 L=vec3(uL.xy-p,uL.z);float r2=dot(L.xy,L.xy),att=1./(1.+r2*4.6),ed=smoothstep(.312,.300,abs(q.y));vec3 c=vec3(0);
+ vec3 L=vec3(uL.xy-p,uL.z);float r2=dot(L.xy,L.xy),att=1./(1.+r2*4.6),ed=smoothstep(0.,.012,rim(q));vec3 c=vec3(0);
  if(ed>0.){float f=F(q),h=a.r*.007+a.g*.0008+f;vec3 n=normalize(vec3(h-H(p+vec2(e,0)),h-H(p+vec2(0,e)),e*1.3)),l=normalize(L);
   float inside=smoothstep(.02,.16,rune(q)*cut((q.x-uTc.x)/uTs.x+.5));
   float sh=1.;vec2 st=normalize(L.xy+1e-5);float sl=l.z/max(length(l.xy),.05),ign=noise();
   for(int i=0;i<10;i++){float t=(float(i)+ign)*.0047+.0012;sh=min(sh,.5+(f+t*sl-F(flow(p+st*t,v)))*190./(1.+t*90.));}
   sh=smoothstep(0.,1.,sh);vec3 torch=vec3(1.,.55,.26)*3.1;
-  float yy=clamp(q.y/.31,-1.,1.);vec3 g=normalize(vec3(n.x*1.,n.y+yy*1.35,n.z*sqrt(max(1.-yy*yy,.02))+.05));
+  // How the surface bends away: a round bar for the horn and the ring, a low dome for the coin, a bevel for the plate
+  vec2 dir=vec2(0.,1.);float yy=clamp(q.y/(uSh==1?.17:.31),-1.,1.),k=yy*1.35,zf=sqrt(max(1.-yy*yy,.02));
+  if(uSh==1)dir=normalize(p-vec2(0.,.185-uRad));
+  if(uSh==2){float r=length(q);dir=q/max(r,1e-4);yy=r/uRad;k=yy*yy*.42;zf=1.;}
+  if(uSh==3){vec2 b=max(abs(q)-vec2(uRad,.2)+.035,0.)*sign(q);dir=normalize(b+1e-5);k=1.-smoothstep(0.,.03,rim(q));zf=1.;}
+  vec3 g=normalize(vec3(n.xy+dir*k,n.z*zf+.05));
   vec3 R=reflect(vec3(0,0,-1),g);vec3 gold=uM==7?vec3(.74,.78,.83):vec3(1.,.64,.22);float s=pow(max(dot(R,l),0.),20.)*2.4+pow(max(dot(R,l),0.),4.)*.5;
   c=gold*(env(R)*(.32+att*1.3)+s*torch*.32*att*mix(.4,1.,sh))+gold*max(dot(g,l),0.)*torch*.05*att;
   c*=1.-(uM==7?.88:.72)*inside;c=mix(c,c*(uM==7?vec3(.5,.52,.6):vec3(.75,.42,.2)),smoothstep(.55,.8,a.r)*.35);
@@ -271,8 +290,8 @@ const scenes = {
   comb:  {m: 1, text: 'ᚺᚨᚱᛃᚨ', h: .21, w: .66, y: .13, cut: 0},
   paint: {m: 2, text: 'ᚱᚢᚾᛟ ᚠᚨᛁᚺᛁᛞᛟ', h: .30, w: .88, y: .19, cut: 1, paint: 1},
   horn:  {m: 3, text: 'ᛖᚲ ᚺᛚᛖᚹᚨᚷᚨᛊᛏᛁᛉ ᚺᛟᛚᛏᛁᛃᚨᛉ ᚺᛟᚱᚾᚨ ᛏᚨᚹᛁᛞᛟ', h: .30, y: 0, cut: 1, pan: 1},
-  ring:  {m: 3, text: 'ᚷᚢᛏᚨᚾᛁ ᚹᛁ ᚺᚨᛁᛚᚨᚷ', h: .26, w: .86, y: 0, cut: 1},
-  buckle: {m: 7, text: 'ᚨᛁᚷᛁᛚ ᚨᚾᛞᛁ ᚨᛇᛚᚱᚢᚾ', h: .24, w: .88, y: 0, cut: 1},
+  ring:  {m: 3, shape: 1, text: 'ᚷᚢᛏᚨᚾᛁ ᚹᛁ ᚺᚨᛁᛚᚨᚷ', h: .2, w: .86, y: 0, cut: 1},
+  buckle: {m: 7, shape: 3, text: 'ᚨᛁᚷᛁᛚ ᚨᚾᛞᛁ ᚨᛇᛚᚱᚢᚾ', h: .2, w: .7, y: 0, cut: 1},
   casket: {m: 6, text: 'ᚻᚱᚩᚾᚫᛋ ᛒᚪᚾ', h: .26, w: .84, y: .17, cut: 0},
   oostum: {m: 1, text: 'ᛞᛖᛞᚪ ᚻᚪᛒᚢᚳᚢ', h: .19, w: .7, y: .13, cut: 0},
   jelling: {m: 0, text: 'ᚼᛅᚱᛅᛚᛏᚱ ᚴᚢᚾᚢᚴᛦ', h: .32, w: .88, y: .2, cut: 1, paint: 1},
@@ -298,7 +317,7 @@ const scenes = {
   day:     {m: 2, text: 'ᛞᚫᚷ', h: .36, w: .7, y: .22, cut: 1, chalk: 1},
   early:   {m: 1, text: 'ᚺᚨᚱᛃᚨ', h: .25, w: .72, y: .17, cut: 0},
   horna:   {m: 3, text: 'ᚺᛟᚱᚾᚨ', h: .28, w: .74, y: 0, cut: 1},
-  hada:    {m: 3, text: 'ᚻᚪᛞᚪ', h: .28, w: .7, y: 0, cut: 1},
+  hada:    {m: 3, shape: 2, text: 'ᚻᚪᛞᚪ', h: .1, w: .56, y: 0, cut: 1},
   dei:     {m: 2, text: 'ᛞᛖᛁ', h: .36, w: .7, y: .22, cut: 1, chalk: 1},
   silver:  {m: 4, text: '𐌰𐍄𐍄𐌰 𐌿𐌽𐍃𐌰𐍂', h: .34, w: .88, y: .17, cut: 0},
   abc:     {m: 4, text: '𐌰𐌱𐌲𐌳𐌴', h: .4, w: .84, y: .18, cut: 0},
@@ -399,6 +418,7 @@ film.draw = dt => {
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, flat.s); gl.uniform1i(u.uS, 2);
     gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, flat.k); gl.uniform1i(u.uK, 3); gl.uniform1f(u.uLod, tex.lod);
   }
+  if (!flat) { const sh = s.shape || 0; gl.uniform1i(u.uSh, sh); gl.uniform1f(u.uRad, sh === 1 ? (tall ? .5 : 1.05) : sh === 2 ? Math.min(.25, asp * .44) : Math.min(.75, asp * .47)); }
   gl.uniform2f(u.uCam, cam[0], cam[1]);
   gl.uniform3f(u.uL, light.x / zoom + cam[0], light.y / zoom + cam[1], (tall ? .16 : .24) + (flick - 1) * .12);
   gl.uniform1f(u.uZoom, zoom);
