@@ -1,9 +1,11 @@
 ---
 title: Search
-description: Find a Proto-Germanic word in the web app by headword, inflected form or English meaning, and narrow the results.
+description: Find a word in the web app by headword, inflected form or English meaning, in any of the five languages, and narrow the results.
 ---
 
-One box takes three kinds of input: a Proto-Germanic word, one of its forms, or an English word.
+One box takes three kinds of input: a word of the language you are in, one of its forms, or an English word. The examples on this page are Proto-Germanic. [Change the language](/docs/web/) and the same box searches Old Norse, Old English, Old Frisian or Gothic.
+
+The meanings of Old Frisian words are in German, as in the dictionary they come from, so search them in German: `Hand`, not `hand`.
 
 ![Results for "wolf", each with its meaning, class and label](/docs/shots/search.webp)
 
@@ -23,6 +25,12 @@ One box takes three kinds of input: a Proto-Germanic word, one of its forms, or 
 - **Allow typos** forgives one wrong letter, or two in long words. Turn it off for exact matches.
 - **Attested only** keeps the words that stand on a real object. With an empty box you see all of them.
 
+## In another language
+
+![Results for konungr in Old Norse, with buttons for the Old Norse letters](/docs/shots/search-norse.webp)
+
+In Old Norse and the other languages with letters of their own, a row of buttons types the letters your keyboard may lack, such as *þ*, *ð* and *ǫ*. Each result names its language and the dictionary it comes from.
+
 ## Read a result
 
 Each result shows the word, its meaning, its part of speech and [class](/docs/engine/nouns/), and why it was found, such as "matched on gloss". Click the word to open it. **Open in new tab** keeps your results where they are.
@@ -35,7 +43,8 @@ If your word could be an inflected form, a box called **Form analysis** says whi
 
 The page then suggests close words, and gives tips. Common reasons:
 
-- The word is Old Norse, Old English or another later language. This dictionary has the Proto-Germanic words they come from. Try the English meaning.
+- The word belongs to another of the five languages. Look at the language button and change it.
+- The word is from a language that Wurda does not have. Try the English meaning.
 - The English word is too special. Try a simpler one.
 - **Headword** or **Attested only** is still on.
 

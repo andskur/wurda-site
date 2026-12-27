@@ -10,6 +10,7 @@ Everything you see has an address. Copy it from the browser to share it, or buil
 | Address | Opens |
 | --- | --- |
 | `app.wurda.net/?q=wolf` | A search |
+| `app.wurda.net/?lang=non&q=ulfr` | A search in another language: `non` Old Norse, `ang` Old English, `ofs` Old Frisian, `got` Gothic |
 | `app.wurda.net/?q=wolf&mode=gloss` | A search in English meanings only |
 | `app.wurda.net/entry/gem-pro/gastiz-1` | A word |
 | `app.wurda.net/entry?letter=w` | The list for one letter |
@@ -38,7 +39,7 @@ When the app starts, it checks the signature of the dictionary and of the inscri
 
 **It says that the data could not be verified.** The download was probably damaged. Reload the page. If it happens again, please tell us.
 
-**It is slow at the start.** The first visit loads about 5 MB and checks it. Later visits are faster, because the browser keeps the files.
+**It is slow at the start.** The first visit loads about 5 MB and checks it. Each further language is another download of 1 to 7 MB, once. Later visits are faster, because the browser keeps the files.
 
 **Runes look like boxes in another program.** That program lacks a font with runes, for example Noto Sans Runic.
 

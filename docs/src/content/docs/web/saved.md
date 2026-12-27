@@ -3,7 +3,9 @@ title: Saved words and drafts
 description: Keep words and draft inscriptions in your browser, make a backup, and move them to another device.
 ---
 
-Press **Save** on the page of a word, and you find it under **Saved** in the menu. The number there counts your words and drafts.
+Press **Save** on the page of a word, and you find it under **Saved** at the right of the menu. The number there counts your words and drafts.
+
+Saved has three pages: **Words**, [Compare](/docs/web/compare/) and [Drafts](/docs/web/draft/).
 
 ![The page Saved with one draft and two words](/docs/shots/saved.webp)
 

@@ -3,7 +3,7 @@ title: Draft an inscription
 description: Compose your own runic text from dictionary words in the web app, with dividers, lines, sound and metre.
 ---
 
-A draft is a runic text of your own, for a carving, a tattoo or a story. **Open draft** at the right end of the tab row takes you there.
+A draft is a runic text of your own, for a carving, a tattoo or a story. You find it under **Saved**, on the page **Drafts**. The list at the top of the page sets the script and the language of the draft.
 
 ![A draft with three words, and buttons for the divider between them](/docs/shots/draft.webp)
 
@@ -16,7 +16,7 @@ There are four ways:
 - **Add dictionary word** on the draft page. Type a word or an English meaning.
 - **Add word not in dictionary**, for a name. It is marked, because Wurda can't check it.
 
-While you look for words elsewhere in the app, a bar at the bottom shows your draft.
+While you look for words elsewhere in the app, a bar at the bottom shows your draft, with a button **Open draft**.
 
 ## Arrange them
 

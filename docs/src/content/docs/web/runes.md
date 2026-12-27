@@ -1,15 +1,15 @@
 ---
 title: Write and read runes
-description: Write a Proto-Germanic word in Elder Futhark, read runes back into words, and turn runes into Latin letters.
+description: Write a word in the runes of its language, read runes back into words, and see every alphabet Wurda knows.
 ---
 
-The page **Runes** has three tools: Write, Read and Transliterate.
+The area **Runes** has three pages: Write, Read and Alphabets. The language button works here too. Proto-Germanic is written in the Elder Futhark, Old Norse in the Younger Futhark or in medieval runes, Old English and Old Frisian in the Anglo-Saxon runes, and Gothic in the Gothic alphabet. The examples below are Proto-Germanic.
 
 ## Write
 
 ![The word kuningaz in runes, with its settings, and the rune keyboard next to it](/docs/shots/runes.webp)
 
-Type a Proto-Germanic word and press **Write**. You get the runes, their Latin letters and every step on the way.
+Type a word and press **Write**. You get the runes, their Latin letters and every step on the way.
 
 | Setting | What it does |
 | --- | --- |
@@ -21,7 +21,7 @@ Type a Proto-Germanic word and press **Write**. You get the runes, their Latin l
 **Glyphs** shows the runes one by one. **Alternatives** are other spellings that carvers used. **Spelling trace** names each rule. In *\*kuningaz*, *n* and *g* became one rune, ᛜ. [From a word to runes](/docs/engine/writing/) explains the steps.
 
 :::note[It does not translate]
-English words can't be written here. Search for the English meaning first, open the Proto-Germanic word, and choose **Open in Runes**.
+English words can't be written here. Search for the English meaning first, open the word, and choose **Open in Runes**.
 :::
 
 ## Read
@@ -36,7 +36,11 @@ If you only want the letters, choose **Transliteration only** under **Pairing**.
 
 ## Transliterate
 
-This turns runes into Latin letters one by one, and with **Latin → Runes** the other way. It knows no spelling rules, so use **Write** for words.
+This box stands below Write. It turns runes into Latin letters one by one, and with **Latin → Runes** the other way. It knows no spelling rules, so use **Write** for words.
+
+## Alphabets
+
+The page **Alphabets** shows the alphabet of the language you are in, in its old order. Each sign stands with its Latin letter and, where the dictionary has it, its name.
 
 ## If you see empty boxes
 

@@ -8,11 +8,11 @@ The page **Metre** tells you whether lines follow one of six old metres, and wha
 ![The two lines of the golden horn fit the Germanic long line](/docs/shots/metre.webp)
 
 1. Type your text, one verse line on each row.
-2. Choose **Proto-Germanic** or **Old Norse**.
+2. Check the language button: Metre works for Proto-Germanic, Old Norse and Old English.
 3. Choose a metre, or leave **Any metre**.
 4. Press **Check metre**.
 
-Or click one of the example texts: the horn from Gallehus, a stanza of *Vǫluspá* or *Hávamál*, or the stone from Karlevi.
+Or click one of the example texts, such as the horn from Gallehus or a line of *Beowulf*.
 
 ## The answer
 

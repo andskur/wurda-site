@@ -1,9 +1,9 @@
 ---
 title: Alliteration and rhyme
-description: Find Proto-Germanic words that begin with the same sound or rhyme with your word, for your own verse.
+description: Find words that begin with the same sound or rhyme with your word, for your own verse in Proto-Germanic, Old Norse or Old English.
 ---
 
-Old Germanic verse is held together by words that begin with the same sound. The page **Verse** finds them for you.
+Old Germanic verse is held together by words that begin with the same sound. The page **Verse** finds them for you, in Proto-Germanic, Old Norse and Old English. For Old Frisian and Gothic the page says that it has no rules yet, and offers to change the language.
 
 ![Words that alliterate with stainaz on the left, and words that rhyme on the right](/docs/shots/verse.webp)
 

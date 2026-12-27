@@ -1,9 +1,9 @@
 ---
 title: Compare words
-description: Put two to eight Proto-Germanic words next to each other and compare their runes, sounds, meanings and cases.
+description: Put two to eight words next to each other and compare their runes, sounds, meanings and cases.
 ---
 
-**Compare** at the right end of the tab row puts words side by side.
+**Compare**, under **Saved** in the menu, puts words side by side. They may come from different languages, so you can set *\*wulfaz* next to Old Norse *ulfr* and Gothic *wulfs*.
 
 ![dagaz, hundaz and gōdaz in three columns](/docs/shots/compare.webp)
 
@@ -13,6 +13,7 @@ Type a word and press **Add word**. You need at least two, and eight is the most
 
 | Row | What it shows |
 | --- | --- |
+| language | The language of each word |
 | label | Attested or reconstructed |
 | runes | The spelling, with the number of runes |
 | meaning, class | As in the dictionary |

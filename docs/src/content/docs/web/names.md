@@ -3,7 +3,7 @@ title: Name builder
 description: Build a Germanic name such as Hlewagastiz from two old name parts, and see whether anybody really had it.
 ---
 
-Many Germanic names were made of two words. *Hlewagastiz* is "fame" and "guest". The page **Name** builds such names.
+Many Germanic names were made of two words. *Hlewagastiz* is "fame" and "guest". The page **Names** builds such names. It works for Proto-Germanic. In another language the page says so and offers to change.
 
 ![The name Hlewagastiz with its label, runes and two parts](/docs/shots/name.webp)
 
