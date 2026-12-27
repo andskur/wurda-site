@@ -15,7 +15,7 @@ A noun has six cases, in the singular and the plural. Its class decides the endi
 | `noun.a.n` | neuter | -ą | 430 | *jērą* “year” |
 | `noun.ja.m` | masculine | -az | 46 | *mēkijaz* “sword” |
 | `noun.ja.n` | neuter | -ą | 101 | *arbiją* “heritage” |
-| `noun.o.f` | feminine | -ō | 358 | *nabō* “nave” |
+| `noun.o.f` | feminine | -ō | 358 | *mōtō* “tax” |
 | `noun.i-jo.f` | feminine | -ī | 23 | *akwisī* “axe” |
 | `noun.i.m` | masculine | -iz | 112 | *albiz* “elf” |
 | `noun.i.f` | feminine | -iz | 173 | *awiz* “ewe” |

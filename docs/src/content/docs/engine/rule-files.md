@@ -49,8 +49,8 @@ Rules match sounds and their features, never pieces of text. There are no regula
 
 ```console lines=2
 $ wurda info
-wurda 0.7.0 (alphabet 0.1.0, morphology 0.2.0, lexicon 0.3.0)
-Rule/table packs: alphabet rules 2026.12.6, morphology tables 2026.12.7
+wurda 0.13.0 (alphabet 0.6.0, morphology 0.6.0, lexicon 0.9.0)
+Rule/table packs: alphabet rules 2026.12.13, morphology tables 2026.12.13
 …
 ```
 
@@ -58,7 +58,7 @@ There are three kinds of version numbers:
 
 | Number | Looks like | Changes when |
 | --- | --- | --- |
-| Program | `0.7.0` | The code changes |
+| Program | `0.13.0` | The code changes |
 | Rules | `2026.12.6` | A rule is added or changed |
 | Data | `2026.10.01-3` | A new pack is released |
 

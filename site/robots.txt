@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wurda.net/sitemap.xml
+Sitemap: https://wurda.net/docs/sitemap-index.xml

@@ -19,7 +19,7 @@ In Xcode, or in `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/andskur/wurda-swift", from: "0.7.0"),
+    .package(url: "https://github.com/andskur/wurda-swift", from: "0.13.0"),
 ]
 ```
 

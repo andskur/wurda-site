@@ -9,7 +9,7 @@ Add `--json` to any command, and it prints one JSON object. The browser library 
 $ wurda --json analyse swerdamaz
 {
   "format": 1,
-  "wurda": "0.7.0",
+  "wurda": "0.13.0",
   "command": "analyse",
   "ok": true,
   "result": {
@@ -52,7 +52,7 @@ $ wurda --json analyse swerdamaz
 $ wurda --json forms ab
 {
   "format": 1,
-  "wurda": "0.7.0",
+  "wurda": "0.13.0",
   "command": "forms",
   "ok": false,
   "result": null,

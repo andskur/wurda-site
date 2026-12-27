@@ -29,7 +29,7 @@ If the word is attested, a `Carved:` line names the forms found on objects:
 ```console lines=2
 $ wurda forms harjaz
 harjaz, noun, masculine, ja-stem (gem-pro/harjaz-1)
-Carved: harja (DR 207), in swabaharjaz (Bo KJ73)
+Carved: hari (SG-134), harja (DR 207), in swabaharjaz (Bo KJ73)
 …
 ```
 

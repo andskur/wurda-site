@@ -41,6 +41,7 @@ float body(vec2 p){ // comb outline: arched back above, teeth below
 
 // A blade along the runes: x is the distance inside its outline, y the height across it, in rune heights.
 const BLADE = `
+float stick(vec2 p){float v=abs(p.y-uTc.y+.004*sin(p.x*3.1))/uTs.y;return (.93+.05*sin(p.x*1.7+1.))*uTs.y-v*uTs.y;}
 vec2 blade(vec2 p){float v=(p.y-uTc.y)/uTs.y,x=p.x/uAsp;
  float top=.74-3.4*max(0.,x-.36),low=-.92+2.2*max(0.,x-.30)*max(0.,x-.30);
  return vec2(min(top-v,v-low)*uTs.y,v);}`;
@@ -52,6 +53,8 @@ layout(location=0) out vec4 o;layout(location=1) out vec4 k;uniform vec2 uR;
 float S(vec2 p){vec4 a=N(p*.7);
  if(uM==0)return a.r*.066+a.g*.0085+N(p*1.9+.21).g*.0035;
  if(uM==1){vec4 f=N(p.yx*vec2(.22,.5));return a.r*.014+f.a*.0007+a.g*.0012-smoothstep(.79,.86,a.g)*.003+min(0.,smoothstep(0.,.009,body(p))-1.)*.007;}
+ if(uM==6){vec4 f=N(p.yx*vec2(.22,.5));float v=abs(p.y-uTc.y)/uTs.y;return a.r*.012+f.a*.0007+a.g*.0011-smoothstep(.8,.87,a.g)*.0025-.004*(1.-smoothstep(.0,.035,abs(v-.86)));}
+ if(uM==8){vec4 f=N(p*vec2(.13,2.3)+.2);return a.r*.008+f.a*.0034+f.g*.0016-.02*(1.-smoothstep(0.,.03,stick(p)));}
  if(uM==4)return a.r*.016+a.g*.0011+N(p*1.9+.21).g*.0006;
  if(uM==5){vec2 q=blade(p);vec4 f=N(p*vec2(.16,3.1)),b=N(p*2.3+.37);
   return a.r*.0035+f.g*.0011-smoothstep(.70,.86,b.g)*.0012-.005*(1.-smoothstep(.0,.03,abs(abs(q.y)-.53)))-.012*(1.-smoothstep(0.,.014,q.x));}
@@ -62,7 +65,8 @@ void main(){vec2 p=(gl_FragCoord.xy-.5*uR)/uR.y;float e=1.1/uR.y,h=S(p);vec4 a=N
  vec3 al;float sp;
  if(uM==0){al=mix(vec3(.20,.20,.21),vec3(.42,.42,.43),smoothstep(.2,.8,a.b*.6+b.g*.4));al=mix(al,vec3(.46,.36,.33),smoothstep(.66,.95,b.b)*.45);al*=1.-.6*smoothstep(.3,.18,b.b);
   al*=.62+.75*a.r;float li=smoothstep(.56,.66,N(p*.31+.6).r+.12*(b.g-.5));al=mix(al,vec3(.40,.41,.36)*(.5+b.g),li*.4*(1.-smoothstep(.02,.16,d)));sp=.1+1.5*step(.965,b.b);}
- else if(uM==1){float f=N(p.yx*vec2(.22,.5)).a;al=mix(vec3(.50,.39,.27),vec3(.78,.69,.55),smoothstep(.25,.75,f*.5+a.r*.6));al*=mix(1.,.55,smoothstep(.70,.86,a.g));sp=.35;}
+ else if(uM==8){vec4 f=N(p*vec2(.13,2.3)+.2);al=mix(vec3(.17,.10,.05),vec3(.44,.29,.15),smoothstep(.2,.8,f.a*.7+a.r*.4));al*=.75+.5*f.g;al=mix(al,vec3(.09,.055,.03),smoothstep(.62,.8,N(p*vec2(.3,.9)).r)*.5);sp=.22;}
+ else if(uM==1||uM==6){float f=N(p.yx*vec2(.22,.5)).a;al=mix(vec3(.50,.39,.27),vec3(.78,.69,.55),smoothstep(.25,.75,f*.5+a.r*.6));al*=mix(1.,.55,smoothstep(.70,.86,a.g));sp=.35;}
  else if(uM==4){al=mix(vec3(.045,.014,.055),vec3(.105,.034,.115),smoothstep(.25,.75,a.r*.7+a.g*.35));al*=.8+.4*b.g;al=mix(al,vec3(.13,.06,.10),smoothstep(.6,.85,N(p*.31+.6).r)*.5);sp=.12;}
  else if(uM==5){vec2 q=blade(p);vec4 f=N(p*vec2(.16,3.1));al=mix(vec3(.055,.066,.085),vec3(.15,.175,.215),smoothstep(.25,.75,a.r*.6+f.g*.45));
   al=mix(al,vec3(.12,.062,.035),smoothstep(.62,.85,N(p*.6+.4).r*.75+b.g*.3)*.55);al*=1.-.5*smoothstep(.70,.86,b.g);
@@ -91,7 +95,7 @@ float halo(vec2 p){vec2 u=(p-uTc)/uTs+.5;if(u.x<-.02||u.x>1.02||u.y<-.1||u.y>1.1
  return s*e.x*e.y*smoothstep(-.02,.06,uCut*1.05-u.x);}
 void main(){
  vec2 p=(gl_FragCoord.xy-.5*uR)/uR.y/uZoom+uCam;float e=1.1/uR.y/uZoom;
- float deep=uHalf*(uM==1?.59:uM==4?.03:uM==5?.06:.95)*(1.-uChalk),x=px(p.x);
+ float deep=uHalf*(uM==1||uM==6?.59:uM==8?.5:uM==4?.03:uM==5?.06:.95)*(1.-uChalk),x=px(p.x);
  vec4 s=texture(uS,at(p)),k=texture(uK,at(p));float d=s.a*cut(x),h=s.r-min(d,1.)*deep;
  float dx=min(texture(uS,at(p+vec2(e,0))).a*cut(px(p.x+e)),1.),dy=min(texture(uS,at(p+vec2(0,e))).a*cut(x),1.);
  vec3 n=normalize(vec3((vec2(dx,dy)-min(d,1.))/e*deep-s.gb,.95));
@@ -103,8 +107,8 @@ void main(){
   sh=min(sh,.5+(h+t*sl-r.x+min(r.y*cut(px(q.x)),1.)*deep)*190./(1.+t*90.));}
  sh=smoothstep(0.,1.,sh);
  float att=1./(1.+r2*4.6),dif=max(dot(n,l),0.)*sh;
- vec3 al=k.rgb*k.rgb;float sp=k.a*2.,gl=uM==0?18.:uM==1?26.:uM==5?12.:30.;
- if(uM==1)al*=1.-.86*inside;if(uM==2)al*=1.-.75*inside*(1.-uChalk);
+ vec3 al=k.rgb*k.rgb;float sp=k.a*2.,gl=uM==0?18.:uM==1||uM==6?26.:uM==5?12.:30.;
+ if(uM==1||uM==6)al*=1.-.86*inside;if(uM==8)al*=1.-.8*inside;if(uM==2)al*=1.-.75*inside*(1.-uChalk);
  // Silver ink, worn thin in places
  if(uM==4){float ink=smoothstep(.02,.1,d)*(.62+.38*smoothstep(.3,.5,b.g*.5+a.r*.5));al=mix(al,vec3(.74,.75,.76)*(.7+.5*a.g),ink);sp=mix(sp,1.5,ink);gl=mix(gl,14.,ink);}
  // Brass wire hammered into the iron
@@ -112,7 +116,7 @@ void main(){
  float occ=1.-.5*min(d,1.)*(1.-uChalk)*(uM>3?0.:1.);
  float red=inside*smoothstep(0.,.05,uPaint*1.05-x);al=mix(al,vec3(.56,.05,.03)*(.75+.5*b.g),red*.95);
  float ch=smoothstep(.05,.3,d)*smoothstep(.26,.46,b.g*.65+a.g*.45+a.r*.1)*uChalk;al=mix(al,vec3(.92,.91,.86),ch*.95);
- vec3 torch=vec3(1.,.55,.26)*(uM==1?2.2:3.1)*(1.-.62*uDawn);if(uM==5)torch=vec3(1.,.8,.62)*2.7;
+ vec3 torch=vec3(1.,.55,.26)*(uM==1||uM==6?2.2:uM==8?2.6:3.1)*(1.-.62*uDawn);if(uM==5)torch=vec3(1.,.8,.62)*2.7;
  vec3 hv=normalize(l+vec3(0,0,1));float spec=pow(max(dot(n,hv),0.),gl)*sp*sh;
  vec3 moon=vec3(.42,.55,.8)*.085*max(dot(n,normalize(vec3(-.5,.75,.42))),0.)*(uM==5?3.:1.);
  vec3 sun=vec3(1.,.62,.44)*2.1*pow(max(dot(n,normalize(vec3(.86,.34,.36))),0.),1.2)*uDawn+vec3(.40,.47,.68)*.34*uDawn;
@@ -130,6 +134,7 @@ void main(){
   c+=(al+.05)*vec3(1.,.27,.05)*halo(p)*uGlow*(.8+.4*coal+hot)*5.5*(1.-inside)*max(0.,.25+.75*n.z);}
  if(uM==1)c=mix(vec3(.008,.0065,.006)+vec3(.03,.017,.009)*att,c,smoothstep(-.001,.0015,body(p)));
  if(uM==5)c=mix(vec3(.007,.0075,.009)+vec3(.02,.014,.01)*att,c,smoothstep(-.0015,.0015,blade(p).x));
+ if(uM==8)c=mix(vec3(.008,.0065,.006)+vec3(.03,.017,.009)*att,c,smoothstep(-.0015,.0015,stick(p)));
  o=vec4(done(c),1);}`;
 
 // The horn slides past and melts, so its relief is worked out per frame
@@ -138,7 +143,7 @@ vec2 horn(vec2 p){float c=.185-.004*p.x*p.x,r=1.-.025*p.x;return vec2(p.x,(p.y-c
 vec2 flow(vec2 p,vec4 w){vec2 q=horn(p);float m=uMelt*uMelt;return q+vec2(m*(w.g-.5)*.12,m*(.18+.75*w.r));}
 vec4 wave(vec2 p){return uMelt>0.?N(vec2(p.x*.33,p.y*.12+uTime*.01)):vec4(.5);}
 float F(vec2 q){float y=abs(q.y),h=.006*(1.-smoothstep(.008,.013,abs(y-.205)))+.004*(1.-smoothstep(.004,.008,abs(y-.232)));
- float b=length(vec2((fract(q.x/.034)-.5)*.034,y-.258));h+=sqrt(max(0.,.012*.012-b*b))*.8;
+ float b=length(vec2((fract(q.x/.034)-.5)*.034,y-.258));if(uM==3)h+=sqrt(max(0.,.012*.012-b*b))*.8;
  return h-min(rune(q)*cut((q.x-uTc.x)/uTs.x+.5),1.)*uHalf*.665*(1.-.9*uMelt*uMelt);}
 float H(vec2 p){vec2 a=N(p*.7).rg;return a.r*.007+a.g*.0008+F(flow(p,wave(p)));}
 vec3 env(vec3 r){float s=exp(-pow((r.y-.42)*4.2,2.))*1.0+exp(-pow((r.y+.62)*6.,2.))*.42+exp(-pow((r.x-.5)*5.,2.))*.12;return vec3(.02,.014,.01)+vec3(1.,.82,.6)*s*.62;}
@@ -151,9 +156,9 @@ void main(){
   for(int i=0;i<10;i++){float t=(float(i)+ign)*.0047+.0012;sh=min(sh,.5+(f+t*sl-F(flow(p+st*t,v)))*190./(1.+t*90.));}
   sh=smoothstep(0.,1.,sh);vec3 torch=vec3(1.,.55,.26)*3.1;
   float yy=clamp(q.y/.31,-1.,1.);vec3 g=normalize(vec3(n.x*1.,n.y+yy*1.35,n.z*sqrt(max(1.-yy*yy,.02))+.05));
-  vec3 R=reflect(vec3(0,0,-1),g);vec3 gold=vec3(1.,.64,.22);float s=pow(max(dot(R,l),0.),20.)*2.4+pow(max(dot(R,l),0.),4.)*.5;
+  vec3 R=reflect(vec3(0,0,-1),g);vec3 gold=uM==7?vec3(.74,.78,.83):vec3(1.,.64,.22);float s=pow(max(dot(R,l),0.),20.)*2.4+pow(max(dot(R,l),0.),4.)*.5;
   c=gold*(env(R)*(.32+att*1.3)+s*torch*.32*att*mix(.4,1.,sh))+gold*max(dot(g,l),0.)*torch*.05*att;
-  c*=1.-.72*inside;c=mix(c,c*vec3(.75,.42,.2),smoothstep(.55,.8,a.r)*.35);
+  c*=1.-(uM==7?.88:.72)*inside;c=mix(c,c*(uM==7?vec3(.5,.52,.6):vec3(.75,.42,.2)),smoothstep(.55,.8,a.r)*.35);
   if(uMelt>0.){vec4 w=N(vec2(p.x*.6,p.y*.3+uTime*.02));c+=vec3(1.,.30,.05)*uMelt*(.35+1.7*smoothstep(.35,.7,w.r))*1.1;}}
  o=vec4(done(mix(vec3(.010,.007,.005)*(1.+att*2.),c,ed)),1);}`;
 
@@ -259,12 +264,19 @@ function runeTexture(text) {
   return r;
 }
 
-// m: 0 granite, 1 bone, 2 schist, 3 gold, 4 parchment, 5 iron with brass runes. h: rune height, w: share of the width it may fill. glow: embers in the cut.
+// few: a shorter line for a narrow screen, where the whole one would be too small to read.
+// m: 0 granite, 1 bone comb, 2 schist, 3 gold, 4 parchment, 5 iron with brass runes, 6 whalebone, 7 silver, 8 a stick of wood. h: rune height, w: share of the width it may fill. glow: embers in the cut.
 const scenes = {
   hero:  {m: 0, text: 'ᚹᚢᚱᛞᚨ', h: .46, w: .86, y: .17, cut: 0, glow: .6},
   comb:  {m: 1, text: 'ᚺᚨᚱᛃᚨ', h: .21, w: .66, y: .13, cut: 0},
   paint: {m: 2, text: 'ᚱᚢᚾᛟ ᚠᚨᛁᚺᛁᛞᛟ', h: .30, w: .88, y: .19, cut: 1, paint: 1},
   horn:  {m: 3, text: 'ᛖᚲ ᚺᛚᛖᚹᚨᚷᚨᛊᛏᛁᛉ ᚺᛟᛚᛏᛁᛃᚨᛉ ᚺᛟᚱᚾᚨ ᛏᚨᚹᛁᛞᛟ', h: .30, y: 0, cut: 1, pan: 1},
+  ring:  {m: 3, text: 'ᚷᚢᛏᚨᚾᛁ ᚹᛁ ᚺᚨᛁᛚᚨᚷ', h: .26, w: .86, y: 0, cut: 1},
+  buckle: {m: 7, text: 'ᚨᛁᚷᛁᛚ ᚨᚾᛞᛁ ᚨᛇᛚᚱᚢᚾ', h: .24, w: .88, y: 0, cut: 1},
+  casket: {m: 6, text: 'ᚻᚱᚩᚾᚫᛋ ᛒᚪᚾ', h: .26, w: .84, y: .17, cut: 0},
+  oostum: {m: 1, text: 'ᛞᛖᛞᚪ ᚻᚪᛒᚢᚳᚢ', h: .19, w: .7, y: .13, cut: 0},
+  jelling: {m: 0, text: 'ᚼᛅᚱᛅᛚᛏᚱ ᚴᚢᚾᚢᚴᛦ', h: .32, w: .88, y: .2, cut: 1, paint: 1},
+  stick: {m: 8, text: 'ᚵᛦᛆ ᛌᛅᚼᛁᚱ ᛆᛏ ᚦᚢ ᚴᛆᚴ ᚼᛅᛁᛘ', h: .2, w: .9, y: .19, cut: 0, few: 'ᚴᛆᚴ ᚼᛅᛁᛘ'},
   hand:  {m: 2, text: 'ᚺᚨᛞᚢᛉ', h: .30, w: .8, y: .29, cut: 1, chalk: 1},
   carve: {m: 0, text: 'ᚹᚢᛚᚠᚨᛉ', h: .36, w: .86, y: .2, cut: 0, dawn: .5, glow: 1},
   // The other pages
@@ -311,7 +323,7 @@ function size() {
   const w = Math.round(canvas.clientWidth * scale), h = Math.round(canvas.clientHeight * scale);
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
 }
-film.carve = (text, name = 'carve') => { const s = scenes[name]; s.text = text; s.cut = still ? 1 : 0; };
+film.carve = (text, name = 'carve', look) => { const s = scenes[name]; Object.assign(s, look); s.text = text; s.cut = still ? 1 : 0; };
 
 // The painted surface of the current scene
 let sheet = null;
@@ -354,11 +366,11 @@ film.draw = dt => {
   const enter = el === els[0] ? 1 : 1 - r.top / vh, exit = name === 'end' ? 0 : (vh - r.bottom) / vh;
   const go = clamp(-r.top / (r.height - vh));
   let lit = (name === 'end' ? 1 : ease(.5, .95, enter)) * (name === 'carve' || name === 'shell' ? 1 : 1 - ease(-.2, .26, exit));
-  const asp = canvas.width / canvas.height, tex = runeTexture(s.text);
+  const asp = canvas.width / canvas.height, tex = runeTexture(asp < .8 && s.few || s.text);
   // Fit the runes to the screen
   let h = s.h * 1.336, w = h * tex.asp;
   if (s.w && w > asp * s.w) { w = asp * s.w; h = w / tex.asp; }
-  const tall = asp < .8, y = tall && s.m !== 3 ? s.y + .07 : s.y;
+  const gilt = s.m === 3 || s.m === 7, tall = asp < .8, y = tall && !gilt ? s.y + .07 : s.y;
   let cam = s.up ? (tall ? [.1, -.18] : [-s.x * asp / 1.6, -s.up]) : [0, 0], zoom = 1, melt = 0;
   if (s.pan) {
     zoom = tall ? .72 : 1;
@@ -368,7 +380,7 @@ film.draw = dt => {
     const at = (cam[0] + edge) / (edge * 2 || 1);
     line.forEach((n, i) => n.classList.toggle('on', at >= spans[i][0] - .04));
   } else if (!still) { zoom = 1.03 + .05 * go; }
-  if (lit > .25 && s.cut < 1) s.cut = still ? 1 : Math.min(1, s.cut + dt / (.42 * [...s.text].length));
+  if (lit > .25 && s.cut < 1) s.cut = still ? 1 : Math.min(1, s.cut + dt / Math.min(.42 * [...s.text].length, 3.4));
   const red = s.paint === 2 ? 1 : s.paint ? ease(-.15, .6, go) : 0;
   // The torch follows the pointer, or wanders over the runes on its own
   let gx, gy;
@@ -380,7 +392,7 @@ film.draw = dt => {
   light.x += (gx - light.x) * k; light.y += (gy - light.y) * k;
   const flick = still ? 1 : 1 + .05 * Math.sin(t * 11) + .04 * Math.sin(t * 17.3 + 1) + .03 * Math.sin(t * 29);
 
-  const flat = s.m !== 3 && surface(s.m, tex, asp, y, w, h), main = flat ? stone : gold, u = main.u;
+  const flat = !gilt && surface(s.m, tex, asp, y, w, h), main = flat ? stone : gold, u = main.u;
   gl.viewport(0, 0, canvas.width, canvas.height); gl.disable(gl.BLEND); gl.useProgram(main.p);
   common(u, s.m, tex, asp, y, w, h); gl.uniform2f(u.uR, canvas.width, canvas.height);
   if (flat) {

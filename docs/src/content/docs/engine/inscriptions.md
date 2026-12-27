@@ -22,14 +22,18 @@ Linked tokens
 Based on the Scandinavian Runic-text Database, Uppsala University (ODbL), https://www.uu.se/institution/nordiska-sprak/forskning/projekt/samnordisk-runtextdatabas
 ```
 
-## Two collections
+## Six collections
 
 | Collection | Source | Finds | Licence |
 | --- | --- | --- | --- |
-| `scandinavia` | Scandinavian Runic-text Database, Uppsala University | 278 | ODbL 1.0 |
-| `continental` | RunesDB.de, Göttingen Academy | 151, from Germany and its neighbours | CC BY-SA 4.0 |
+| `scandinavia` | Scandinavian Runic-text Database, Uppsala University | 278, the early runes | ODbL 1.0 |
+| `viking-age` | Scandinavian Runic-text Database | 3,400 | ODbL 1.0 |
+| `medieval` | Scandinavian Runic-text Database | 2,462 | ODbL 1.0 |
+| `gotland-medieval` | Scandinavian Runic-text Database | 302, from Gotland | ODbL 1.0 |
+| `continental` | RunesDB.de, Göttingen Academy | 155, from Germany, Frisia and their neighbours | CC BY-SA 4.0 |
+| `old-english` | RunesDB.de, Göttingen Academy | 93, from England | CC BY-SA 4.0 |
 
-They are separate files, because the two licences can't be combined in one. You can load one, both or none. Each answer says which collection it comes from, and with which credit line.
+They are separate files, because the two licences can't be combined in one, and so that you load only the ages you need. Each answer says which collection it comes from, and with which credit line.
 
 ## What is stored
 

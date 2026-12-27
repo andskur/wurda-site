@@ -17,7 +17,7 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/NotoSansRunic-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 </head>
 <body class="sub">
 <a class="skip" href="#more">Skip the opening</a>
@@ -59,7 +59,7 @@
     <div class="copy">
       <div class="side">
         <h1>Type a word, cut a stone</h1>
-        <p>The whole of Wurda in your terminal: words, forms, runes, carvings and verse.</p>
+        <p>The whole of Wurda in your terminal: five languages with their words, forms, runes, carvings and verse.</p>
         <p class="acts"><button class="btn" type="button" data-copy="cargo install wurda --features cli --locked">Copy the install command</button> <a class="btn ghost" href="#more">See what it can do</a></p>
       </div>
       <div class="tty"><pre id="tty" aria-live="off"></pre><p class="chips" id="ttychips"></p></div>
@@ -90,10 +90,10 @@ Runes: <span class="r">ᚹᚢᚱᚲᛁᛃᚨᚾᚨ</span> (wurkijana)  reconstru
   <div class="wrap">
     <div class="two">
       <h2>One line each</h2>
-      <p>Copy a command and run it. The answers here are real, only shortened.</p>
+      <p>Copy a command and run it. The answers here are real output of wurda 0.13.0, only shortened.</p>
     </div>
     <article>
-      <div><h3>Find a word by its meaning</h3><p>Ask in English, or give a Proto-Germanic word or one of its forms.</p></div>
+      <div><h3>Find a word by its meaning</h3><p>Ask in English, or give an old word or one of its forms.</p></div>
       <div class="run"><div class="line1"><code>wurda search wolf</code><button class="cp" type="button" data-copy aria-label="Copy the command">Copy</button></div>
 <pre class="out" tabindex="0">*wulfaz    noun, masculine, a-stem    wolf   reconstructed
 *frekô     noun, masculine, an-stem   wolf   reconstructed
@@ -124,13 +124,35 @@ Genitive       harjas, haris   harjǫ̂</pre></div>
   (of Holt, Holti’s son) made the horn.</pre></div>
     </article>
     <article>
-      <div><h3>Set two words side by side</h3><p>Up to eight at once.</p></div>
-      <div class="run"><div class="line1"><code>wurda compare handuz fōts</code><button class="cp" type="button" data-copy aria-label="Copy the command">Copy</button></div>
-<pre class="out" tabindex="0">               *handuz            *fōts
-runes          <span class="r">ᚺᚨᛞᚢᛉ</span> 5            <span class="r">ᚠᛟᛏᛊ</span> 4
-meaning        hand               foot
-class          feminine, u-stem   masculine, root-s stem
-rhymes on      -and- (54)         -ōts- (1)</pre></div>
+      <div><h3>Change the language</h3><p>Add <code>--lang</code> with <code>non</code>, <code>ang</code>, <code>ofs</code> or <code>got</code>. Without it, Wurda answers in Proto-Germanic.</p></div>
+      <div class="run"><div class="line1"><code>wurda --lang non forms ulfr</code><button class="cp" type="button" data-copy aria-label="Copy the command">Copy</button></div>
+<pre class="out" tabindex="0">            Sg ind.  Sg def.  Pl ind.  Pl def.
+Nominative  ulfr     ulfrinn  ulfar    ulfarnir
+Accusative  ulf      ulfinn   ulfa     ulfana
+Genitive    ulfs     ulfsins  ulfa     ulfanna
+Dative      ulfi     ulfinum  ulfum    ulfunum</pre></div>
+    </article>
+    <article>
+      <div><h3>Ask a rune its name</h3><p>Names, meanings and the verses of the rune poems, each with its source.</p></div>
+      <div class="run"><div class="line1"><code>wurda rune fé --script younger-futhark.long-branch</code><button class="cp" type="button" data-copy aria-label="Copy the command">Copy</button></div>
+<pre class="out" tabindex="0">Younger Futhark, long-branch: <span class="r">ᚠ</span>
+names:
+  fé (non) [attested]
+meaning [attested]: wealth, livestock, cattle
+rune poems:
+  [Norwegian Rune Poem] vældr frænda róge; / føðesk ulfr í skóge.
+    "Wealth brings conflict among kinsfolk;
+     the wolf grows up in the forest."</pre></div>
+    </article>
+    <article>
+      <div><h3>Set words side by side</h3><p>Up to eight at once, from one language or from several.</p></div>
+      <div class="run"><div class="line1"><code>wurda compare gem-pro/wulfaz-1 non/ulfr-1 ang/wulf-1 got/wulfs-1</code><button class="cp" type="button" data-copy aria-label="Copy the command">Copy</button></div>
+<pre class="out" tabindex="0">            *wulfaz         ulfr    wulf    wulfs
+runes       <span class="r">ᚹᚢᛚᚠᚨᛉ</span>          <span class="r">ᚢᛚᚠᛦ</span>    <span class="r">ᚹᚢᛚᚠ</span>    <span class="g">𐍅𐌿𐌻𐍆𐍃</span>
+nominative  wulfaz          ulfr    wulf    wulfs
+accusative  wulfą           ulf     wulf    wulf
+genitive    wulfas, wulfis  ulfs    wulfes  wulfis
+dative      wulfai          ulfi    wulfe   wulfa</pre></div>
     </article>
     <article>
       <div><h3>Use it in a script</h3><p>Add <code>--json</code> to any command and pass the answer on.</p></div>
@@ -152,9 +174,9 @@ wulbī</pre></div>
     <div class="run"><div class="line1"><code>cargo install wurda --features cli --locked</code><button class="cp" type="button" data-copy aria-label="Copy the install command">Copy</button></div>
 <p class="out note">1. Install the tool. Rust builds it for your computer.</p></div>
     <div class="run"><div class="line1"><code>curl -fLO "https://github.com/andskur/wurda-lexicon-data/releases/download/2026.10.01-3/wurda-lexicon-gem-pro-2026.10.01-3.wpk{,.minisig}"</code><button class="cp" type="button" data-copy aria-label="Copy the download command">Copy</button></div>
-<p class="out note">2. Fetch the dictionary and its signature.</p></div>
+<p class="out note">2. Fetch a dictionary and its signature. This one is Proto-Germanic.</p></div>
     <div class="run"><div class="line1"><code>wurda data install wurda-lexicon-gem-pro-2026.10.01-3.wpk</code><button class="cp" type="button" data-copy aria-label="Copy the data command">Copy</button></div>
-<p class="out note">3. Install it. The <a href="https://github.com/andskur/wurda-inscriptions/releases">inscriptions</a> are a second file, added the same way.</p></div>
+<p class="out note">3. Install it. The <a href="https://github.com/andskur/wurda-lexicon-data/releases">other four languages</a>, the <a href="https://github.com/andskur/wurda-inscriptions/releases">inscriptions</a> and the <a href="https://github.com/andskur/wurda-rune-lore/releases">rune poems</a> are files of their own, added the same way.</p></div>
   </div>
 </section>
 
@@ -175,11 +197,14 @@ wulbī</pre></div>
         <li><code>translit</code>Swap runes and Latin letters</li>
         <li><code>attests</code>List the carvings that have a word</li>
         <li><code>inscription</code>Show one carving</li>
-        <li><code>scripts</code>List the scripts</li></ul></div>
+        <li><code>scripts</code>List the scripts</li>
+        <li><code>rune</code>Look up one rune, its names and verses</li>
+        <li><code>poem</code>Show a rune poem</li>
+        <li><code>kennings</code>List the kennings for a rune</li></ul></div>
       <div><h3>Verse and data</h3><ul>
         <li><code>alliterate</code>Find words with the same first sound</li>
         <li><code>rhyme</code>Find words that rhyme</li>
-        <li><code>metre</code>Check a verse against six metres</li>
+        <li><code>metre</code>Check a verse against the old metres</li>
         <li><code>data</code>Check and install data files</li>
         <li><code>info</code>Show versions and sources</li>
         <li><code>profiles</code>List languages and their spelling rules</li></ul></div>
@@ -195,14 +220,14 @@ wulbī</pre></div>
       <p class="acts"><button class="btn" type="button" data-copy="cargo install wurda --features cli --locked">Copy the install command</button> <a class="btn ghost" href="../docs/">Read the docs</a></p>
     </div>
     <footer>
-<p>Dictionary data from English Wiktionary contributors via <a href="https://kaikki.org/dictionary/">kaikki.org</a> (wiktextract; Tatu Ylonen, LREC 2022) and Wurda contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Inscriptions based on the <a href="https://www.uu.se/institution/nordiska-sprak/forskning/projekt/samnordisk-runtextdatabas">Scandinavian Runic-text Database</a>, Uppsala University, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>.</p>
+<p>Dictionary data from English Wiktionary contributors via <a href="https://kaikki.org/dictionary/">kaikki.org</a> (wiktextract; Tatu Ylonen, LREC 2022) and Wurda contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, with the public-domain dictionaries of Zoëga (1910), Clark Hall (1916), Richthofen (1840) and Pipping (1905–1907). Inscriptions based on the <a href="https://www.uu.se/institution/nordiska-sprak/forskning/projekt/samnordisk-runtextdatabas">Scandinavian Runic-text Database</a>, Uppsala University, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>, and on the <a href="https://zenodo.org/records/17531311">RuneS database</a>, Göttingen Academy of Sciences and Humanities in Lower Saxony, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Rune poems: <a href="https://github.com/andskur/wurda-rune-lore">wurda-rune-lore</a>, CC BY-SA 4.0.</p>
       <p>The stone on this page is drawn by code. It is not a photograph, and the letter shapes are a modern font.</p>
     </footer>
   </div>
 </section>
 </main>
-<script src="../data/runes.js?v=15"></script>
-<script src="../film.js?v=15"></script>
-<script src="../pages.js?v=15"></script>
+<script src="../data/runes.js?v=16"></script>
+<script src="../film.js?v=16"></script>
+<script src="../pages.js?v=16"></script>
 </body>
 </html>

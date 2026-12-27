@@ -10,13 +10,13 @@ The `wurda` command runs on macOS, Linux and Windows. Choose one of the three wa
 On macOS and Linux:
 
 ```sh
-curl --proto '=https' --tlsv1.2 -LsSf https://github.com/andskur/wurda/releases/download/v0.7.0/wurda-installer.sh | sh
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/andskur/wurda/releases/download/v0.13.0/wurda-installer.sh | sh
 ```
 
 On Windows, in PowerShell:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -c "irm https://github.com/andskur/wurda/releases/download/v0.7.0/wurda-installer.ps1 | iex"
+powershell -ExecutionPolicy Bypass -c "irm https://github.com/andskur/wurda/releases/download/v0.13.0/wurda-installer.ps1 | iex"
 ```
 
 You can also download the program by hand from the [release page](https://github.com/andskur/wurda/releases). There are builds for Apple silicon and Intel Macs, for Linux on x86-64 and ARM64, and for Windows on x86-64.

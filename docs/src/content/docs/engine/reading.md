@@ -8,7 +8,7 @@ Reading is harder than writing. Runes leave out vowel length, and carvers left o
 ```console
 $ wurda read ᚺᚢᛞᚨᛉ
 hudaz
-  *hundaz   gem-pro/hundaz-1   nominative singular   rune key
+  hundaz   gem-pro/hundaz-1   nominative singular   rune key
   (19 unverified expansions hidden; pass --all to show)
 ```
 

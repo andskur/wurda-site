@@ -16,6 +16,7 @@ Runes: ᚦᛖᚢᛒᚨᛉ (þeubaz)  reconstructed
 1. thief
 Etymology: From Pre-Proto-Germanic *tewpós, further origin is unknown. Probably related to Lithuanian tupė́ti (“to crouch, cower, squat”) (from Proto-Indo-European *tewp- (“to get down, conceal oneself”)), or perhaps Lithuanian taupýti (“to keep, save”), Latvian taũpît (“to keep, save”). Alternatively, borrowed from a non-Indo-European substrate.
 Links: lt: tupė́ti, ine-pro: *tewp-, lt: taupýti, lv: taũpît, qfa-sub: -
+Linked entries: ang: þēof (ang/theof-1, "thief"), got: þiufs (got/thiufs-1, "thief"), non: þjófr (non/thjofr-1, "thief"), ofs: thiāf (ofs/thiaf-1, "thief")
 Descendants: gmw-pro: *þeub
 Sources: Wiktionary: Reconstruction:Proto-Germanic/þeubaz (https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/%C3%BEeubaz, dump 2026-10-01) (imported)
 Attested in:
@@ -40,6 +41,7 @@ Runes: ᚺᛖᚱᚢᛉ (heruz)  reconstructed
 1. sword, dagger
 Etymology: From a Proto-Indo-European *ḱérus or *ḱérh₂us (“pointed stick, arrow, spear, sword”), possibly from the root *ḱerh₂- (“head; horn”) or from *(s)ker- (“to cut”). Cognate with Sanskrit शरु (śáru, “missile, dart, arrow”).
 Links: ine-pro: *ḱérus, sa: शरु
+Linked entries: ang: heoru (ang/heoru-1, "sword"), got: hairus (got/hairus-1, "sword (weapon)"), non: hjǫrr (non/hjorr-1, "sword")
 Descendants
 ├─ gmw-pro  Proto-West Germanic  *heru
 │  ├─ ang  Old English  heoru

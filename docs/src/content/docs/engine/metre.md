@@ -88,7 +88,7 @@ Two half-lines, joined by alliteration. The first stressed word of the second ha
 | First half-line | 1 to 3 | 2 to 8 | 1 to 2 | any stress | none | free |
 | Second half-line | 1 to 3 | 2 to 8 | 1 | on the first stress | none | free |
 
-Sources: Sievers 1893, §18.1, p. 36; Marold 2011, pp. 74-75, 86; Pettit 2023, p. 20 n. 26.
+Sources: Sievers 1893, §18.1, p. 36; Marold 2011, pp. 74-75, 86; Pettit 2023, p. 20 n. 26; Schipper 1910, §§21-23, 33-35, pp. 30-35, 46-54 (Old English).
 
 <!-- /data -->
 

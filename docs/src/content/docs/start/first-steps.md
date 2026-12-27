@@ -32,7 +32,7 @@ Old Germanic words change their endings with their role in the sentence.
 ```console lines=11
 $ wurda forms harjaz
 harjaz, noun, masculine, ja-stem (gem-pro/harjaz-1)
-Carved: harja (DR 207), in swabaharjaz (Bo KJ73)
+Carved: hari (SG-134), harja (DR 207), in swabaharjaz (Bo KJ73)
 
                Singular        Plural
 Nominative     harjaz          harjōz, harjōs
@@ -72,10 +72,10 @@ The trace shows each rule that Wurda used on the way from sounds to runes.
 ```console wrap lines=5
 $ wurda attests harjaz
 harjaz  noun, "army; army leader; commander; warrior"  attested
-  DR 207   comb, Vimose, Fyn, Denmark   Proto-Norse period, ca 160 (Imer 2007)   harja
-    Runes: [[ᚺᚨᚱᛃᚨ]]
-    Transliteration: [[harja]]
-    Translation: Harja.
+  SG-134   other object, Unterweser   400–500   hari
+    Runes: ᚢᛚᚢ ᚺᚨᚱᛁ / ᛞᛖᛞᛖ
+    Transliteration: ulu ˈ [[hari]] |
+                     dede |
 …
 ```
 

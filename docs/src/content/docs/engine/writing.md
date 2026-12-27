@@ -41,7 +41,7 @@ Warning: Letter 'elder.ingwaz' (first attested ~400) is not attested across the 
 Trace
   k u n i n g a z   sounds from kuningaz
   gem.velar-nasal   n before k, g, kʷ or gʷ becomes ŋ
-  eld.ng            ŋ g -> elder.ingwaz (ŋ, with or without a following g, is written ᛜ)
+  eld.ng            ŋ g -> ᛜ (ŋ, with or without a following g, is written ᛜ)
   eld.z             z is written ᛉ; it never starts a word
   ᚲ ᚢ ᚾ ᛁ ᛜ ᚨ ᛉ     letters
 

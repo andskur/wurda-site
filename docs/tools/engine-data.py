@@ -16,9 +16,9 @@ ap.add_argument("--words", required=True, type=pathlib.Path)
 ap.add_argument("--check", action="store_true")
 args = ap.parse_args()
 
-ALPHA = args.crates / "wurda-alphabet-0.1.0/data"
-MORPH = args.crates / "wurda-morphology-0.2.0/data/gem-pro"
-VERSE = args.crates / "wurda-prosody-0.2.0/data"
+ALPHA = args.crates / "wurda-alphabet-0.6.0/data"
+MORPH = args.crates / "wurda-morphology-0.6.0/data/gem-pro"
+VERSE = args.crates / "wurda-prosody-0.3.0/data"
 load = lambda p: tomllib.loads(p.read_text())
 words = [dict(zip(("id", "lemma", "pos", "cls", "gloss", "attested"), e)) for e in json.loads(args.words.read_text())["entries"]]
 by_class = collections.defaultdict(list)

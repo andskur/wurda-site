@@ -15,9 +15,9 @@ A strong verb makes its past tense by changing the vowel, like English *sing, sa
 | `verb.st.2` | 93 | *fleuganą* “to fly” |
 | `verb.st.3` | 141 | *geldaną* “to pay” |
 | `verb.st.4` | 34 | *temaną* “to fit” |
-| `verb.st.5` | 55 | *gebaną* “to give” |
+| `verb.st.5` | 55 | *sehwaną* “to see” |
 | `verb.st.6` | 44 | *slahaną* “to hit” |
-| `verb.st.7` | 83 | *haitaną* “to address” |
+| `verb.st.7` | 83 | *dēaną* “to suck” |
 | `verb.st-j.5` | 7 | *sitjaną* “to sit” |
 | `verb.st-j.6` | 18 | *dawjaną* “to die” |
 | `verb.st-j.7` | 1 | *arjaną* “to plough/plow” |

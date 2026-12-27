@@ -9,7 +9,9 @@ All dictionary and inscription data comes in packs, files with the ending `.wpk`
 | --- | --- | --- |
 | Dictionary `2026.10.01-3` | 4.8 MB | 5,764 entries, 7,790 meanings, 178,431 forms, 480,940 descendants |
 | Inscriptions, Scandinavia `2026.12.20-1` | 213 KB | 278 inscriptions, 887 words |
-| Inscriptions, the continent `2026.12.24-2` | 146 KB | 151 inscriptions, 298 words |
+| Inscriptions, the continent `2026.12.27-1` | 155 KB | 155 inscriptions, 302 words |
+
+These three are the Proto-Germanic set. [Get the data](/docs/start/data/) lists the packs of the other languages.
 
 [Get the data](/docs/start/data/) explains the download.
 

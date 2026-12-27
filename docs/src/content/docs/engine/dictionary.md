@@ -3,7 +3,7 @@ title: Dictionary entries
 description: What a Wurda dictionary entry holds, how entry IDs work, and where each fact comes from.
 ---
 
-The dictionary has 5,764 Proto-Germanic entries. They come from English Wiktionary, and a small layer of corrections by the project sits on top.
+The Proto-Germanic dictionary has 5,764 entries. They come from English Wiktionary, and a small layer of corrections by the project sits on top. The other four languages are packs of their own, described in [The five languages](/docs/start/languages/). This page uses Proto-Germanic for its examples.
 
 ```console wrap
 $ wurda entry gastiz
@@ -12,6 +12,7 @@ Runes: ᚷᚨᛊᛏᛁᛉ (gastiz)  reconstructed
 1. stranger, guest
 Etymology: Possibly attested as -gasti- (in Harigasti-, 450–350 BCE, Negau), from earlier *gostīz, from Proto-Indo-European *gʰóstis (“stranger, guest”). Cognate with Proto-Balto-Slavic *gastís, Latin hostis.
 Links: ine-pro: *gʰóstis, ine-bsl-pro: *gastís, la: hostis
+Linked entries: got: gasts (got/gasts-1, "guest"), non: gestr (non/gestr-1, "guest"), ofs: jest (ofs/jest-1, "Proto-West Germanic *gasti “guest”")
 Descendants: gmw-pro: *gasti, gmq-pro: *ᚷᚨᛊᛏᛁᛉ (*gastiʀ), got: 𐌲𐌰𐍃𐍄𐍃 (gasts)
 Sources: Wiktionary: Reconstruction:Proto-Germanic/gastiz (https://en.wiktionary.org/wiki/Reconstruction:Proto-Germanic/gastiz, dump 2026-10-01) (imported)
 ```
@@ -79,6 +80,7 @@ Runes: ᚷᚨᛊᛏᛁᛉ (gastiz)  reconstructed
 1. stranger, guest
 Etymology: Possibly attested as -gasti- (in Harigasti-, 450–350 BCE, Negau), from earlier *gostīz, from Proto-Indo-European *gʰóstis (“stranger, guest”). Cognate with Proto-Balto-Slavic *gastís, Latin hostis.
 Links: ine-pro: *gʰóstis, ine-bsl-pro: *gastís, la: hostis
+Linked entries: got: gasts (got/gasts-1, "guest"), non: gestr (non/gestr-1, "guest"), ofs: jest (ofs/jest-1, "Proto-West Germanic *gasti “guest”")
 Descendants
 ├─ gmw-pro  Proto-West Germanic  *gasti
 │  ├─ ang  Old English  ġiest, ġast, ġæst, ġest, ġist, ġyst
@@ -97,7 +99,6 @@ Descendants
 │     └─ gmh  Middle High German  gast
 │        ├─ bar  Bavarian  Gåst
 │        ├─ de  German  Gast
-│        │  └─ eo  Esperanto  gasto
 …
 ```
 

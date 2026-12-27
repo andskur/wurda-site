@@ -55,4 +55,4 @@ Runes [A]: ᚢᛒᚨᛞᚨ (rendering of the reading)
 
 These records come from the RuneS project. Their notes are in German. The runes are Wurda's rendering of the published reading, and the output says so.
 
-[The map on the front page](/#dictionary) shows where the finds were made.
+[The map on the front page](/#finds) shows where the finds were made.

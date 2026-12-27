@@ -96,10 +96,10 @@ With `--attested-only` you can leave the query out and get a list of every attes
 
 ```console lines=4
 $ wurda search --attested-only --limit 4
-after        gem-pro/after-2        adposition                     after, behind                                attested
-alhs         gem-pro/alhs-1         noun, masculine, root-s stem   shelter; building                            attested
-aljamarkiz   gem-pro/aljamarkiz-1   adjective, i-stem              foreign (literally, “other-borderland-ed”)   attested
-aljaz        gem-pro/aljaz-1        determiner, ja-stem            other, another, else                         attested
+-dōmaz       gem-pro/domaz-1        other                          Forms nouns denoting the condition or state of the suffixed word.   attested
+after        gem-pro/after-2        adposition                     after, behind                                                       attested
+alhs         gem-pro/alhs-1         noun, masculine, root-s stem   shelter; building                                                   attested
+aljamarkiz   gem-pro/aljamarkiz-1   adjective, i-stem              foreign (literally, “other-borderland-ed”)                          attested
 …
 ```
 

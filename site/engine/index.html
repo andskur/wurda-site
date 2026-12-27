@@ -17,7 +17,7 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/NotoSansRunic-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 </head>
 <body class="sub">
 <a class="skip" href="#more">Skip the opening</a>
@@ -59,7 +59,7 @@
     <div class="copy">
       <h1>Four engines,<br> one old word</h1>
       <div class="side">
-        <p>Wurda is a set of small Rust engines that know old Germanic words, their forms, their runes and their sound. Follow <i>harjaz</i>, “warrior”, through all four.</p>
+        <p>Wurda is a set of small Rust engines that know old Germanic words, their forms, their runes and their sound, in five languages. Follow <i>harjaz</i>, “warrior”, through all four.</p>
         <p class="acts"><a class="btn" href="../docs/">Read the docs</a> <a class="btn ghost" href="https://github.com/andskur/wurda">See the code</a></p>
       </div>
     </div>
@@ -72,7 +72,7 @@
     <div class="copy">
       <h2>Lexicon knows what the word means</h2>
       <div class="side">
-        <p>Meanings, roots, descendants, and the carvings that prove a word was really used. All 5,764 entries sit in one signed file of 5 MB.</p>
+        <p>Meanings, roots, descendants, and the carvings that prove a word was really used. The 5,764 Proto-Germanic entries sit in one signed file of 5 MB, and each other language is a file of its own.</p>
 <pre class="out" tabindex="0"><b>$ wurda entry harjaz</b>
 harjaz  noun, masculine, ja-stem  <em>attested</em>
 1. army
@@ -123,7 +123,7 @@ harja
     <div class="copy">
       <h2>Prosody hears what it rings with</h2>
       <div class="side">
-        <p>Germanic verse was tied together by first sounds. This engine finds words that alliterate or rhyme, and checks lines against six old metres.</p>
+        <p>Germanic verse was tied together by first sounds. This engine finds words that alliterate or rhyme, and checks lines against the old metres.</p>
 <pre class="out" tabindex="0"><b>$ wurda alliterate harjaz</b>
 *<em>h</em>abukaz      hawk
 *<em>h</em>afraz       he-goat
@@ -153,6 +153,25 @@ Trace
   </div>
 </section>
 
+<section class="band" id="languages">
+  <div class="wrap">
+    <div class="two">
+      <h2>Five languages, one engine</h2>
+      <p>A language is a set of rule files and a signed data pack. The code stays the same, so every new language gets search, forms and scripts on its first day. Where a part is missing, Wurda says so and does not guess.</p>
+    </div>
+    <div class="scroll"><table class="grid">
+      <thead><tr><th></th><th>Entries</th><th>Forms</th><th>Scripts</th><th>Verse</th><th>Names</th></tr></thead>
+      <tbody>
+      <tr><th><a href="../proto-germanic/">Proto-Germanic</a></th><td>5,764</td><td>178,431</td><td>Elder Futhark</td><td>yes</td><td>yes</td></tr>
+      <tr><th><a href="../old-norse/">Old Norse</a></th><td>30,737</td><td>90,309</td><td>Younger Futhark in three kinds, medieval runes</td><td>yes</td><td>no</td></tr>
+      <tr><th>Old Gutnish, with Old Norse</th><td>1,512</td><td>4,207</td><td>as Old Norse</td><td>no</td><td>no</td></tr>
+      <tr><th><a href="../old-english/">Old English</a></th><td>34,523</td><td>314,987</td><td>Anglo-Saxon runes</td><td>yes</td><td>no</td></tr>
+      <tr><th><a href="../old-frisian/">Old Frisian</a></th><td>9,033</td><td>2,981</td><td>Anglo-Frisian runes</td><td>no</td><td>no</td></tr>
+      <tr><th><a href="../gothic/">Gothic</a></th><td>3,675</td><td>97,675</td><td>Gothic alphabet, Elder Futhark</td><td>no</td><td>no</td></tr>
+      </tbody></table></div>
+    <p class="fine">Counts from <code>wurda info</code>, version 0.13.0, with the packs released in December 2026. Verse means alliteration, rhyme and metre. Names means the builder for two-part names.</p>
+  </div>
+</section>
 <section class="band codes">
   <div class="wrap">
     <div class="two">
@@ -198,7 +217,7 @@ let runes = try wurda.write(WriteRequest(textOrId: "wulfaz"))</pre>
       <li><h3>It stays home</h3><p>The library makes no network calls, opens no files and reads no clock. Your app decides what it may touch.</p></li>
       <li><h3>Same question, same answer</h3><p>Fixed order and whole-number scores, so results do not drift between machines.</p></li>
       <li><h3>Signed data</h3><p>Dictionary and inscriptions come as signed packs. A pack that was changed on the way does not open.</p></li>
-      <li><h3>Open</h3><p>The code is MPL-2.0. The dictionary data is CC BY-SA 4.0, and the Scandinavian inscriptions are ODbL.</p></li>
+      <li><h3>Open</h3><p>The code is MPL-2.0. The dictionary data is CC BY-SA 4.0, the Scandinavian inscriptions are ODbL, and the continental and English ones are CC BY-SA 4.0.</p></li>
     </ul>
   </div>
 </section>
@@ -211,14 +230,14 @@ let runes = try wurda.write(WriteRequest(textOrId: "wulfaz"))</pre>
       <p class="acts"><a class="btn" href="../docs/">Read the docs</a> <a class="btn ghost" href="../cli/">Try the command line</a></p>
     </div>
     <footer>
-<p>Dictionary data from English Wiktionary contributors via <a href="https://kaikki.org/dictionary/">kaikki.org</a> (wiktextract; Tatu Ylonen, LREC 2022) and Wurda contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Inscriptions based on the <a href="https://www.uu.se/institution/nordiska-sprak/forskning/projekt/samnordisk-runtextdatabas">Scandinavian Runic-text Database</a>, Uppsala University, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>.</p>
+<p>Dictionary data from English Wiktionary contributors via <a href="https://kaikki.org/dictionary/">kaikki.org</a> (wiktextract; Tatu Ylonen, LREC 2022) and Wurda contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, with the public-domain dictionaries of Zoëga (1910), Clark Hall (1916), Richthofen (1840) and Pipping (1905–1907). Inscriptions based on the <a href="https://www.uu.se/institution/nordiska-sprak/forskning/projekt/samnordisk-runtextdatabas">Scandinavian Runic-text Database</a>, Uppsala University, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>, and on the <a href="https://zenodo.org/records/17531311">RuneS database</a>, Göttingen Academy of Sciences and Humanities in Lower Saxony, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Rune poems: <a href="https://github.com/andskur/wurda-rune-lore">wurda-rune-lore</a>, CC BY-SA 4.0.</p>
       <p>Output on this page is real and shortened. The stone and bone are drawn by code. They are not photographs, and the letter shapes are a modern font.</p>
     </footer>
   </div>
 </section>
 </main>
-<script src="../data/runes.js?v=15"></script>
-<script src="../film.js?v=15"></script>
-<script src="../pages.js?v=15"></script>
+<script src="../data/runes.js?v=16"></script>
+<script src="../film.js?v=16"></script>
+<script src="../pages.js?v=16"></script>
 </body>
 </html>
