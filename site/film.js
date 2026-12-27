@@ -321,7 +321,7 @@ const scenes = {
   day:     {m: 2, text: 'ᛞᚫᚷ', h: .36, w: .7, y: .22, cut: 1, chalk: 1},
   early:   {m: 1, text: 'ᚺᚨᚱᛃᚨ', h: .25, w: .72, y: .17, cut: 0},
   horna:   {m: 3, text: 'ᚺᛟᚱᚾᚨ', h: .28, w: .74, y: 0, cut: 1},
-  hada:    {m: 3, shape: 2, text: 'ᚻᚪᛞᚪ', h: .13, w: .7, y: 0, cut: 1},
+  hada:    {m: 3, shape: 2, text: 'ᚻᚪᛞᚪ', h: .13, w: .7, y: 0, cut: 0},
   dei:     {m: 2, text: 'ᛞᛖᛁ', h: .36, w: .7, y: .22, cut: 1, chalk: 1},
   silver:  {m: 4, text: '𐌰𐍄𐍄𐌰 𐌿𐌽𐍃𐌰𐍂', h: .34, w: .88, y: .17, cut: 0},
   abc:     {m: 4, text: '𐌰𐌱𐌲𐌳𐌴', h: .4, w: .84, y: .18, cut: 0},
@@ -404,12 +404,15 @@ film.draw = dt => {
     line.forEach((n, i) => n.classList.toggle('on', at >= spans[i][0] - .04));
   } else if (!still) { zoom = 1.03 + .05 * go; }
   if (lit > .25 && s.cut < 1) s.cut = still ? 1 : Math.min(1, s.cut + dt / Math.min(.42 * [...s.text].length, 3.4));
+  // Where a point of the line of runes lies on the screen: on the coin the line follows the rim
+  const rad = s.shape === 2 ? (tall ? .62 : 1.05) : 0;
+  const spot = x => rad ? [Math.sin(x / (rad - .165)) * (rad - .165), .43 - rad + Math.cos(x / (rad - .165)) * (rad - .165)] : [x, y];
   const red = s.paint === 2 ? 1 : s.paint ? ease(-.15, .6, go) : 0;
   // The torch follows the pointer, or wanders over the runes on its own
   let gx, gy;
   if (t - mouse.at < 5 && !still) { gx = mouse.x; gy = mouse.y; }
   else if (still) { gx = -asp * .2; gy = y + .2; }
-  else if (s.cut < 1) { gx = -w / 2 + w * s.cut + .1; gy = y + .17; }
+  else if (s.cut < 1) { const at = spot(-w / 2 + w * s.cut); gx = at[0] + .1; gy = at[1] + .17; }
   else { gx = Math.sin(t * .43) * asp * .34; gy = y + (tall ? .22 : s.m === 1 ? .16 : .08) + Math.sin(t * .71) * (tall ? .12 : .18); }
   const k = still ? 1 : 1 - Math.exp(-dt * 3.2);
   light.x += (gx - light.x) * k; light.y += (gy - light.y) * k;
@@ -422,7 +425,7 @@ film.draw = dt => {
     gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, flat.s); gl.uniform1i(u.uS, 2);
     gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, flat.k); gl.uniform1i(u.uK, 3); gl.uniform1f(u.uLod, tex.lod);
   }
-  if (!flat) { const sh = s.shape || 0; gl.uniform1i(u.uSh, sh); gl.uniform1f(u.uRad, sh === 1 ? (tall ? .5 : 1.05) : sh === 2 ? (tall ? .62 : 1.05) : Math.min(.75, asp * .47)); }
+  if (!flat) { const sh = s.shape || 0; gl.uniform1i(u.uSh, sh); gl.uniform1f(u.uRad, sh === 1 ? (tall ? .5 : 1.05) : sh === 2 ? rad : Math.min(.75, asp * .47)); }
   gl.uniform2f(u.uCam, cam[0], cam[1]);
   gl.uniform3f(u.uL, light.x / zoom + cam[0], light.y / zoom + cam[1], (tall ? .16 : .24) + (flick - 1) * .12);
   gl.uniform1f(u.uZoom, zoom);
@@ -433,7 +436,7 @@ film.draw = dt => {
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(dust.p); const d = dust.u;
     const carving = s.cut > 0 && s.cut < 1;
     gl.uniform1f(d.uTime, t % 600); gl.uniform1f(d.uAsp, asp); gl.uniform1f(d.uLit, lit); gl.uniform1f(d.uPx, scale * 1.5);
-    gl.uniform1f(d.uAge, carving ? 1 : 0); gl.uniform2f(d.uFront, (-w / 2 + w * s.cut) * zoom, y * zoom); gl.uniform2f(d.uLp, light.x, light.y);
+    gl.uniform1f(d.uAge, carving ? 1 : 0); const front = spot(-w / 2 + w * s.cut); gl.uniform2f(d.uFront, front[0] * zoom, front[1] * zoom); gl.uniform2f(d.uLp, light.x, light.y);
     gl.drawArrays(gl.POINTS, 0, carving ? 130 : 70);
   }
   return true;
