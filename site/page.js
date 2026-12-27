@@ -233,7 +233,7 @@ fetch('data/map.json?v=16').then(r => { if (!r.ok) throw new Error(r.status); re
     const b = el('button'); b.type = 'button'; b.dataset.age = i; b.append(el('b', a.years), el('span', a.name));
     b.onclick = () => { played = true; setAge(i); }; $('ages').append(b);
   });
-  for (const [name, text] of [['all', 'Everything'], ['north', 'Scandinavia'], ['west', 'Britain and Ireland'], ['south', 'The continent']]) {
+  for (const [name, text] of [['all', 'Everything'], ['north', 'Scandinavia'], ['west', 'Britain and Ireland'], ['south', 'The continent'], ['east', 'The east']]) {
     const b = el('button', text); b.type = 'button'; b.dataset.view = name; b.onclick = () => go(name); $('views').append(b);
   }
   go('all', true); setAge(0);

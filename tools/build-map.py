@@ -66,10 +66,13 @@ def view(lon, top, bottom):
     h = y1 - y0; return [round(v) for v in (x - h / 2, y0, h, h)]
 L0_DEG = 4
 VIEWS = {"all": view(3.5, 67.6, 45.4), "north": view(13.2, 66.2, 54.2), "west": view(-4.5, 61.6, 49.4), "south": view(9.5, 56.2, 45.0)}
+# The whole map reaches east and south as far as the runes went: Ladoga, the Black Sea, Constantinople and Piraeus.
+VIEWS["all"] = [VIEWS["all"][0], VIEWS["all"][1], 3220, 3220]
+VIEWS["east"] = [790, -810, 1520, 1520]
 AX, AY, AW, AH = VIEWS["all"]
 
 def path(name, least):
-    area = box(-32, 38, 48, 73)
+    area = box(-32, 33, 52, 73)
     parts = [shape(f["geometry"]).buffer(0).intersection(area) for f in json.load(open(f"{ne}/{name}.json"))["features"]
              if shape(f["geometry"]).intersects(area)]
     flat = transform(unary_union(parts).segmentize(.2), lambda pts: [xy(a, b) for a, b in pts])
@@ -189,7 +192,8 @@ for i, a in enumerate(AGES):
     summary.append(f"{a['key']}: {len(mine)} finds, {len(spots)} points, {sum(len(v) for v in far.values())} off the map, "
                    f"{sum(bool(r['photo']) for r in mine)} with a photo, {os.path.getsize(out + '/finds-' + a['key'] + '.json') // 1000} kB")
 names = {n: [round(v) for v in xy(*p)] for n, p in {"Norway": (8.6, 61.3), "Sweden": (15.6, 62.6), "Denmark": (9.3, 56.2), "Germany": (10.3, 51.2),
-         "England": (-1.4, 52.6), "Ireland": (-8.0, 53.3), "Iceland": (-18.6, 64.9), "Scotland": (-4.2, 56.9), "Frisia": (5.9, 53.15)}.items()}
+         "England": (-1.4, 52.6), "Ireland": (-8.0, 53.3), "Iceland": (-18.6, 64.9), "Scotland": (-4.2, 56.9), "Frisia": (5.9, 53.15),
+         "Russia": (34.5, 57.2), "Ukraine": (31.5, 49.3)}.items()}
 data = {"views": VIEWS, "names": names, "land": path("ne_10m_land", 12), "lakes": path("ne_10m_lakes", 22), "ages": AGES, "total": len(finds)}
 json.dump(data, open(f"{out}/map.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(finds), "finds;", os.path.getsize(out + "/map.json") // 1000, "kB map")
