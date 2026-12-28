@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/NotoSansRunic-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SourceSerif4-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <a class="skip" href="#lookup">Skip to the word lookup</a>
@@ -288,19 +288,14 @@
       <div class="agenote" id="agenote" aria-live="polite"></div>
     </div>
     <figure class="findmap">
-      <div class="views" id="views" role="group" aria-label="Part of the map"></div>
       <div class="mapbox" id="mapbox">
-        <svg id="map" role="img" aria-label="Map of Europe, from Iceland to the Black Sea, with the places where runes were found. The list under the map names finds from farther away."></svg>
+        <svg id="map" role="img" aria-label="Map of Europe, from Iceland to the Black Sea, with the places where runes were found."></svg>
         <canvas id="dots" aria-hidden="true"></canvas>
-        <p class="maptag" id="maptag" hidden></p>
+        <a class="story" id="story" hidden></a>
       </div>
-      <figcaption id="mapnote">Red points belong to the age you chose, and dark ones are older. Hollow points are placed by village or parish. Where Rundata dates a find only to the Viking Age or the Middle Ages, it appears with that whole age.</figcaption>
-      <p class="farlist" id="far"></p>
+      <figcaption id="mapnote">Red points belong to the age you chose, and dark ones are older. The ring marks one find you can open.</figcaption>
     </figure>
-    <div class="findside">
-      <p class="hint">Choose a point on the map.</p>
-      <div class="find" id="find-panel" aria-live="polite"></div>
-    </div>
+    <p class="findmore"><a href="https://app.wurda.net/inscriptions">Read all of them in the web app</a></p>
   </div>
 </section>
 
@@ -434,6 +429,6 @@ Alliterate together on w: wulfaz, wulf</pre>
 </main>
 <script src="data/runes.js?v=16"></script>
 <script src="film.js?v=16"></script>
-<script src="page.js?v=16"></script>
+<script src="page.js?v=17"></script>
 </body>
 </html>

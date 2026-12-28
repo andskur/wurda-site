@@ -1,4 +1,4 @@
-"""Build the map of finds: site/data/map.json and one site/data/finds-<age>.json for each age.
+"""Build the map of finds: site/data/map.json and site/data/dots.json, and with --finds one site/data/finds-<age>.json for each age.
 
 Usage: python3 build-map.py <wurda-inscriptions checkout> <wurda-inscriptions-continental checkout>
            <coordinates.sqlite3> <folder with Natural Earth files> <packs folder> <photos.json> <site/data> [wurda binary]
@@ -174,7 +174,11 @@ for f in sorted(glob.glob(f"{south}/inscriptions/*.json") + glob.glob(f"{south}/
                   "pos": (c["lat"], c["lon"]) if c.get("lat") and not place.get("unknown_provenance") else None, "near": False, "from": d.get("year_from") or 0})
 
 row = lambda r: [r["id"], r["sig"], r["place"], r["what"], r["when"], r["runes"], r["says"], r["words"], r["photo"]]
-counts, summary = [], []
+# One find to name in each age: id, name and a line about it
+STORY = {"first": ("dr-12", "The Gallehus horn", "Gold horn from Denmark, about 400"), "sea": ("sg-97", "The Pforzen buckle", "Silver buckle from Germany, 585 to 610"),
+         "viking": ("dr-42", "The Jelling stone", "King Harald's runestone, Denmark"), "medieval": ("n-b149", "A stick from Bergen", "A message cut in wood, Norway")}
+FULL = "--finds" in sys.argv  # also write finds-<age>.json with every find, for a map that opens them
+counts, summary, dots = [], [], []
 for i, a in enumerate(AGES):
     mine = sorted((r for r in finds if r["age"] == i), key=lambda r: (r["from"] or 9999, r["sig"]))
     spots, far = {}, {}
@@ -187,7 +191,11 @@ for i, a in enumerate(AGES):
         far.setdefault("Place unknown" if where in ("", "?") or "unknown" in where.lower() else where, []).append(r)
     data = {"spots": [[x, y, [row(r) for r in rs], int(all(r["near"] for r in rs))] for (x, y), rs in spots.items()],
             "far": [[k, [row(r) for r in rs]] for k, rs in sorted(far.items(), key=lambda kv: -len(kv[1]))]}
-    json.dump(data, open(f"{out}/finds-{a['key']}.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    # The front page needs only the points and one find to name; the web app has the finds themselves
+    want, name, line = STORY[a["key"]]
+    dots.append({"spots": [[x, y, len(rs), near] for x, y, rs, near in data["spots"]],
+                 "story": next([x, y, want, name, line] for x, y, rs, _ in data["spots"] if any(r[0] == want for r in rs))})
+    if FULL: json.dump(data, open(f"{out}/finds-{a['key']}.json", "w"), ensure_ascii=False, separators=(",", ":"))
     a["count"] = len(mine); a["points"] = len(spots)
     summary.append(f"{a['key']}: {len(mine)} finds, {len(spots)} points, {sum(len(v) for v in far.values())} off the map, "
                    f"{sum(bool(r['photo']) for r in mine)} with a photo, {os.path.getsize(out + '/finds-' + a['key'] + '.json') // 1000} kB")
@@ -196,5 +204,6 @@ names = {n: [round(v) for v in xy(*p)] for n, p in {"Norway": (8.6, 61.3), "Swed
          "Russia": (34.5, 57.2), "Ukraine": (31.5, 49.3)}.items()}
 data = {"views": VIEWS, "names": names, "land": path("ne_10m_land", 12), "lakes": path("ne_10m_lakes", 22), "ages": AGES, "total": len(finds)}
 json.dump(data, open(f"{out}/map.json", "w"), ensure_ascii=False, separators=(",", ":"))
+json.dump(dots, open(f"{out}/dots.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(finds), "finds;", os.path.getsize(out + "/map.json") // 1000, "kB map")
 print("\n".join(summary))

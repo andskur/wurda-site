@@ -121,131 +121,66 @@ if (rail.length) {
 }
 
 // Map of the finds, age by age
-fetch('data/map.json?v=16').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(map => {
-  const svg = $('map'), cv = $('dots'), ctx = cv.getContext('2d'), panel = $('find-panel'), tag = $('maptag'), holder = $('mapbox');
+Promise.all(['map', 'dots'].map(n => fetch(`data/${n}.json?v=17`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }))).then(([map, dots]) => {
+  const svg = $('map'), cv = $('dots'), ctx = cv.getContext('2d'), holder = $('mapbox'), story = $('story');
   const draw = (t, attrs, parent = svg) => { const n = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.append(n); return n; };
   draw('path', {class: 'land', d: map.land}); draw('path', {class: 'lake', d: map.lakes});
   const countries = Object.entries(map.names).map(([n, [x, y]]) => { const t = draw('text', {class: 'country', x, y}); t.textContent = n; return t; });
   $('total').textContent = map.total.toLocaleString('en');
-  const ages = map.ages, loaded = ages.map(() => null);
-  let view = map.views.all, asked = 0, age = -1, shown = 0, since = 0, chosen = null, moving = 0, played = false, hand = false;
-  const load = i => loaded[i] || (loaded[i] = fetch(`data/finds-${ages[i].key}.json?v=16`).then(r => r.json()).then(d => {
-    d.spots = d.spots.map(([x, y, finds, near]) => ({x, y, finds, near, age: i})); return ages[i].data = d; }));
+  const ages = map.ages, view = map.views.all;
+  let age = 0, since = 0, played = false;
 
-  // Map units to pixels of the canvas
-  const size = () => {
-    const w = holder.clientWidth, h = holder.clientHeight, k = Math.min(devicePixelRatio || 1, 2);
-    if (cv.width !== Math.round(w * k)) { cv.width = Math.round(w * k); cv.height = Math.round(h * k); }
-    return [w, h, k];
-  };
   const paint = now => {
-    const [w, h, k] = size(), s = w / view[2];
+    const w = holder.clientWidth, h = holder.clientHeight, k = Math.min(devicePixelRatio || 1, 2), s = w / view[2];
+    if (cv.width !== Math.round(w * k)) { cv.width = Math.round(w * k); cv.height = Math.round(h * k); }
     ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, w, h);
-    const zoom = map.views.all[2] / view[2], grow = calm ? 1 : Math.min(1, (now - since) / 1400);
+    const grow = calm ? 1 : Math.min(1, (now - since) / 1400);
     for (let i = 0; i <= age; i++) {
-      const d = ages[i].data; if (!d) continue;
-      const old = i < age, many = d.spots.length > 600, base = (many ? 1.7 : 3.4) * Math.sqrt(zoom) * (w < 500 ? .8 : 1);
-      ctx.fillStyle = old ? '#1e1d1a' : '#9a3324'; ctx.strokeStyle = old ? '#1e1d1a' : '#9a3324'; ctx.lineWidth = 1.4;
-      d.spots.forEach((p, n) => {
-        const x = (p.x - view[0]) * s, y = (p.y - view[1]) * s; if (x < -9 || y < -9 || x > w + 9 || y > h + 9) return;
+      const spots = dots[i].spots, old = i < age, base = (spots.length > 600 ? 1.7 : 3.4) * (w < 500 ? .8 : 1);
+      ctx.fillStyle = ctx.strokeStyle = old ? '#1e1d1a' : '#9a3324'; ctx.lineWidth = 1.4;
+      spots.forEach(([x, y, n, near], at) => {
         // The points of an age come up one after another, not all at once
-        const t = old ? 1 : Math.max(0, Math.min(1, grow * 2.4 - (n / d.spots.length) * 1.4));
+        const t = old ? 1 : Math.max(0, Math.min(1, grow * 2.4 - (at / spots.length) * 1.4));
         if (!t) return;
-        ctx.globalAlpha = (old ? .3 : .88) * t; ctx.beginPath(); ctx.arc(x, y, base + Math.min(2.2, (p.finds.length - 1) * .5), 0, 7);
-        if (p.near) ctx.stroke(); else ctx.fill();
+        ctx.globalAlpha = (old ? .3 : .88) * t; ctx.beginPath(); ctx.arc((x - view[0]) * s, (y - view[1]) * s, base + Math.min(2.2, (n - 1) * .5), 0, 7);
+        if (near) ctx.stroke(); else ctx.fill();
       });
     }
-    ctx.globalAlpha = 1;
-    if (chosen && chosen.x !== undefined) { ctx.strokeStyle = '#9a3324'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc((chosen.x - view[0]) * s, (chosen.y - view[1]) * s, 11, 0, 7); ctx.stroke(); }
+    // The find this age is known for
+    const [x, y] = dots[age].story; ctx.globalAlpha = 1; ctx.strokeStyle = '#9a3324'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc((x - view[0]) * s, (y - view[1]) * s, 10, 0, 7); ctx.stroke();
     if (grow < 1) requestAnimationFrame(paint);
   };
   const fit = () => {
-    svg.setAttribute('viewBox', view.join(' ')); const unit = view[2] / (holder.clientWidth || 1);
-    for (const t of countries) t.setAttribute('font-size', 15 * unit);
+    const w = holder.clientWidth || 1, s = w / view[2], [x, y] = dots[age].story;
+    for (const t of countries) t.setAttribute('font-size', 15 / s);
+    // The label sits beside its ring, on the side with more room
+    const px = (x - view[0]) * s, left = px > w * .55;
+    story.style.top = (y - view[1]) * s + 'px'; story.style.left = left ? '' : px + 18 + 'px'; story.style.right = left ? w - px + 18 + 'px' : '';
     paint(performance.now());
   };
-  const go = (name, now) => {
-    const to = map.views[name], from = view, start = performance.now(); cancelAnimationFrame(moving);
-    for (const b of $('views').children) b.setAttribute('aria-pressed', b.dataset.view === name);
-    if (now || calm) { view = to; return fit(); }
-    const step = t => { const k = Math.min(1, Math.max(0, (t - start) / 700)), e = k * k * (3 - 2 * k); view = to.map((v, i) => from[i] + (v - from[i]) * e); fit(); if (k < 1) moving = requestAnimationFrame(step); };
-    moving = requestAnimationFrame(step);
-  };
-
-  // One find, as a card
-  const card = f => {
-    const [id, sig, , what, when, runes, says, linked, photo] = f, item = el('article');
-    item.append(el('p', [what && what[0].toUpperCase() + what.slice(1), when].filter(Boolean).join(' · '), 'what'));
-    if (runes) item.append(el('p', runes, 'runes r'));
-    if (says) item.append(el('p', '“' + says + '”'));
-    if (linked.length) {
-      const p = el('p', 'Words in Wurda: ', 'what');
-      linked.forEach(([wid, lemma, starred], i) => { const a = el('a', (starred ? '*' : '') + show(lemma)); a.href = entry(wid); p.append(i ? ', ' : '', a); });
-      item.append(p);
-    }
-    if (photo) {
-      const fig = el('figure'), img = el('img'); img.loading = 'lazy'; img.alt = 'The find ' + sig; img.src = 'https://app.wurda.net/photos/' + photo[0];
-      img.onerror = () => fig.remove(); fig.append(img, el('figcaption', `${photo[1]} · ${photo[2]}`)); item.append(fig);
-    }
-    const a = el('a', 'Open inscription ' + sig); a.href = 'https://app.wurda.net/inscription/' + id; item.append(a);
-    return item;
-  };
-  const list = (title, finds, where) => {
-    const more = finds.length - 4, cards = finds.slice(0, 4).map(f => { const c = card(f); if (where) c.prepend(el('h4', f[2])); return c; });
-    panel.replaceChildren(el('h3', title), ...cards);
-    if (more > 0) panel.append(el('p', `And ${more} more ${more === 1 ? 'find' : 'finds'} here. The dictionary lists them all under Inscriptions.`, 'what'));
-  };
-  const title = p => { const names = [...new Set(p.finds.map(f => f[2]).filter(Boolean))]; return names.length > 2 ? `${names[0]} and ${names.length - 1} more places` : names.join(' and ') || 'Place unknown'; };
-  const choose = (p, first) => { chosen = p; if (first) p = {finds: [...p.finds].sort((a, b) => (b[0] === first) - (a[0] === first))}; list(title(p), p.finds, new Set(p.finds.map(f => f[2])).size > 1); paint(performance.now()); };
-  const nearest = e => {
-    const b = holder.getBoundingClientRect(), s = view[2] / b.width, x = view[0] + (e.clientX - b.left) * s, y = view[1] + (e.clientY - b.top) * s;
-    let got = null, d = 16 * s;
-    for (let i = age; i >= 0; i--) { const data = ages[i].data; if (!data) continue; for (const p of data.spots) { const q = Math.hypot(p.x - x, p.y - y); if (q < d) { d = q; got = p; } } if (got) break; }
-    return got;
-  };
-  holder.addEventListener('mousemove', e => {
-    const p = nearest(e); holder.style.cursor = p ? 'pointer' : ''; tag.hidden = !p; if (!p) return;
-    const b = holder.getBoundingClientRect(); tag.textContent = title(p) + (p.finds.length > 1 ? ` · ${p.finds.length} finds` : '');
-    tag.style.left = Math.min(b.width - 12, Math.max(12, e.clientX - b.left)) + 'px'; tag.style.top = (e.clientY - b.top) + 'px';
-  });
-  holder.addEventListener('mouseleave', () => { tag.hidden = true; });
-  holder.addEventListener('click', e => { const p = nearest(e); if (p) { hand = true; choose(p); if (panel.getBoundingClientRect().top > innerHeight - 80) panel.scrollIntoView({block: 'nearest', behavior: calm ? 'auto' : 'smooth'}); } });
-
-  // The ages
-  const note = i => {
-    const a = ages[i], n = $('agenote');
-    n.replaceChildren(el('p', a.row, 'row r'), el('p', `${a.script}. ${a.text}`), el('p', `${a.count.toLocaleString('en')} finds in Wurda from this age.`, 'what'));
-    const far = $('far'); far.replaceChildren();
-    load(i).then(d => {
-      if (asked !== i || !d.far.length) return;
-      far.append('Beyond this map, or without a known place: ');
-      for (const [where, finds] of d.far.slice(0, 9)) { const b = el('button', `${where} (${finds.length})`); b.type = 'button'; b.onclick = () => { hand = true; chosen = {}; list(where, finds, true); paint(performance.now()); }; far.append(b); }
-    });
-  };
-  const setAge = async i => {
+  const setAge = i => {
     for (const b of $('ages').children) b.setAttribute('aria-pressed', +b.dataset.age === i);
-    asked = i; note(i); await Promise.all(ages.slice(0, i + 1).map((_, n) => load(n)));
-    if (asked !== i) return;
-    age = i; since = performance.now(); paint(since);
-    if (!hand) { const want = ['dr-12', 'sg-97', 'u-344', 'n-b149'][i], p = ages[i].data.spots.find(s => s.finds.some(f => f[0] === want)); if (p) choose(p, want); }
+    const a = ages[i], [, , id, name, line] = dots[i].story;
+    $('agenote').replaceChildren(el('p', a.row, 'row r'), el('p', `${a.script}. ${a.text}`), el('p', `${a.count.toLocaleString('en')} finds in Wurda from this age.`, 'what'));
+    story.href = 'https://app.wurda.net/inscription/' + id; story.replaceChildren(el('b', name), el('span', line));
+    age = i; since = performance.now(); fit();
   };
+  svg.setAttribute('viewBox', view.join(' '));
   ages.forEach((a, i) => {
     const b = el('button'); b.type = 'button'; b.dataset.age = i; b.append(el('b', a.years), el('span', a.name));
     b.onclick = () => { played = true; setAge(i); }; $('ages').append(b);
   });
-  for (const [name, text] of [['all', 'Everything'], ['north', 'Scandinavia'], ['west', 'Britain and Ireland'], ['south', 'The continent'], ['east', 'The east']]) {
-    const b = el('button', text); b.type = 'button'; b.dataset.view = name; b.onclick = () => go(name); $('views').append(b);
-  }
-  go('all', true); setAge(0);
+  setAge(0); story.hidden = false;
   new ResizeObserver(fit).observe(holder);
   // Once the map is on the screen, walk through the ages by itself, until someone takes over
   new IntersectionObserver((seen, io) => {
     if (!seen.some(x => x.isIntersecting)) return; io.disconnect();
     if (calm) return;
-    let i = 0; const next = () => { if (played || ++i >= ages.length) return; setAge(i).then(() => setTimeout(next, 3200)); };
-    since = performance.now(); paint(since); setTimeout(next, 3200);
+    let i = 0; const next = () => { if (played || ++i >= ages.length) return; setAge(i); setTimeout(next, 3600); };
+    since = performance.now(); paint(since); setTimeout(next, 3600);
   }, {threshold: .35}).observe(holder);
-}).catch(() => { $('find-panel').textContent = 'The map did not load. Reload the page to see it.'; });
+}).catch(() => { $('mapnote').textContent = 'The map did not load. Reload the page to see it.'; });
 
 // Lines from *handuz to its branches
 const tree = $('tree'), svg = tree.querySelector('svg');

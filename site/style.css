@@ -107,11 +107,11 @@ input{flex:1;height:56px;padding:0 18px;border-radius:10px;border:1px solid #f6f
 .two{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(20px,5vw,88px);align-items:end;margin-bottom:clamp(36px,5vw,72px)}
 .paper p{max-width:52ch}
 .finds .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto 1fr;gap:clamp(28px,3vw,44px) clamp(24px,5vw,88px)}
-.findtext h2{font-size:clamp(34px,4.4vw,70px);margin-bottom:24px}.findmap{grid-column:2;grid-row:1/3;margin:0}
+.findtext h2{font-size:clamp(34px,4.4vw,70px);margin-bottom:24px}.findmap{grid-column:2;grid-row:1/3;margin:0}.findmore{align-self:start}
 .mapbox{position:relative;aspect-ratio:1;max-height:88vh;margin:auto;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #map,#dots{position:absolute;inset:0;width:100%;height:100%;display:block}
 .land{fill:#e2dbcc}.lake{fill:var(--bone)}.country{font-family:var(--serif);fill:#7d766a;text-anchor:middle;letter-spacing:.04em}
-.maptag{position:absolute;z-index:2;transform:translate(-50%,-150%);padding:5px 10px;border-radius:6px;background:var(--ink);color:#f6f4ef;font:600 14px/1.3 InterW,sans-serif;white-space:nowrap;pointer-events:none;max-width:none!important}
+.story{position:absolute;z-index:2;transform:translateY(-50%);display:grid;gap:2px;max-width:min(230px,56%)!important;padding:9px 13px;border-radius:8px;background:var(--ink);color:#f6f4ef;font:400 13px/1.35 InterW,sans-serif;text-decoration:none;box-shadow:0 10px 26px -12px #000a}.story b{font:600 15px/1.25 InterW,sans-serif}.story:hover{background:var(--red)}.story[hidden]{display:none}
 .views{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 figcaption{margin-top:14px;font-size:14px;color:var(--soft);max-width:60ch}.hint{font-weight:600;margin-bottom:12px}
 .finds .views button,.finds .farlist button{min-height:44px;padding:0 12px;border:0;border-radius:8px;background:#ebe5d9;color:var(--ink);font:600 15px/1 InterW,sans-serif;cursor:pointer}
