@@ -1,41 +1,36 @@
 """Build the map of finds: site/data/map.json and site/data/dots.json, and with --finds one site/data/finds-<age>.json for each age.
 
 Usage: python3 build-map.py <wurda-inscriptions checkout> <wurda-inscriptions-continental checkout>
-           <coordinates.sqlite3> <folder with Natural Earth files> <packs folder> <photos.json> <site/data> [wurda binary]
+           <points.json> <folder with Natural Earth files> <packs folder> <photos.json> <site/data> [wurda binary] [--finds]
 
-- Inscriptions of the north: wurda-inscriptions (Rundata, ODbL). Their coordinates are Rundata's, read from the
-  copy that rundata-net ships. PLACED below holds the few it lacks or has in the wrong parish.
+- Inscriptions of the north: wurda-inscriptions (Rundata, ODbL 1.0 with DbCL 1.0 contents). Their coordinates
+  come from the published points.json release, looked up by inscription id:
+  origin 0 = official Rundata (ODbL 1.0 / DbCL 1.0),
+  origin 2 = placed by hand (ODbL 1.0 / DbCL 1.0),
+  origin 3 = placed by town, village, parish, church, or site from Wikidata (CC0 1.0).
+  Points with origin 2 or 3 are marked approximate (`near`: true) and drawn hollow when every find at a spot is approximate.
 - Finds from Germany, Frisia and England: wurda-inscriptions-continental (RuneS, CC BY-SA 4.0), which carries
   coordinates.
-- Runes of each inscription: the wurda command line with the released packs in the packs folder. The answers are
-  kept in <packs folder>/inscription-cache.json, because asking for 6,690 inscriptions takes a while.
-- Photos: the index of the released photo collection, {inscription id: {photos: [...]}}.
+- Runes, linked words and photos are read only with --finds:
+  - Runes of each inscription: the wurda command line with the released packs in the packs folder. The answers are
+    kept in <packs folder>/inscription-cache.json, because asking for 6,690 inscriptions takes a while.
+  - Photos: the index of the released photo collection, {inscription id: {photos: [...]}}.
 - Land and lakes: Natural Earth 1:10m (public domain).
 Needs shapely.
 
 An age is a step of the slider on the page. A find belongs to the age of its earliest year. Where Rundata gives
 only "Viking Age" or "Middle Ages", the find belongs to that age as a whole."""
-import glob, json, math, os, re, sqlite3, subprocess, sys
+import glob, json, math, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from shapely.geometry import box, shape
 from shapely import transform
 from shapely.ops import unary_union
 
-north, south, coords, ne, packs, photo_file, out = sys.argv[1:8]
-WURDA = sys.argv[8] if len(sys.argv) > 8 else "wurda"
+FULL = "--finds" in sys.argv  # also write finds-<age>.json with every find, for a map that opens them
+args = [a for a in sys.argv[1:] if a != "--finds"]
+north, south, points_file, ne, packs, photo_file, out = args[0:7]
+WURDA = args[7] if len(args) > 7 else "wurda"
 
-PLACED = {
-    "N KJ91": (60.3016, 6.1691),       # Tørvikbygd, Jondal. Rundata's point lies far north of this parish.
-    "N KJ78": (58.3454, 6.2946),       # Sokndal. Rundata's point lies north of this parish.
-    "N KJ40": (59.7783, 5.2347),       # island of Bømlo
-    "N KJ29B": (58.6655, 5.6379),      # Nærbø
-    "N KJ39": (60.3920, 10.5118),      # Tingelstad
-    "N KJ50": (63.6329, 8.7066),       # Dolm, Hitra
-    "DR IK78": (55.8467, 12.1761),     # Slangerup
-    "DR IK340": (54.9667, 11.5500),    # Femø
-    "DR IK135": (56.3874, 10.0845),    # Ølst
-    "DR IK166": (55.2430, 9.2630),     # Skrydstrup, 3 km west of Vojens
-}
 AGES = [
     {"key": "first", "years": "160 to 400", "name": "The oldest runes", "script": "Elder Futhark", "row": "ᚠᚢᚦᚨᚱᚲ",
      "text": "Short lines on combs, spearheads, brooches and gold, from Denmark outwards."},
@@ -85,34 +80,41 @@ def path(name, least):
             d.append("M" + "L".join(pts) + "Z")
     return "".join(d)
 
-db = sqlite3.connect(coords)
-def bare(sig):  # "DR 12 †U" -> "DR 12"
-    return re.sub(r"(\s+[U$†MV~°#]+)+$", "", " ".join(sig.split()))
-at = {bare(s): (float(a or 0), float(b or 0)) for s, a, b in db.execute(
-    "select s.signature_text, m.latitude, m.longitude from meta_information m join signatures s on s.id = m.signature_id")}
-lemma = {}
-for f in glob.glob(f"{packs}/word-index-*.json"):
-    for e in json.load(open(f))["entries"]: lemma[e[0]] = (e[1], e[4], e[5])
-photos = json.load(open(photo_file))
-
-# What the engine says about each inscription: its runes
-cache_file = f"{packs}/inscription-cache.json"
-cache = json.load(open(cache_file)) if os.path.exists(cache_file) else {}
-PACK = {d: sorted(glob.glob(f"{packs}/wurda-inscriptions-{p}*.wpk"))[-1] for d, p in
-        {"inscriptions": "2", "inscriptions-viking": "viking-age-", "inscriptions-medieval": "medieval-", "inscriptions-gotland": "gotland-medieval-"}.items()}
-def ask(job):
-    folder, ident = job
-    r = subprocess.run([WURDA, "-q", "--pack", PACK[folder], "inscription", ident, "--json"], capture_output=True, text=True)
-    try: return ident, (json.loads(r.stdout)["result"].get("runes") or "")
-    except Exception: return ident, ""
+points_doc = json.load(open(points_file))
+points_by_id = points_doc["points"]
+PACK = {
+    "inscriptions": "2",
+    "inscriptions-viking": "viking-age-",
+    "inscriptions-medieval": "medieval-",
+    "inscriptions-gotland": "gotland-medieval-",
+}
 records = []
 for folder in PACK:
-    for f in sorted(glob.glob(f"{north}/{folder}/*.json")): records.append((folder, json.load(open(f))))
-todo = [(folder, r["id"]) for folder, r in records if r["id"] not in cache]
-if todo:
-    with ThreadPoolExecutor(8) as ex:
-        for ident, runes in ex.map(ask, todo): cache[ident] = runes
-    json.dump(cache, open(cache_file, "w"), ensure_ascii=False)
+    for f in sorted(glob.glob(f"{north}/{folder}/*.json")):
+        records.append((folder, json.load(open(f))))
+
+lemma = {}
+photos = {}
+cache = {}
+if FULL:
+    for f in glob.glob(f"{packs}/word-index-*.json"):
+        for e in json.load(open(f))["entries"]: lemma[e[0]] = (e[1], e[4], e[5])
+    photos = json.load(open(photo_file))
+
+    # What the engine says about each inscription: its runes
+    cache_file = f"{packs}/inscription-cache.json"
+    cache = json.load(open(cache_file)) if os.path.exists(cache_file) else {}
+    pack_paths = {d: sorted(glob.glob(f"{packs}/wurda-inscriptions-{p}*.wpk"))[-1] for d, p in PACK.items()}
+    def ask(job):
+        folder, ident = job
+        r = subprocess.run([WURDA, "-q", "--pack", pack_paths[folder], "inscription", ident, "--json"], capture_output=True, text=True)
+        try: return ident, (json.loads(r.stdout)["result"].get("runes") or "")
+        except Exception: return ident, ""
+    todo = [(folder, r["id"]) for folder, r in records if r["id"] not in cache]
+    if todo:
+        with ThreadPoolExecutor(8) as ex:
+            for ident, runes in ex.map(ask, todo): cache[ident] = runes
+        json.dump(cache, open(cache_file, "w"), ensure_ascii=False)
 
 def short(text, most):
     text = " ".join(text.split())
@@ -152,13 +154,15 @@ finds = []
 for folder, r in records:
     place, d = r["object"]["find_place"], r["dating"]
     name = re.sub(r"\s\d+$", "", (place["place"] or "").split(",")[0].split(" (")[0]).replace("engmose", "Engmose")
-    pos = PLACED.get(r["signum"]) or at.get(bare(r["rundata_signum"]))
+    pt = points_by_id.get(r["id"])
+    pos = (pt[0], pt[1]) if pt else None
+    near = bool(pt and pt[2] in (2, 3))
     says = next((x["text"] for x in r["readings"] if x["kind"] == "english"), "")
     what = ", ".join(x for x in dict.fromkeys([r["object"].get("object_type_en"), r["object"].get("material_en") or r["object"].get("material_type_en")]) if x)
     finds.append({"id": r["id"], "sig": r["signum"], "place": name, "country": COUNTRY.get(place.get("country") or "", ""), "what": what,
                   "when": when(d, d.get("period")), "age": age(d, d.get("period"), folder), "runes": short(re.sub(r"[()\[\]]", "", cache.get(r["id"], "")), 46),
                   "says": short(clean(says), 190), "words": words(r["tokens"]), "photo": photo(r["id"]),
-                  "pos": pos if pos and pos[0] else None, "near": r["signum"] in PLACED, "from": d.get("year_from") or 0})
+                  "pos": pos, "near": near, "from": d.get("year_from") or 0})
 for f in sorted(glob.glob(f"{south}/inscriptions/*.json") + glob.glob(f"{south}/old-english/inscriptions/*.json")):
     r = json.load(open(f)); place, d = r["object"]["find_place"], r["dating"]
     c = place.get("coordinates") or {}
@@ -177,7 +181,6 @@ row = lambda r: [r["id"], r["sig"], r["place"], r["what"], r["when"], r["runes"]
 # One find to name in each age: id, name and a line about it
 STORY = {"first": ("dr-12", "The Gallehus horn", "Gold horn from Denmark, about 400"), "sea": ("sg-97", "The Pforzen buckle", "Silver buckle from Germany, 585 to 610"),
          "viking": ("dr-42", "The Jelling stone", "King Harald's runestone, Denmark"), "medieval": ("n-b149", "A stick from Bergen", "A message cut in wood, Norway")}
-FULL = "--finds" in sys.argv  # also write finds-<age>.json with every find, for a map that opens them
 counts, summary, dots = [], [], []
 for i, a in enumerate(AGES):
     mine = sorted((r for r in finds if r["age"] == i), key=lambda r: (r["from"] or 9999, r["sig"]))
@@ -197,13 +200,20 @@ for i, a in enumerate(AGES):
                  "story": next([x, y, want, name, line] for x, y, rs, _ in data["spots"] if any(r[0] == want for r in rs))})
     if FULL: json.dump(data, open(f"{out}/finds-{a['key']}.json", "w"), ensure_ascii=False, separators=(",", ":"))
     a["count"] = len(mine); a["points"] = len(spots)
-    summary.append(f"{a['key']}: {len(mine)} finds, {len(spots)} points, {sum(len(v) for v in far.values())} off the map, "
-                   f"{sum(bool(r['photo']) for r in mine)} with a photo, {os.path.getsize(out + '/finds-' + a['key'] + '.json') // 1000} kB")
+    extra = f", {sum(bool(r['photo']) for r in mine)} with a photo, {os.path.getsize(out + '/finds-' + a['key'] + '.json') // 1000} kB" if FULL else ""
+    hollow = sum(1 for _, _, _, near in data["spots"] if near)
+    summary.append(f"{a['key']}: {len(mine)} finds, {len(spots)} points ({hollow} hollow), {sum(len(v) for v in far.values())} off the map{extra}")
 names = {n: [round(v) for v in xy(*p)] for n, p in {"Norway": (8.6, 61.3), "Sweden": (15.6, 62.6), "Denmark": (9.3, 56.2), "Germany": (10.3, 51.2),
          "England": (-1.4, 52.6), "Ireland": (-8.0, 53.3), "Iceland": (-18.6, 64.9), "Scotland": (-4.2, 56.9), "Frisia": (5.9, 53.15),
          "Russia": (34.5, 57.2), "Ukraine": (31.5, 49.3)}.items()}
-data = {"views": VIEWS, "names": names, "land": path("ne_10m_land", 12), "lakes": path("ne_10m_lakes", 22), "ages": AGES, "total": len(finds)}
-json.dump(data, open(f"{out}/map.json", "w"), ensure_ascii=False, separators=(",", ":"))
+os.makedirs(out, exist_ok=True)
+map_path = f"{out}/map.json"
+if os.path.exists(map_path):
+    existing = json.load(open(map_path))
+    data = {**existing, "ages": AGES, "total": len(finds)}
+else:
+    data = {"views": VIEWS, "names": names, "land": path("ne_10m_land", 12), "lakes": path("ne_10m_lakes", 22), "ages": AGES, "total": len(finds)}
+json.dump(data, open(map_path, "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(dots, open(f"{out}/dots.json", "w"), ensure_ascii=False, separators=(",", ":"))
-print(len(finds), "finds;", os.path.getsize(out + "/map.json") // 1000, "kB map")
+print(len(finds), "finds;", os.path.getsize(map_path) // 1000, "kB map")
 print("\n".join(summary))
