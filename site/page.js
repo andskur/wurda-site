@@ -121,7 +121,7 @@ if (rail.length) {
 }
 
 // Map of the finds, age by age
-Promise.all(['map', 'dots'].map(n => fetch(`data/${n}.json?v=17`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }))).then(([map, dots]) => {
+Promise.all(['map', 'dots'].map(n => fetch(`data/${n}.json?v=18`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }))).then(([map, dots]) => {
   const svg = $('map'), cv = $('dots'), ctx = cv.getContext('2d'), holder = $('mapbox'), story = $('story');
   const draw = (t, attrs, parent = svg) => { const n = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.append(n); return n; };
   draw('path', {class: 'land', d: map.land}); draw('path', {class: 'lake', d: map.lakes});
