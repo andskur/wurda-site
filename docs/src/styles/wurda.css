@@ -1,12 +1,14 @@
 @font-face { font-family: Carved; src: url(/fonts/WurdaCarved.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: InterW; src: url(/fonts/Inter-Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: InterW; src: url(/fonts/Inter-SemiBold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
-@font-face { font-family: RunesOnly; src: url(/fonts/NotoSansRunic-Regular.woff2) format('woff2'); font-display: block; size-adjust: 114%; unicode-range: U+16A0-16FF; }
+@font-face { font-family: RunesOnly; src: url(/fonts/WurdaRunes-Regular.woff2) format('woff2'); font-weight: 400; font-display: block; size-adjust: 114%; unicode-range: U+16A0-16FF; }
+@font-face { font-family: RunesOnly; src: url(/fonts/WurdaRunes-Bold.woff2) format('woff2'); font-weight: 700; font-display: block; size-adjust: 114%; unicode-range: U+16A0-16FF; }
+@font-face { font-family: RunesOnlyFallback; src: url(/fonts/NotoSansRunic-Regular.woff2) format('woff2'); font-display: block; size-adjust: 114%; unicode-range: U+16A0-16FF; }
 @font-face { font-family: GothicOnly; src: url(/fonts/NotoSansGothic-Regular.woff2) format('woff2'); font-display: swap; unicode-range: U+10330-1034F; }
 
 :root {
-  --sl-font: RunesOnly, GothicOnly, InterW;
-  --sl-font-mono: RunesOnly, GothicOnly, ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --sl-font: RunesOnly, RunesOnlyFallback, GothicOnly, InterW;
+  --sl-font-mono: RunesOnly, RunesOnlyFallback, GothicOnly, ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   --sl-content-width: 46rem;
   --sl-text-h1: 2.75rem;
   --sl-text-h2: 1.6rem;

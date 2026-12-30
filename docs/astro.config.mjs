@@ -24,7 +24,7 @@ export default defineConfig({
       },
       head: [
         { tag: 'meta', attrs: { property: 'og:image', content: 'https://wurda.net/og.jpg' } },
-        { tag: 'link', attrs: { rel: 'preload', href: '/fonts/NotoSansRunic-Regular.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
+        { tag: 'link', attrs: { rel: 'preload', href: '/fonts/WurdaRunes-Regular.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
       ],
       expressiveCode: { styleOverrides: { borderRadius: '10px', borderWidth: '1px' }, themes: ['vitesse-dark', 'vitesse-light'], defaultProps: { frame: 'none' } },
       sidebar: [
