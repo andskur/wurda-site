@@ -4,8 +4,12 @@
 @font-face{font-family:Serif4;src:url(fonts/SourceSerif4-It.woff2) format("woff2");font-style:italic;font-display:swap}
 @font-face{font-family:InterW;src:url(fonts/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:InterW;src:url(fonts/Inter-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:Runic;src:url(fonts/NotoSansRunic-Regular.woff2) format("woff2");font-display:block}
-@font-face{font-family:RunesOnly;src:url(fonts/NotoSansRunic-Regular.woff2) format("woff2");font-display:block;unicode-range:U+16A0-16FF}
+@font-face{font-family:Runic;src:url(fonts/WurdaRunes-Regular.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:Runic;src:url(fonts/WurdaRunes-Bold.woff2) format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:RunicFallback;src:url(fonts/NotoSansRunic-Regular.woff2) format("woff2");font-display:block}
+@font-face{font-family:RunesOnly;src:url(fonts/WurdaRunes-Regular.woff2) format("woff2");font-weight:400;font-display:block;unicode-range:U+16A0-16FF}
+@font-face{font-family:RunesOnly;src:url(fonts/WurdaRunes-Bold.woff2) format("woff2");font-weight:700;font-display:block;unicode-range:U+16A0-16FF}
+@font-face{font-family:RunesOnlyFallback;src:url(fonts/NotoSansRunic-Regular.woff2) format("woff2");font-display:block;unicode-range:U+16A0-16FF}
 @font-face{font-family:Gothic;src:url(fonts/NotoSansGothic-Regular.woff2) format("woff2");font-display:swap}
 
 :root{color-scheme:dark;--night:#0b0a09;--bone:#f6f4ef;--ash:#cfc8bb;--ember:#f0a183;--red:#9a3324;--ink:#1e1d1a;--soft:#57534a;--line:#d9d3c7;
@@ -21,7 +25,7 @@ h2{font-size:clamp(34px,5vw,80px)}
 i{font-family:var(--serif);font-size:1.08em}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
-.r{text-rendering:optimizeSpeed;font-family:Runic;font-size:1.12em;letter-spacing:.05em}
+.r{text-rendering:optimizeSpeed;font-family:Runic,RunicFallback;font-size:1.12em;letter-spacing:.05em}
 .g{font-family:Gothic}
 .skip{position:absolute;left:-999px;z-index:9}.skip:focus{left:16px;top:16px;background:var(--bone);color:var(--ink);padding:12px}
 #film{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0;display:block;pointer-events:none}
@@ -172,7 +176,7 @@ td{font:400 clamp(19px,2vw,29px)/1.25 var(--serif);padding:7px 12px 7px 0}
 .links{margin-top:22px}.links a{line-height:44px}
 .term{background:#0e0d0b;border-radius:14px;padding:22px clamp(16px,2vw,28px)}
 .cmd{display:flex;align-items:center;gap:14px;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid #34322d}
-code,pre{font:14px/1.75 RunesOnly,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code,pre{font:14px/1.75 RunesOnly,RunesOnlyFallback,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 code{overflow-wrap:anywhere;color:var(--ember)}
 pre{margin:16px 0 8px;overflow-x:auto;color:var(--ash)}pre b{color:var(--bone);font-weight:400}
 .copy#copy{display:block;flex:none;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #57534a;background:none;color:var(--bone);font:600 14px/1 InterW,sans-serif;cursor:pointer}

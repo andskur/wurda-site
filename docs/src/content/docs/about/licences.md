@@ -62,4 +62,4 @@ SOFTWARE.
 
 ## Fonts on this site
 
-Inter, Noto Sans Runic, Noto Sans Gothic and Source Serif 4 are used under the [SIL Open Font License 1.1](https://openfontlicense.org/). The heading font was drawn for this site.
+Wurda Runes is drawn for Wurda and used under the MIT License. Inter, Noto Sans Runic (fallback for unmapped runes), Noto Sans Gothic and Source Serif 4 are used under the [SIL Open Font License 1.1](https://openfontlicense.org/). The heading font was drawn for this site.

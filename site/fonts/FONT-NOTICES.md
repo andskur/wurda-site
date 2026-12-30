@@ -1,9 +1,11 @@
 # Font Notices
 
-Wurda applications bundle four font families locally. None are loaded from a CDN. Each font family is licensed under the SIL Open Font License, Version 1.1.
+Wurda applications bundle five font families locally. None are loaded from a CDN. Wurda Runes is licensed under the MIT License; the four upstream font families are licensed under the SIL Open Font License, Version 1.1.
 
 ## Bundled Fonts and Copyright Notices
 
+- **Wurda Runes** (Regular and Bold, drawn from scratch for Wurda)
+  - Copyright (c) Wurda contributors. Licensed under the MIT License (see `LICENSE` in `wurda-design`).
 - **Inter** (`v4.1`, https://github.com/rsms/inter/releases/tag/v4.1)
   - Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
 - **Source Serif 4** (`4.005R`, https://github.com/adobe-fonts/source-serif/releases/tag/4.005R)
