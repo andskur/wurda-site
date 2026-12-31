@@ -17,8 +17,9 @@ Type a word and press **Write**. You get the runes, their Latin letters and ever
 | **Direction** | `ltr` left to right, `rtl` right to left, `boustrophedon` for lines that turn |
 | **Alts** | How many other spellings you want to see |
 | **Trace** | Shows the list of steps |
+| **Bindrunes** | Off at the start. Under the result, joins only pairs that occur in finds of that time (saved in shareable links; hidden for scripts without bindrune data) |
 
-**Glyphs** shows the runes one by one. **Alternatives** are other spellings that carvers used. **Spelling trace** names each rule. In *\*kuningaz*, *n* and *g* became one rune, ᛜ. [From a word to runes](/docs/engine/writing/) explains the steps.
+**Glyphs** shows the runes one by one. **Alternatives** are other spellings that carvers used. **Spelling trace** names each rule. In *\*kuningaz*, *n* and *g* became one rune, ᛜ. When **Bindrunes** is on, **Copy** keeps the U+200D joiners and notes that other programs show the runes one by one unless they use Wurda Runes. [From a word to runes](/docs/engine/writing/) explains the steps.
 
 :::note[It does not translate]
 English words can't be written here. Search for the English meaning first, open the word, and choose **Open in Runes**.
@@ -26,7 +27,7 @@ English words can't be written here. Search for the English meaning first, open 
 
 ## Read
 
-Type runes, or click them on the keyboard. They stand in the order of the stone from Kylver on Gotland. **Backspace** removes the last rune, **Clear** all of them.
+Type runes, or click them on the keyboard. They stand in the order of the stone from Kylver on Gotland. **Backspace** removes the last rune, **Clear** all of them. Pasted bindrunes (with U+200D) read the same as separate runes.
 
 ![The runes hudaz read as the word hundaz, "dog"](/docs/shots/runes-read.webp)
 

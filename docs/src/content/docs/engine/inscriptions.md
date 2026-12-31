@@ -63,6 +63,12 @@ All other candidates stay out of the packs.
 
 A link is also `direct` or `compound`. *harja* on the comb from Vimose is a direct link to *\*harjaz*. In a longer name, a word is only one part, so it counts as compound. The answer always shows the whole word that was carved.
 
+## Bindrunes
+
+In the Scandinavian Runic-text Database, a bindrune (two or three runes sharing one stave) is marked with `^`, such as `h^arabana^z` on Vr 1. Unicode has no separate signs for bindrunes, so Wurda writes U+200D (zero-width joiner) between neighbouring rune letters. A font with bindrune shapes such as Wurda Runes draws them on one stave; other fonts show the individual runes with no letters lost.
+
+The joiner is emitted for undrawn combinations too, because it is invisible. It is omitted beside spaces, dividers, brackets, gaps or Latin letters, and in staveless finds (which use another font). Search, reading and span highlighting ignore U+200D and never cut a bindrune in half. The list of attested combinations comes from the Scandinavian Runic-text Database (Uppsala University, ODbL, own counts).
+
 ## What a missing link means
 
 It does not mean that nobody carved the word. Many words on the objects can't be linked, because the reading is unsure, the text is damaged, or the dictionary has no such word yet. So Wurda never says "not attested". It says `reconstructed`, and which version of the inscriptions was checked.

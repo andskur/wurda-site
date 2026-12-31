@@ -36,6 +36,8 @@ Brackets, dots and question marks in a reading come from the source. They mark l
 
 The runes on the page are typed letters. They show what the scholars read, not how the carver drew them.
 
+Where the source marks a bindrune, the runes are stored with U+200D (zero-width joiner) between them and drawn on one stave. Tap or click a bindrune on the inscription page to open a small note naming the runes and letters (or noting when the font has no shape for them yet). In the inscription list, bindrunes show without the note, and filtering ignores U+200D.
+
 ## Where the data comes from
 
 The Scandinavian texts are from the Scandinavian Runic-text Database in Uppsala, the ones from Germany, Frisia and England from RunesDB.de in Göttingen. The credit stands on each page. [Inscriptions and evidence](/docs/engine/inscriptions/) explains how words are linked.

@@ -16,7 +16,7 @@ The runes say *hudaz*, but the word is *\*hundaz*, "dog". The *n* was left out o
 
 ## The steps
 
-1. **Split.** The text is cut at spaces and dividers. Each word is read on its own.
+1. **Split.** The text is cut at spaces and dividers. Each word is read on its own. Zero-width joiners (U+200D) from pasted bindrunes are ignored, so ᛆ U+200D ᚱ reads the same as ᛆᚱ.
 2. **Transliterate.** Each rune becomes its Latin letter. A sign that is not a rune is an error, with its place.
 3. **Look up the rune key.** The dictionary knows how each of its words and forms is spelled in runes. An exact hit is found at once.
 4. **Undo the rules.** The spelling rules run backwards: each vowel rune may be short, long or nasal, each consonant single or double, and an *n* or *m* may be missing before a stop.

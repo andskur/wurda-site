@@ -82,6 +82,12 @@ Between words you can have nothing, a space, one dot `᛫`, two dots `᛬` or a 
 
 You can also ask for right to left, or for lines that turn. The runes in the answer always stay in reading order, because Unicode has no mirrored runes. The direction only tells your program how to draw them.
 
+## Bindrunes
+
+Pass `bindrunes` (off by default) to join eligible neighbouring pairs with U+200D (zero-width joiner). Wurda scans each word from left to right and joins a pair only when it belongs to the automatic set of pairs found in inscriptions of that period. Each rune joins at most once, and pairs are never joined across word dividers.
+
+Bindrunes are offered for Elder Futhark, Younger Futhark long-branch and short-twig, and medieval runes. Staveless, Anglo-Saxon and Frisian runes and Gothic have no bindrune data and do not support the option. Joined written text is always a spelling choice and stays labelled `reconstructed`, never `attested`.
+
 ## Warnings
 
 A warning never stops the answer. There are three:
