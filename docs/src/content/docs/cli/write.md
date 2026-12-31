@@ -47,7 +47,10 @@ Basis: Proto-Germanic in Elder Futhark, a convention based on inscriptions of th
 | `--separator S` | `none` | Between words: `none`, `space`, `dot`, `double` or `cross` |
 | `--direction D` | `ltr` | `ltr`, `rtl` or `boustrophedon`, which turns at each line like an ox at the plough |
 | `--alternatives N` | 4 | How many other spellings to show, from 0 to 16 |
+| `--bindrunes` | off | Join eligible neighbouring rune pairs with U+200D (Elder Futhark, Younger Futhark long-branch and short-twig, medieval runes) |
 | `--no-trace` | off | Leave out the rules |
+
+Use `wurda bindrunes <SCRIPT>` to list the combinations from Rundata for a script (Uppsala University, ODbL, own counts). Joined written text remains `reconstructed`, never `attested`.
 
 You can write up to 256 characters or 32 words at once.
 

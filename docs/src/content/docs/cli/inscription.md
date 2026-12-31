@@ -34,6 +34,8 @@ Based on the Scandinavian Runic-text Database, Uppsala University (ODbL), https:
 
 This is the golden horn from Gallehus. The two normalisations are the source's own. The linked tokens show which dictionary entries the words belong to.
 
+Where Rundata marks a bindrune with `^` between two rune letters, the output writes U+200D (zero-width joiner) between them. Fonts with bindrune shapes draw the pair as one sign; other fonts show the runes side by side. Staveless finds omit the joiner.
+
 ## An inscription from the continent
 
 ```console wrap lines=12

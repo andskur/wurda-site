@@ -35,4 +35,4 @@ harja
 | `--max N` | 20 | Most suggestions for each word, up to 50 |
 | `--all` | off | Show unconfirmed guesses too |
 
-You can read up to 16 words at once, each with up to 64 runes.
+You can read up to 16 words at once, each with up to 64 runes. Zero-width joiners (U+200D) from pasted bindrunes are ignored, so ᛆ U+200D ᚱ gives the same result as ᛆᚱ.
