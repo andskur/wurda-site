@@ -40,6 +40,58 @@ if (tty) {
   play(0);
 }
 
+// The app pages: real data from data/apps.js
+if (typeof appsData !== 'undefined') {
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const press = (all, on) => all.forEach(b => b.setAttribute('aria-pressed', b === on));
+
+  // The descendants of hurną, two levels open
+  const fam = document.getElementById('fam');
+  if (fam) {
+    const word = ([lang, term, roman]) => { const f = document.createDocumentFragment(), b = el('b', term); if (/[\u16a0-\u16ff]/.test(term)) b.className = 'r'; else if (/[\u{10330}-\u{1034f}]/u.test(term)) b.className = 'g'; f.append(el('small', lang), b); if (roman) f.append(el('i', roman)); return f; };
+    const list = (nodes, depth) => {
+      const ul = el('ul');
+      for (const n of nodes) {
+        const li = el('li');
+        if (n[3].length) { const d = el('details'), s = el('summary'); s.append(word(n), el('em', n[3].length === 1 ? '1 word below' : n[3].length + ' words below')); d.open = depth < 1; d.append(s, list(n[3], depth + 1)); li.append(d); }
+        else { const p = el('div', '', 'leaf'); p.append(word(n)); li.append(p); }
+        ul.append(li);
+      }
+      return ul;
+    };
+    fam.replaceChildren(list(appsData.tree, 0));
+  }
+
+  // An English meaning, its Old Norse word and the runes in three rows
+  const asks = document.getElementById('asks');
+  if (asks) {
+    const names = ['Long-branch', 'Short-twig', 'Medieval runes'], rows = document.getElementById('rows'), hit = document.getElementById('hit');
+    const show = (w, b, first) => {
+      press(buttons, b);
+      hit.replaceChildren(el('i', w.word), ' “' + w.gloss + '”');
+      rows.replaceChildren(...w.runes.map(([runes, letters], i) => { const li = el('li'); li.append(el('span', names[i], 'lang'), el('span', runes, 'r'), el('i', letters)); return li; }));
+      if (!first) film.carve(w.runes[0][0], 'norse');
+    };
+    const buttons = appsData.norse.map(w => { const b = el('button', w.ask); b.type = 'button'; b.addEventListener('click', () => show(w, b)); asks.append(b); return b; });
+    show(appsData.norse[0], buttons[0], true);
+  }
+
+  // A rune of the Younger Futhark and its verse in the Icelandic Rune Poem
+  const pick = document.getElementById('runepick');
+  if (pick) {
+    const name = document.getElementById('runename'), text = document.getElementById('runetext'), en = document.getElementById('runeen'), src = document.getElementById('runesrc');
+    const show = (r, i, b, first) => {
+      press(buttons, b);
+      name.replaceChildren(r.name, el('small', r.means));
+      text.replaceChildren(el('i', r.text)); en.textContent = '“' + r.en + '”';
+      src.textContent = 'Icelandic Rune Poem, stanza ' + (i + 1) + ', in normalised spelling. Translation by Wurda.' + (r.unsure ? ' The translation of this verse is uncertain.' : '') + (r.disputed ? ' Scholars dispute the meaning of this name.' : '');
+      if (!first) film.carve(r.rune, 'pick');
+    };
+    const buttons = appsData.runes.map((r, i) => { const b = el('button', r.rune, 'r'); b.type = 'button'; b.setAttribute('aria-label', r.name); b.addEventListener('click', () => show(r, i, b)); pick.append(b); return b; });
+    show(appsData.runes[0], 0, buttons[0], true);
+  }
+}
+
 // An open menu closes after a choice, a tap beside it or the Escape key
 const menus = [...document.querySelectorAll('nav details')];
 addEventListener('click', e => menus.forEach(m => { if (m.open && (!m.contains(e.target) || e.target.closest('a'))) m.open = false; }));
