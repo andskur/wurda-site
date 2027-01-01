@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/WurdaRunes-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SourceSerif4-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 <a class="skip" href="#lookup">Skip to the word lookup</a>
@@ -34,8 +34,12 @@
       <a href="old-frisian/">Old Frisian</a>
       <a href="gothic/">Gothic</a>
     </div></details>
-    <a href="web/">Web app</a>
-    <a href="iphone/">iPhone app</a>
+    <details class="langmenu wide"><summary>Apps</summary><div>
+      <a href="web/">Web app</a>
+      <a href="apps/proto-germanic-dictionary/">Proto-Germanic Dictionary</a>
+      <a href="apps/old-norse-dictionary/">Old Norse Dictionary</a>
+      <a href="apps/runatal/">Runatal</a>
+    </div></details>
     <a href="engine/">Engine</a>
     <a href="cli/">Command line</a>
     <a href="docs/">Docs</a>
@@ -47,8 +51,11 @@
       <a class="sub" href="old-english/">Old English</a>
       <a class="sub" href="old-frisian/">Old Frisian</a>
       <a class="sub" href="gothic/">Gothic</a>
-      <a href="web/">Web app</a>
-      <a href="iphone/">iPhone app</a>
+      <p>Apps</p>
+      <a class="sub" href="web/">Web app</a>
+      <a class="sub" href="apps/proto-germanic-dictionary/">Proto-Germanic Dictionary</a>
+      <a class="sub" href="apps/old-norse-dictionary/">Old Norse Dictionary</a>
+      <a class="sub" href="apps/runatal/">Runatal</a>
       <a href="engine/">Engine</a>
       <a href="cli/">Command line</a>
       <a href="docs/">Docs</a>
@@ -355,7 +362,6 @@
         <h3>Live now</h3>
         <ul>
           <li><b>Wurda on the web</b><span>All five dictionaries in your browser, free and with no account.</span><a class="btn" href="https://app.wurda.net">Open the web app</a></li>
-          <li><b>Proto-Germanic Dictionary</b><span>Our app for iPhone and iPad. Free, and it works offline.</span><a class="btn" href="iphone/">See the iPhone app</a></li>
           <li><b>Five languages</b><span>Proto-Germanic, Old Norse with the words of Gotland, Old English, Old Frisian and Gothic.</span></li>
           <li><b>Their scripts</b><span>Elder Futhark, three kinds of Younger Futhark, medieval runes, Anglo-Saxon and Frisian runes, and the Gothic alphabet. Write words in them, and read them back.</span></li>
           <li><b>Inscriptions</b><span>6,690 records from the first runes to the Middle Ages, and photos of 1,867 of them.</span></li>
@@ -365,15 +371,12 @@
         </ul>
       </div>
       <div class="next">
-        <h3>Coming</h3>
-        <h4>With Apple for review</h4>
+        <h3>Apps</h3>
+        <h4>For iPhone, iPad, Mac and Apple Watch. Free, and they work offline.</h4>
         <ul>
-          <li><b>Proto-Germanic Dictionary 2.1</b><span>The same app for Mac and Apple Watch, with a wider iPad layout.</span></li>
-          <li><b>Old Norse Dictionary</b><span>Our older iPhone app, rebuilt on Wurda.</span></li>
-        </ul>
-        <h4>Being built</h4>
-        <ul>
-          <li><b>Runatal</b><span>Our runes app, rebuilt on Wurda, with the rune poems.</span></li>
+          <li><b>Proto-Germanic Dictionary</b><span>The oldest words, their history and Elder Futhark.</span><a class="btn" href="apps/proto-germanic-dictionary/">See the app</a></li>
+          <li><b>Old Norse Dictionary</b><span>The language of the Viking Age, Younger Futhark and thousands of rune stones.</span><a class="btn" href="apps/old-norse-dictionary/">See the app</a></li>
+          <li><b>Runatal</b><span>The runes themselves: four alphabets, the rune poems and a rune keyboard.</span><a class="btn" href="apps/runatal/">See the app</a></li>
         </ul>
       </div>
     </div>
@@ -428,7 +431,7 @@ Alliterate together on w: wulfaz, wulf</pre>
 </section>
 </main>
 <script src="data/runes.js?v=17"></script>
-<script src="film.js?v=16"></script>
+<script src="film.js?v=17"></script>
 <script src="page.js?v=18"></script>
 </body>
 </html>

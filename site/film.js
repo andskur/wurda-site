@@ -325,6 +325,11 @@ const scenes = {
   dei:     {m: 2, text: 'ᛞᛖᛁ', h: .36, w: .7, y: .22, cut: 1, chalk: 1},
   silver:  {m: 4, text: '𐌰𐍄𐍄𐌰 𐌿𐌽𐍃𐌰𐍂', h: .34, w: .88, y: .17, cut: 0},
   abc:     {m: 4, text: '𐌰𐌱𐌲𐌳𐌴', h: .4, w: .84, y: .18, cut: 0},
+  // The apps
+  konung:  {m: 0, text: 'ᚴᚢᚾᚢᚴᛦ', h: .28, w: .38, y: .22, cut: 1, paint: 1},
+  norse:   {m: 0, text: 'ᚴᚢᚾᚢᚴᚱ', h: .34, w: .84, y: .24, cut: 0, glow: 1},
+  row:     {m: 8, text: 'ᚠᚢᚦᚨᚱᚲ', h: .2, w: .6, x: -.24, y: 0, up: .14, cut: 0},
+  pick:    {m: 0, text: 'ᚠ', h: .5, w: .5, y: .2, cut: 0, glow: 1},
   end:   {m: 0, text: 'ᚹᚢᚱᛞᚨ', h: .46, w: .86, y: .2, cut: 1, paint: 2},
 };
 const els = [...document.querySelectorAll('.scene')];
