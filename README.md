@@ -1,6 +1,6 @@
 # wurda.net
 
-The landing page for [Wurda](https://github.com/andskur/wurda), an open system for the old Germanic languages.
+The landing page for [Wurda](https://github.com/wurdanet/wurda), an open system for the old Germanic languages.
 
 `site/` is the site: plain HTML, CSS and JavaScript with no build step. Serve the folder and open it, for example with `python3 -m http.server -d site`. `docs/` is the documentation at wurda.net/docs, built with Astro and Starlight. Every push to `main` builds the documentation into `site/docs` and deploys everything to GitHub Pages.
 

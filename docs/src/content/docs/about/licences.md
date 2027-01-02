@@ -7,7 +7,7 @@ The code has one licence, and each set of data has its own. If you publish somet
 
 | Part | Licence |
 | --- | --- |
-| The engines, the command line and the libraries | [MPL-2.0](https://github.com/andskur/wurda/blob/main/LICENSE) |
+| The engines, the command line and the libraries | [MPL-2.0](https://github.com/wurdanet/wurda/blob/main/LICENSE) |
 | Dictionary pack | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Inscriptions, Scandinavia | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) for the database, [DbCL 1.0](https://opendatacommons.org/licenses/dbcl/1-0/) for its contents |
 | Inscriptions, the continent | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |

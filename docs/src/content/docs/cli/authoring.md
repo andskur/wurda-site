@@ -86,7 +86,7 @@ wurda verify --unsigned dist/lexicon.wpk
 
 `sign` writes a `.minisig` file next to each file and asks for the password of the key. It refuses to run in continuous integration, or with a key that lies inside a git repository.
 
-`verify` uses the built-in Wurda key unless you give another. `--unsigned` checks only the checksums. `--require-packs` fails if a pack in the manifest is missing. [How releases are signed](https://github.com/andskur/wurda/blob/main/docs/signing.md) has the full procedure.
+`verify` uses the built-in Wurda key unless you give another. `--unsigned` checks only the checksums. `--require-packs` fails if a pack in the manifest is missing. [How releases are signed](https://github.com/wurdanet/wurda/blob/main/docs/signing.md) has the full procedure.
 
 ## Test answers
 

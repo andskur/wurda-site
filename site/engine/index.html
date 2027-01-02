@@ -69,7 +69,7 @@
       <h1>Four engines,<br> one old word</h1>
       <div class="side">
         <p>Wurda is a set of small Rust engines that know old Germanic words, their forms, their runes and their sound, in five languages. Follow <i>harjaz</i>, “warrior”, through all four.</p>
-        <p class="acts"><a class="btn" href="../docs/">Read the docs</a> <a class="btn ghost" href="https://github.com/andskur/wurda">See the code</a></p>
+        <p class="acts"><a class="btn" href="../docs/">Read the docs</a> <a class="btn ghost" href="https://github.com/wurdanet/wurda">See the code</a></p>
       </div>
     </div>
     <p class="tag"><span class="r">ᛊᛗᛁᚦᚨᛉ</span> <i>*smiþaz</i>, “craftsman, smith”. Elder Futhark, reconstructed spelling.</p>
@@ -198,7 +198,7 @@ let found = wurda.search(&amp;SearchRequest::new("wolf"))?;
 println!("{}", found.hits[0].lemma);   <em>// wulfaz</em></pre>
     </article>
     <article>
-      <div><h3>Browser and Node.js</h3><p>The same engine compiled to WebAssembly, with TypeScript types. The Wurda web app runs on it.</p><p><a href="https://github.com/andskur/wurda/tree/main/wasm">How to build it</a></p></div>
+      <div><h3>Browser and Node.js</h3><p>The same engine compiled to WebAssembly, with TypeScript types. The Wurda web app runs on it.</p><p><a href="https://github.com/wurdanet/wurda/tree/main/wasm">How to build it</a></p></div>
 <pre class="out" tabindex="0">import { Wurda } from "./wurda_wasm.js";
 
 const wurda = new Wurda([new Uint8Array(pack)]);
@@ -207,7 +207,7 @@ const runes = wurda.write({ text_or_id: "wulfaz" });
 console.log(runes.result.text);        <em>// <span class="r">ᚹᚢᛚᚠᚨᛉ</span></em></pre>
     </article>
     <article>
-      <div><h3>Swift</h3><p>A Swift package for iOS 16, macOS 13 and watchOS 27 or later.</p><p><a href="https://github.com/andskur/wurda-swift">wurda-swift on GitHub</a></p></div>
+      <div><h3>Swift</h3><p>A Swift package for iOS 16, macOS 13 and watchOS 27 or later.</p><p><a href="https://github.com/wurdanet/wurda-swift">wurda-swift on GitHub</a></p></div>
 <pre class="out" tabindex="0">import Wurda
 
 let wurda = try Wurda(lexicon: lexiconURL,
@@ -239,7 +239,7 @@ let runes = try wurda.write(WriteRequest(textOrId: "wulfaz"))</pre>
       <p class="acts"><a class="btn" href="../docs/">Read the docs</a> <a class="btn ghost" href="../cli/">Try the command line</a></p>
     </div>
     <footer>
-<p>Dictionary data from English Wiktionary contributors via <a href="https://kaikki.org/dictionary/">kaikki.org</a> (wiktextract; Tatu Ylonen, LREC 2022) and Wurda contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, with the public-domain dictionaries of Zoëga (1910), Clark Hall (1916), Richthofen (1840) and Pipping (1905–1907). Inscriptions based on the <a href="https://www.uu.se/institution/nordiska-sprak/forskning/projekt/samnordisk-runtextdatabas">Scandinavian Runic-text Database</a>, Uppsala University, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>, and on the <a href="https://zenodo.org/records/17531311">RuneS database</a>, Göttingen Academy of Sciences and Humanities in Lower Saxony, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Rune poems: <a href="https://github.com/andskur/wurda-rune-lore">wurda-rune-lore</a>, CC BY-SA 4.0.</p>
+<p>Dictionary data from English Wiktionary contributors via <a href="https://kaikki.org/dictionary/">kaikki.org</a> (wiktextract; Tatu Ylonen, LREC 2022) and Wurda contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, with the public-domain dictionaries of Zoëga (1910), Clark Hall (1916), Richthofen (1840) and Pipping (1905–1907). Inscriptions based on the <a href="https://www.uu.se/institution/nordiska-sprak/forskning/projekt/samnordisk-runtextdatabas">Scandinavian Runic-text Database</a>, Uppsala University, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>, and on the <a href="https://zenodo.org/records/17531311">RuneS database</a>, Göttingen Academy of Sciences and Humanities in Lower Saxony, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Rune poems: <a href="https://github.com/wurdanet/wurda-rune-lore">wurda-rune-lore</a>, CC BY-SA 4.0.</p>
       <p>Output on this page is real and shortened. The stone and bone are drawn by code. They are not photographs, and the letter shapes are a modern font.</p>
     </footer>
   </div>

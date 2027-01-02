@@ -210,4 +210,4 @@ Sievers' five types of half-line, word order, kennings, and rarer metres such as
 - Edward Pettit, *The Poetic Edda: A Dual-Language Edition*, 2023
 - Jackie Nordström, "Rökstenen som visdomsdikt", *Arkiv för nordisk filologi* 138, 2023
 
-The [full rules with page numbers](https://github.com/andskur/wurda-prosody/blob/main/docs/verse.md) are in the engine's repository. All fields of an answer are in the [`metre` reference](/docs/reference/metre/).
+The [full rules with page numbers](https://github.com/wurdanet/wurda-prosody/blob/main/docs/verse.md) are in the engine's repository. All fields of an answer are in the [`metre` reference](/docs/reference/metre/).
