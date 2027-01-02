@@ -92,4 +92,4 @@ Words, forms and spellings carry a `label`:
 
 ## Schemas
 
-The layout of every answer is written down as JSON Schema: [envelope.schema.json](https://github.com/andskur/wurda/blob/main/schemas/cli/envelope.schema.json). The requests are in [requests.schema.json](https://github.com/andskur/wurda/blob/main/schemas/cli/requests.schema.json).
+The layout of every answer is written down as JSON Schema: [envelope.schema.json](https://github.com/wurdanet/wurda/blob/main/schemas/cli/envelope.schema.json). The requests are in [requests.schema.json](https://github.com/wurdanet/wurda/blob/main/schemas/cli/requests.schema.json).

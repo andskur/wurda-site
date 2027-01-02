@@ -32,4 +32,4 @@ Rhyme and alliteration look at every headword. In a web page, run them in a work
 - Ask for as many results as you show. A limit of 20 is faster to pass on than one of 1,000.
 - If you verified a pack once, you don't have to do it again for each start, as long as the file can't be changed by others.
 
-The numbers and how they were measured are in [the budgets file](https://github.com/andskur/wurda/blob/main/docs/budgets.md). The build fails when a change makes a call much slower.
+The numbers and how they were measured are in [the budgets file](https://github.com/wurdanet/wurda/blob/main/docs/budgets.md). The build fails when a change makes a call much slower.

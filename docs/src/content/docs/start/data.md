@@ -7,19 +7,19 @@ The program and its data come separately. The data is a set of files called pack
 
 | Pack | Release | Size | What it holds |
 | --- | --- | --- | --- |
-| [Proto-Germanic](https://github.com/andskur/wurda-lexicon-data/releases/tag/2026.10.01-3) | `2026.10.01-3` | 4.8 MB | 5,764 entries |
-| [Old Norse](https://github.com/andskur/wurda-lexicon-data/releases/tag/non-2026.12.25-4) | `non-2026.12.25-4` | 5.0 MB | 30,737 entries |
-| [Old Gutnish, loads beside Old Norse](https://github.com/andskur/wurda-lexicon-data/releases/tag/gmq-ogt-2026.12.25-4) | `gmq-ogt-2026.12.25-4` | 256 KB | 1,512 entries |
-| [Old English](https://github.com/andskur/wurda-lexicon-data/releases/tag/ang-2026.12.26-1) | `ang-2026.12.26-1` | 6.9 MB | 34,523 entries |
-| [Old Frisian](https://github.com/andskur/wurda-lexicon-data/releases/tag/ofs-2026.12.26-1) | `ofs-2026.12.26-1` | 919 KB | 9,033 entries |
-| [Gothic](https://github.com/andskur/wurda-lexicon-data/releases/tag/got-2026.12.26-1) | `got-2026.12.26-1` | 1.9 MB | 3,675 entries |
-| [Inscriptions, early Scandinavia](https://github.com/andskur/wurda-inscriptions/releases/tag/2026.12.20-1) | `2026.12.20-1` | 213 KB | 278 inscriptions |
-| [Inscriptions, Viking Age](https://github.com/andskur/wurda-inscriptions/releases/tag/viking-age-2026.12.25-4) | `viking-age-2026.12.25-4` | 832 KB | 3,400 inscriptions |
-| [Inscriptions, Middle Ages](https://github.com/andskur/wurda-inscriptions/releases/tag/medieval-2026.12.25-4) | `medieval-2026.12.25-4` | 402 KB | 2,462 inscriptions |
-| [Inscriptions, medieval Gotland](https://github.com/andskur/wurda-inscriptions/releases/tag/gotland-medieval-2026.12.25-4) | `gotland-medieval-2026.12.25-4` | 94 KB | 302 inscriptions |
-| [Inscriptions, the continent](https://github.com/andskur/wurda-inscriptions-continental/releases/tag/2026.12.27-1) | `2026.12.27-1` | 155 KB | 155 finds from Germany, Frisia and their neighbours |
-| [Inscriptions, England](https://github.com/andskur/wurda-inscriptions-continental/releases/tag/2026.12.26-1) | `2026.12.26-1` | 31 KB | 93 finds |
-| [Rune names and poems](https://github.com/andskur/wurda-rune-lore/releases/tag/2026.12.27-1) | `2026.12.27-1` | 50 KB | Names, meanings, five rune poems and their kennings |
+| [Proto-Germanic](https://github.com/wurdanet/wurda-lexicon-data/releases/tag/2026.10.01-3) | `2026.10.01-3` | 4.8 MB | 5,764 entries |
+| [Old Norse](https://github.com/wurdanet/wurda-lexicon-data/releases/tag/non-2026.12.25-4) | `non-2026.12.25-4` | 5.0 MB | 30,737 entries |
+| [Old Gutnish, loads beside Old Norse](https://github.com/wurdanet/wurda-lexicon-data/releases/tag/gmq-ogt-2026.12.25-4) | `gmq-ogt-2026.12.25-4` | 256 KB | 1,512 entries |
+| [Old English](https://github.com/wurdanet/wurda-lexicon-data/releases/tag/ang-2026.12.26-1) | `ang-2026.12.26-1` | 6.9 MB | 34,523 entries |
+| [Old Frisian](https://github.com/wurdanet/wurda-lexicon-data/releases/tag/ofs-2026.12.26-1) | `ofs-2026.12.26-1` | 919 KB | 9,033 entries |
+| [Gothic](https://github.com/wurdanet/wurda-lexicon-data/releases/tag/got-2026.12.26-1) | `got-2026.12.26-1` | 1.9 MB | 3,675 entries |
+| [Inscriptions, early Scandinavia](https://github.com/wurdanet/wurda-inscriptions/releases/tag/2026.12.20-1) | `2026.12.20-1` | 213 KB | 278 inscriptions |
+| [Inscriptions, Viking Age](https://github.com/wurdanet/wurda-inscriptions/releases/tag/viking-age-2026.12.25-4) | `viking-age-2026.12.25-4` | 832 KB | 3,400 inscriptions |
+| [Inscriptions, Middle Ages](https://github.com/wurdanet/wurda-inscriptions/releases/tag/medieval-2026.12.25-4) | `medieval-2026.12.25-4` | 402 KB | 2,462 inscriptions |
+| [Inscriptions, medieval Gotland](https://github.com/wurdanet/wurda-inscriptions/releases/tag/gotland-medieval-2026.12.25-4) | `gotland-medieval-2026.12.25-4` | 94 KB | 302 inscriptions |
+| [Inscriptions, the continent](https://github.com/wurdanet/wurda-inscriptions-continental/releases/tag/2026.12.27-1) | `2026.12.27-1` | 155 KB | 155 finds from Germany, Frisia and their neighbours |
+| [Inscriptions, England](https://github.com/wurdanet/wurda-inscriptions-continental/releases/tag/2026.12.26-1) | `2026.12.26-1` | 31 KB | 93 finds |
+| [Rune names and poems](https://github.com/wurdanet/wurda-rune-lore/releases/tag/2026.12.27-1) | `2026.12.27-1` | 50 KB | Names, meanings, five rune poems and their kennings |
 
 You need one dictionary. Everything else is optional: take the inscription packs for the ages you want, and the rune pack for [`wurda rune`](/docs/cli/rune/). A language and its carvings belong together as [The five languages](/docs/start/languages/) shows.
 
@@ -28,14 +28,14 @@ You need one dictionary. Everything else is optional: take the inscription packs
 Take each pack together with its `.minisig` file, which is the signature. Every address has the same shape:
 
 ```text
-https://github.com/andskur/REPOSITORY/releases/download/RELEASE/FILE.wpk
-https://github.com/andskur/REPOSITORY/releases/download/RELEASE/FILE.wpk.minisig
+https://github.com/wurdanet/REPOSITORY/releases/download/RELEASE/FILE.wpk
+https://github.com/wurdanet/REPOSITORY/releases/download/RELEASE/FILE.wpk.minisig
 ```
 
 For Proto-Germanic with its early inscriptions:
 
 ```sh
-base=https://github.com/andskur
+base=https://github.com/wurdanet
 
 curl -fLO "$base/wurda-lexicon-data/releases/download/2026.10.01-3/wurda-lexicon-gem-pro-2026.10.01-3.wpk{,.minisig}"
 curl -fLO "$base/wurda-inscriptions/releases/download/2026.12.20-1/wurda-inscriptions-2026.12.20-1.wpk{,.minisig}"
@@ -112,7 +112,7 @@ You can also copy the `.wpk` and `.minisig` files into that folder by hand.
 
 ## Signatures
 
-Release packs are signed with the Wurda release key, `92C302CDDA0F3753`. The public half is built into the program and [published in the repository](https://github.com/andskur/wurda/blob/main/docs/wurda-release.pub).
+Release packs are signed with the Wurda release key, `92C302CDDA0F3753`. The public half is built into the program and [published in the repository](https://github.com/wurdanet/wurda/blob/main/docs/wurda-release.pub).
 
 - When a `.minisig` file lies next to a pack, Wurda checks it. A pack that fails the check does not load, and the command ends with exit code 6.
 - A pack without a `.minisig` file, for example one you built yourself, loads with a warning. Add `--quiet` to hide the warning.

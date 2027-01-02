@@ -3,7 +3,7 @@ title: Swift
 description: Use the wurda-swift package in an app for iPhone, Mac or Apple Watch.
 ---
 
-[`wurda-swift`](https://github.com/andskur/wurda-swift) wraps the engine for Apple systems.
+[`wurda-swift`](https://github.com/wurdanet/wurda-swift) wraps the engine for Apple systems.
 
 | System | From version | Chips |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ In Xcode, or in `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/andskur/wurda-swift", from: "0.13.0"),
+    .package(url: "https://github.com/wurdanet/wurda-swift", from: "0.13.0"),
 ]
 ```
 

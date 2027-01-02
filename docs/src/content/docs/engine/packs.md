@@ -48,7 +48,7 @@ Inscription packs are a separate, simpler format with their own version.
 
 **Is it genuine?** Release packs are signed with [minisign](https://jedisct1.github.io/minisign/), an Ed25519 signature in a small file next to the pack. The command line checks it by itself. In your own program you call [`verify`](/docs/reference/verify/) before you open the pack.
 
-The public key is in the program and [in the repository](https://github.com/andskur/wurda/blob/main/docs/wurda-release.pub).
+The public key is in the program and [in the repository](https://github.com/wurdanet/wurda/blob/main/docs/wurda-release.pub).
 
 ## Which version did I use?
 

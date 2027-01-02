@@ -9,9 +9,9 @@ The rules are plain text files in the TOML format, kept in the repositories of t
 
 | Rules | Repository | Files |
 | --- | --- | --- |
-| Sounds, scripts, spelling, transliteration, pairings | [wurda-alphabet](https://github.com/andskur/wurda-alphabet/tree/main/data) | `sounds.toml`, `scripts/`, `phonology/`, `orthography/`, `translit/`, `pairings.toml` |
-| Endings and sound changes | [wurda-morphology](https://github.com/andskur/wurda-morphology/tree/main/data) | `gem-pro/nouns.toml`, `adjectives.toml`, `verbs.toml`, `rules.toml`, `names.toml` |
-| Stress, staves and metres | [wurda-prosody](https://github.com/andskur/wurda-prosody/tree/main/data) | `gem-pro.toml`, `non.toml`, `metres/` |
+| Sounds, scripts, spelling, transliteration, pairings | [wurda-alphabet](https://github.com/wurdanet/wurda-alphabet/tree/main/data) | `sounds.toml`, `scripts/`, `phonology/`, `orthography/`, `translit/`, `pairings.toml` |
+| Endings and sound changes | [wurda-morphology](https://github.com/wurdanet/wurda-morphology/tree/main/data) | `gem-pro/nouns.toml`, `adjectives.toml`, `verbs.toml`, `rules.toml`, `names.toml` |
+| Stress, staves and metres | [wurda-prosody](https://github.com/wurdanet/wurda-prosody/tree/main/data) | `gem-pro.toml`, `non.toml`, `metres/` |
 
 ## Profiles and pairings
 

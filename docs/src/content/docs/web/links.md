@@ -45,7 +45,7 @@ When the app starts, it checks the signature of the dictionary and of the inscri
 
 **A word has a wrong meaning or form.** The dictionary comes from English Wiktionary. You can correct the page there, and the change arrives with a later release.
 
-**Something else is wrong.** [Report it on GitHub](https://github.com/andskur/wurda-web/issues). Please add the address of the page.
+**Something else is wrong.** [Report it on GitHub](https://github.com/wurdanet/wurda-web/issues). Please add the address of the page.
 
 ## Use it in a text
 

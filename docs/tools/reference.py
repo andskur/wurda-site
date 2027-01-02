@@ -10,7 +10,7 @@ in the Rust source, and the answers from a real run of the JavaScript library.
 import argparse, glob, json, pathlib, re, subprocess, sys
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--wurda", required=True, type=pathlib.Path, help="checkout of andskur/wurda at the released tag")
+ap.add_argument("--wurda", required=True, type=pathlib.Path, help="checkout of wurdanet/wurda at the released tag")
 ap.add_argument("--library", required=True, help="wurda_wasm.js built for Node.js")
 ap.add_argument("--data", required=True, help="directory with the signed packs")
 ap.add_argument("--check", action="store_true")

@@ -10,7 +10,7 @@ The engine compiles to WebAssembly, with types for TypeScript. The [web app](htt
 You need Rust 1.100.1 and `wasm-bindgen-cli` 0.2.130.
 
 ```sh
-git clone https://github.com/andskur/wurda.git
+git clone https://github.com/wurdanet/wurda.git
 cd wurda
 rustup target add wasm32-unknown-unknown
 cargo install --locked wasm-bindgen-cli --version 0.2.130
